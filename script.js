@@ -24,7 +24,7 @@ function showPage(n){
   document.getElementById('progressFill').style.width=percent+'%';
   document.getElementById('progressPercent').textContent=percent+'%';
   document.getElementById('progressLabel').textContent=current===pages.length-1?'You reached the final page':'A little journey, just for you';
-  window.scrollTo({top:0,behavior:document.body.classList.contains('reduce-motion')?'auto':'smooth'});
+  window.scrollTo({top:0,behavior:document.body.classList.contains('reduce-motion')?'auto':'smooth'});\n  if(current===3)startGame();else stopGame();
 }
 function enterSite(){
   unlocked=true;introScreen.hidden=true;authScreen.hidden=true;siteShell.hidden=false;
@@ -84,46 +84,158 @@ document.querySelectorAll('.balloon').forEach(button=>button.addEventListener('c
   button.classList.add('popped');setTimeout(()=>{button.classList.remove('popped');button.style.visibility='hidden';},260);
 }));
 let hits=0;
-let shotBusy=false;
-const compliments=['You have a lovely way of making people feel seen.','Your smile deserves its own sunshine.','You are one of a kind, never forget that.','Your caring nature is something special.','You make little moments feel magical.'];
-function shoot(){
-  if(shotBusy)return;
-  shotBusy=true;
-  const arcade=document.getElementById('arcade');
-  const shot=document.getElementById('shot');
-  const cannon=document.getElementById('cannon');
-  const rocks=[...document.querySelectorAll('.rock')];
-  const target=rocks[hits%rocks.length];
-  const arcadeRect=arcade.getBoundingClientRect();
-  const targetRect=target.getBoundingClientRect();
-  shot.style.setProperty('--shot-x',(targetRect.left+targetRect.width/2-(arcadeRect.left+arcadeRect.width/2))+'px');
-  const text=document.getElementById('hitText');
-  cannon.classList.remove('recoil');
-  shot.classList.remove('launching');
-  target.classList.remove('target-hit');
-  void shot.offsetWidth;
-  cannon.classList.add('recoil');
-  shot.classList.add('launching');
-  text.textContent='ENERGY SHOT INCOMING…';
-  shot.addEventListener('animationend',function finish(){
-    shot.removeEventListener('animationend',finish);
-    shot.classList.remove('launching');
-    target.classList.add('target-hit');
-    text.textContent=compliments[hits%compliments.length];
-    hits++;
-    document.getElementById('score').textContent='Hits: '+hits;
-    window.setTimeout(()=>{target.classList.remove('target-hit');cannon.classList.remove('recoil');shotBusy=false;},650);
-  },{once:true});
+const gameWorld=document.getElementById('gameWorld');
+const playerCannon=document.getElementById('playerCannon');
+const gameStatus=document.getElementById('gameStatus');
+const gameScore=document.getElementById('score');
+const complimentLetter=document.getElementById('complimentLetter');
+const letterMessage=document.getElementById('letterMessage');
+const resumeCount=document.getElementById('resumeCount');
+const gameFlash=document.getElementById('gameFlash');
+const compliments=[
+  'You bring a little extra light into ordinary days. Never forget how special your spark is.',
+  'Your kindness is powerful in the quietest, loveliest way. The world needs more of it.',
+  'There is something wonderfully unique about the way you see the world. Keep that magic.',
+  'You deserve the same patience, care and encouragement that you so freely give others.',
+  'Your smile is a lovely reminder that small moments can hold so much happiness.',
+  'You are growing, learning and becoming more yourself every day. That is worth celebrating.',
+  'Your ideas, your laughter and your little quirks make you wonderfully one of a kind.',
+  'Even on an ordinary day, you are someone worth cheering for. Keep shining, Wafa.',
+  'You have your own kind of sparkle. No comparison needed, just keep being you.',
+  'May you always find reasons to feel proud of how far you have come.'
+];
+let gameRunning=false;
+let gameFrame=0;
+let lastFrame=0;
+let spawnClock=0;
+let fireClock=0;
+let frozenUntil=0;
+let playerX=50;
+let moveDirection=0;
+let rocks=[];
+let bullets=[];
+let gameWidth=0;
+let gameHeight=0;
+let gameStarted=false;
+function makeRock(){
+  const rock=document.createElement('div');
+  rock.className='falling-rock';
+  const size=30+Math.random()*17;
+  const x=6+Math.random()*88;
+  rock.style.left=x+'%';
+  rock.style.width=size+'px';
+  rock.style.height=size+'px';
+  rock.innerHTML='<span>✦</span>';
+  gameWorld.appendChild(rock);
+  rocks.push({el:rock,x:x/100,y:-size-10,size,speed:65+Math.random()*55,spin:(Math.random()-.5)*130});
 }
-document.getElementById('shoot').addEventListener('click',shoot);
-document.getElementById('cannon').addEventListener('click',shoot);
+function fireBullet(){
+  const bullet=document.createElement('div');
+  bullet.className='auto-bullet';
+  gameWorld.appendChild(bullet);
+  bullets.push({el:bullet,x:playerX,y:gameHeight-62,speed:390});
+}
+function setPlayerPosition(){
+  playerCannon.style.left=playerX+'%';
+}
+function showCompliment(){
+  const message=compliments[(hits-1)%compliments.length];
+  letterMessage.textContent=message;
+  complimentLetter.hidden=false;
+  gameFlash.classList.remove('flash-hit');
+  void gameFlash.offsetWidth;
+  gameFlash.classList.add('flash-hit');
+  frozenUntil=performance.now()+3000;
+  gameStatus.textContent='DIRECT HIT · A NOTE JUST FOR WAFA';
+  let seconds=3;
+  resumeCount.textContent='Back to the stars in 3…';
+  const countdown=setInterval(()=>{
+    seconds--;
+    if(seconds>0)resumeCount.textContent='Back to the stars in '+seconds+'…';
+    else{clearInterval(countdown);complimentLetter.hidden=true;if(gameRunning)gameStatus.textContent='AUTO FIRE READY · KEEP MOVING';}
+  },1000);
+}
+function hitRock(rockIndex,bulletIndex){
+  const rock=rocks.splice(rockIndex,1)[0];
+  const bullet=bullets.splice(bulletIndex,1)[0];
+  rock.el.classList.add('rock-burst');
+  bullet.el.remove();
+  setTimeout(()=>rock.el.remove(),420);
+  hits++;
+  gameScore.textContent='HITS '+hits;
+  showCompliment();
+}
+function gameLoop(now){
+  if(!gameRunning)return;
+  if(!gameWorld.isConnected||!document.getElementById('arcade').closest('.page').classList.contains('active')){
+    stopGame();return;
+  }
+  const delta=Math.min((now-lastFrame)/1000,.04);
+  lastFrame=now;
+  gameWidth=gameWorld.clientWidth;
+  gameHeight=gameWorld.clientHeight;
+  const frozen=now<frozenUntil;
+  if(!frozen){
+    if(moveDirection){playerX=Math.max(7,Math.min(93,playerX+moveDirection*delta*48));setPlayerPosition();}
+    spawnClock+=delta;
+    fireClock+=delta;
+    if(spawnClock>1.15){spawnClock=0;makeRock();}
+    if(fireClock>.52){fireClock=0;fireBullet();}
+    bullets.forEach((bullet,index)=>{
+      bullet.y-=bullet.speed*delta;
+      bullet.el.style.left=bullet.x+'%';
+      bullet.el.style.bottom=(gameHeight-bullet.y)+'px';
+      if(bullet.y< -10){bullet.el.remove();bullets.splice(index,1);}
+    });
+    rocks.forEach((rock,index)=>{
+      rock.y+=rock.speed*delta/gameHeight;
+      rock.el.style.top=(rock.y*gameHeight)+'px';
+      rock.el.style.transform='rotate('+(now/1000*rock.spin)+'deg)';
+      if(rock.y*gameHeight>gameHeight-rock.size-8){rock.el.remove();rocks.splice(index,1);return;}
+      const rockCenterX=rock.x*gameWidth;
+      const rockCenterY=rock.y*gameHeight+rock.size/2;
+      for(let bi=bullets.length-1;bi>=0;bi--){
+        const bullet=bullets[bi];
+        const bulletX=bullet.x/100*gameWidth;
+        if(Math.abs(rockCenterX-bulletX)<(rock.size/2+8)&&Math.abs(rockCenterY-bullet.y)<(rock.size/2+12)){
+          hitRock(index,bi);break;
+        }
+      }
+    });
+  }
+  gameFrame=requestAnimationFrame(gameLoop);
+}
+function startGame(){
+  if(gameRunning)return;
+  gameRunning=true;gameStarted=true;lastFrame=performance.now();
+  gameStatus.textContent='AUTO FIRE READY · MOVE TO AIM';
+  gameFrame=requestAnimationFrame(gameLoop);
+}
+function stopGame(){
+  gameRunning=false;
+  cancelAnimationFrame(gameFrame);
+  moveDirection=0;
+}
+function setMove(direction){moveDirection=direction;}
+function bindMovement(id,direction){
+  const button=document.getElementById(id);
+  button.addEventListener('pointerdown',event=>{event.preventDefault();setMove(direction);button.setPointerCapture(event.pointerId);});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(name=>button.addEventListener(name,()=>{if(moveDirection===direction)setMove(0);}));
+  button.addEventListener('click',()=>{playerX=Math.max(7,Math.min(93,playerX+direction*8));setPlayerPosition();});
+}
+bindMovement('moveLeft',-1);
+bindMovement('moveRight',1);
+window.addEventListener('keydown',event=>{
+  if(current!==3)return;
+  if(event.key==='ArrowLeft'||event.key.toLowerCase()==='a'){event.preventDefault();setMove(-1);}
+  if(event.key==='ArrowRight'||event.key.toLowerCase()==='d'){event.preventDefault();setMove(1);}
+});
+window.addEventListener('keyup',event=>{
+  if(event.key==='ArrowLeft'||event.key.toLowerCase()==='a'||event.key==='ArrowRight'||event.key.toLowerCase()==='d')setMove(0);
+});
 document.getElementById('resetGame').addEventListener('click',()=>{
-  hits=0;shotBusy=false;
-  document.getElementById('score').textContent='Hits: 0';
-  document.getElementById('hitText').textContent='SYSTEM READY · TAKE YOUR SHOT';
-  document.getElementById('shot').classList.remove('launching');
-  document.getElementById('cannon').classList.remove('recoil');
-  document.querySelectorAll('.rock').forEach(rock=>rock.classList.remove('target-hit'));
+  stopGame();hits=0;playerX=50;setPlayerPosition();rocks.forEach(item=>item.el.remove());bullets.forEach(item=>item.el.remove());rocks=[];bullets=[];
+  complimentLetter.hidden=true;frozenUntil=0;spawnClock=0;fireClock=0;gameScore.textContent='HITS 0';gameStatus.textContent='AUTO FIRE READY · MOVE TO AIM';startGame();
 });
 document.querySelectorAll('.gift-card').forEach(button=>button.addEventListener('click',()=>{
   const isOpen=button.classList.toggle('opened');
