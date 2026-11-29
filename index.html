@@ -42,7 +42,7 @@
     <header class="topbar">
       <a class="brand" href="#" id="homeLink" aria-label="Dear Wafa home">♡ <span>Dear Wafa</span></a>
       <div class="topbar-tools">
-        <span class="counter" id="counter">01 / 12</span>
+        <span class="counter" id="counter">01 / 13</span>
         <button class="icon-button" id="settingsToggle" type="button" aria-label="Open accessibility settings" title="Accessibility settings">⚙</button>
       </div>
     </header>
@@ -164,12 +164,17 @@
         <p class="soft" id="wishCount">10 little wishes inside</p>
         <button class="next primary-button" type="button">Let something bloom <b>→</b></button>
       </section>
-      <section class="page garden-page" data-page="8" aria-label="Blooming flower garden">
-        <span class="eyebrow">PAGE NINE · A LITTLE FLOWER GARDEN</span><h2>Tap to make<br><em>the garden bloom</em></h2>
-        <p>Every tap plants a new little flower. Keep going and make a garden full of colour.</p>
-        <div class="flower-garden" id="flowerGarden" aria-live="polite"><span class="garden-hint">Your garden is waiting for its first flower…</span></div>
-        <div class="garden-count" id="gardenCount">0 flowers blooming</div>
-        <button class="primary-button" id="plantFlower" type="button">Plant a flower <span>✿</span></button>
+      <section class="page garden-page" data-page="8" aria-label="Magical blooming flower garden">
+        <span class="eyebrow">PAGE NINE · THE ENCHANTED GARDEN</span><h2>A little tap,<br><em>a whole world blooms</em></h2>
+        <p>Plant flowers, watch the garden glow and fill this little world with colour for Wafa.</p>
+        <div class="garden-scene" id="flowerGarden" aria-live="polite">
+          <div class="garden-sun" aria-hidden="true">☼</div><div class="garden-cloud cloud-one" aria-hidden="true"></div><div class="garden-cloud cloud-two" aria-hidden="true"></div>
+          <div class="garden-hill hill-back" aria-hidden="true"></div><div class="garden-hill hill-front" aria-hidden="true"></div>
+          <div class="garden-fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="garden-hint">Your enchanted garden is waiting…</span>
+        </div>
+        <div class="garden-status"><span id="gardenCount">0 flowers blooming</span><span id="gardenMood">A new little world awaits ✨</span></div>
+        <div class="garden-actions"><button class="primary-button" id="plantFlower" type="button">Plant a flower <span>✿</span></button><button class="action secondary" id="gardenButterflies" type="button">Release butterflies 🦋</button></div>
         <button class="next primary-button" type="button">A hundred little reasons <b>→</b></button>
       </section>
       <section class="page reasons-page" data-page="9" aria-label="One hundred little reasons">
@@ -196,7 +201,44 @@
         <div class="star-message" id="starMessage" aria-live="polite">Tap a star to discover its message.</div>
         <button class="next primary-button" type="button">One last page <b>→</b></button>
       </section>
-      <section class="page" data-page="11" aria-label="Final message">
+      <section class="page cake-page" data-page="11" aria-label="Decorate the birthday cake">
+        <span class="eyebrow">PAGE TWELVE · A BIRTHDAY CAKE JUST FOR WAFA</span>
+        <h2>A cake made with<br><em>extra sparkle</em></h2>
+        <p>Choose the frosting, add your favourite decorations, then light the candles and make a little birthday wish.</p>
+        <div class="cake-studio">
+          <div class="cake-stage" id="cakeStage">
+            <div class="cake-sparkles" aria-hidden="true">✦　✧　✦　✧　✦</div>
+            <div class="cake-candles" id="cakeCandles"><span class="candle"><i></i></span><span class="candle"><i></i></span><span class="candle"><i></i></span></div>
+            <div class="cake-topper" id="cakeTopper">♡</div>
+            <div class="cake-top" id="cakeTop"></div>
+            <div class="cake-body" id="cakeBody"><span class="cake-drip drip-one"></span><span class="cake-drip drip-two"></span><span class="cake-drip drip-three"></span><span class="cake-decoration" id="cakeDecoration">✿　♡　✿</span></div>
+            <div class="cake-plate"></div>
+            <div class="cake-glow" aria-hidden="true"></div>
+          </div>
+          <div class="cake-controls">
+            <span class="cake-control-label">CHOOSE YOUR FROSTING</span>
+            <div class="cake-swatches" role="group" aria-label="Frosting colour">
+              <button type="button" class="cake-swatch swatch-pink selected" data-frosting="pink" aria-label="Pink frosting" aria-pressed="true"></button>
+              <button type="button" class="cake-swatch swatch-lavender" data-frosting="lavender" aria-label="Lavender frosting" aria-pressed="false"></button>
+              <button type="button" class="cake-swatch swatch-peach" data-frosting="peach" aria-label="Peach frosting" aria-pressed="false"></button>
+              <button type="button" class="cake-swatch swatch-mint" data-frosting="mint" aria-label="Mint frosting" aria-pressed="false"></button>
+            </div>
+            <span class="cake-control-label">ADD A LITTLE DECORATION</span>
+            <div class="cake-decor-options">
+              <button type="button" data-decor="✿　♡　✿">Flowers ♡</button>
+              <button type="button" data-decor="🍓　✦　🍓">Strawberries</button>
+              <button type="button" data-decor="✨　☆　✨">Stardust ✨</button>
+            </div>
+            <div class="cake-actions">
+              <button type="button" class="action" id="lightCandles">Light candles ✨</button>
+              <button type="button" class="action secondary" id="blowCandles">Blow candles 🌬</button>
+            </div>
+            <p class="cake-message" id="cakeMessage" aria-live="polite">Your cake is waiting for its finishing touches.</p>
+          </div>
+        </div>
+        <button class="next primary-button" type="button">Read the final message <b>→</b></button>
+      </section>
+      <section class="page" data-page="12" aria-label="Final message">
         <span class="eyebrow">PAGE SEVEN · THE WORDS I WANT TO SAY</span><h2>One last thing,<br><em>from my heart</em></h2>
         <article class="final-paper"><div class="final-flower">🌸</div><h3>Dear Wafa,</h3><p class="big-placeholder">Wafa, I hope this little world brings a smile to your day. May the year ahead bring you peaceful moments, exciting opportunities, kind people and countless reasons to feel proud of yourself. Keep being your own wonderful person. You deserve a birthday as lovely as the joy you bring to the people around you. 💗</p><div class="sign">Thank you for being my favourite person. <b>💗</b></div></article>
         <div class="end-note">THE END OF THIS LITTLE SURPRISE · THE START OF MORE MEMORIES ♡</div><button class="restart" id="restart" type="button">↻ Start again</button>
@@ -205,7 +247,7 @@
     <nav class="journey-nav" aria-label="Page navigation">
       <button id="backButton" class="nav-button secondary" type="button" disabled>← Back</button>
       <label class="sr-only" for="pageSelect">Jump to a page</label>
-      <select id="pageSelect" aria-label="Choose a page"><option value="0">Birthday welcome</option><option value="1">A letter</option><option value="2">Balloon game</option><option value="3">Compliment cannon</option><option value="4">Little gifts</option><option value="5">Heart catcher</option><option value="6">Ten promises</option><option value="7">Wish jar</option><option value="8">Flower garden</option><option value="9">100 reasons</option><option value="10">Night sky</option><option value="11">Final message</option></select>
+      <select id="pageSelect" aria-label="Choose a page"><option value="0">Birthday welcome</option><option value="1">A letter</option><option value="2">Balloon game</option><option value="3">Compliment cannon</option><option value="4">Little gifts</option><option value="5">Heart catcher</option><option value="6">Ten promises</option><option value="7">Wish jar</option><option value="8">Flower garden</option><option value="9">100 reasons</option><option value="10">Night sky</option><option value="11">Birthday cake</option><option value="12">Final message</option></select>
       <button id="forwardButton" class="nav-button" type="button">Next →</button>
     </nav>
     <footer>Made with care, for Wafa · ♡</footer>
