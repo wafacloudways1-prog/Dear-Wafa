@@ -24,7 +24,8 @@ function showPage(n){
   document.getElementById('progressFill').style.width=percent+'%';
   document.getElementById('progressPercent').textContent=percent+'%';
   document.getElementById('progressLabel').textContent=current===pages.length-1?'You reached the final page':'A little journey, just for you';
-  window.scrollTo({top:0,behavior:document.body.classList.contains('reduce-motion')?'auto':'smooth'});\n  if(current===3)startGame();else stopGame();
+  window.scrollTo({top:0,behavior:document.body.classList.contains('reduce-motion')?'auto':'smooth'});
+  if(current===3)startGame();else stopGame();
 }
 function enterSite(){
   unlocked=true;introScreen.hidden=true;authScreen.hidden=true;siteShell.hidden=false;
