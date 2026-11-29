@@ -42,6 +42,23 @@ These services still need to be configured. No deployment or live authentication
 - 100 reasons, 10 promises, secret messages and final signature
 - Expanded games, surprises, visitor responses and admin dashboard
 
+## Visitor authentication backend
+
+Cloudflare Pages Functions are included for the password gate:
+
+- `POST /api/auth/unlock` checks the visitor password on the server and sets a signed, eight-hour `HttpOnly`, `Secure`, `SameSite=Strict` session cookie.
+- `GET /api/auth/session` checks whether that session is still valid.
+- Shared signing and cookie helpers live in `functions/_utils/session.js`.
+
+Before deployment, create a Cloudflare Pages project connected to this repository and add these **secret** environment variables under the Pages project's settings:
+
+1. `VISITOR_PASSWORD` — choose a fresh private password. Do not send it in chat or commit it to GitHub.
+2. `SESSION_SECRET` — a randomly generated secret with at least 32 characters. Keep it private.
+
+Set the variables for the production environment (and preview environment only if you intend to test there). Redeploy after adding or changing secrets. The API deliberately returns a configuration error until both secrets are present.
+
+The current visitor session lasts eight hours. Rate limiting and the remaining admin authentication / private-media controls are still future work; do not upload private photos until those controls are complete. This code has been committed but has not yet been deployed or tested against a live Cloudflare Pages project.
+
 ## Privacy notes
 
 A client-side password prompt is not security. Private pages and media require server-side authentication and protected storage. Browser-based photo-download prevention cannot be guaranteed.
