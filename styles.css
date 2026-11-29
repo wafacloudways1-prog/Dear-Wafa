@@ -93,3 +93,61 @@ body{background:radial-gradient(ellipse at 12% 5%,#f8d9eb 0,transparent 32%),rad
 .game-flash.flash-hit{animation:hitFlash .45s ease-out}
 @keyframes hitFlash{0%{opacity:.8}100%{opacity:0}}
 @media(max-width:560px){.game-arena{height:360px}.movement-controls{gap:12px}.move-button{min-width:0;flex:1;max-width:155px;padding:14px 10px}.compliment-letter{width:86%;padding:22px 18px}}
+
+
+/* Heart Catcher arcade */
+.heart-catch-page{background:radial-gradient(circle at 50% 28%,#fff,#f8efff 66%,#fcecf5)}
+.heart-game-shell{max-width:560px;margin:22px auto 0;padding:12px;border:1px solid #e8d9fa;border-radius:26px;background:linear-gradient(145deg,#f9f5ff,#fff5fa);box-shadow:0 18px 50px #8f72b322}
+.heart-game-hud{display:flex;justify-content:space-around;gap:8px;padding:6px 4px 12px;color:#8d75a8;font-size:9px;font-weight:800;letter-spacing:1.4px}
+.heart-game-hud b{color:#694d91;font-size:13px;margin-left:4px}
+.heart-game-world{height:340px;position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#34345f,#171b3d 72%,#11162d);border:1px solid #7976b0;touch-action:pan-y;isolation:isolate}
+.heart-game-world:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.6px),radial-gradient(#c6baff 1px,transparent 1.7px);background-size:47px 43px,71px 61px;background-position:5px 8px,23px 19px;opacity:.43}
+.heart-game-world:after{content:"";position:absolute;left:0;right:0;bottom:0;height:45px;background:linear-gradient(transparent,#a48ad52b);pointer-events:none}
+.heart-game-stars{position:absolute;top:12px;left:0;width:100%;text-align:center;color:#d6d1ff;letter-spacing:8px;font-size:11px;opacity:.65}
+.falling-heart{position:absolute;z-index:2;line-height:1;color:#ff8dbd;text-shadow:0 0 7px #ffafd9,0 0 17px #ff62a6,0 0 30px #ff5b9d88;filter:drop-shadow(0 5px 5px #0b0d2788);will-change:top,left,transform;pointer-events:none}
+.golden-heart{color:#ffe7a1;text-shadow:0 0 8px #fff1b7,0 0 18px #ffd15e,0 0 34px #ffb72e;filter:drop-shadow(0 5px 6px #15102099)}
+.heart-caught{animation:heartCatch .28s ease-out forwards}
+@keyframes heartCatch{to{opacity:0;transform:translate(-50%,-80%) scale(2.2)!important;filter:brightness(2)}}
+.heart-basket{position:absolute;z-index:4;bottom:14px;left:50%;width:84px;height:42px;transform:translateX(-50%);border:2px solid #f8e6ff;border-top:0;border-radius:0 0 36px 36px;background:linear-gradient(180deg,#e4c5ff,#a17bd2 75%,#7658a7);box-shadow:0 0 18px #d6a8ff99,inset 0 -7px 10px #60447d88;transition:left .04s linear;display:grid;place-items:center;color:#fff;font-size:20px}
+.heart-basket:before{content:"";position:absolute;top:-5px;left:-5px;right:-5px;height:8px;border-radius:50%;background:linear-gradient(90deg,#fff0ff,#d9b9ff,#fff0ff);box-shadow:0 0 12px #e3c7ff}
+.heart-basket span{margin-top:5px;text-shadow:0 0 9px #fff}
+.heart-game-status{min-height:25px;display:grid;place-items:center;color:#8d75a8;font-size:9px;font-weight:800;letter-spacing:1.2px}
+.heart-controls{display:flex;justify-content:center;gap:14px;margin:13px auto 0}
+.heart-move{min-width:125px;padding:13px 19px;border:1px solid #d8c5ee;border-radius:16px;background:linear-gradient(145deg,#fff,#f0e7ff);color:#6e568f;font-size:17px;font-weight:800;box-shadow:0 8px 20px #8c78bd20;touch-action:none;user-select:none}
+.heart-move span{font-size:10px;letter-spacing:1.5px;margin:0 6px}
+.heart-move:active{transform:scale(.96);background:#e8dcff}
+.heart-game-actions{display:flex;justify-content:center}
+.heart-game-tip{font-size:11px!important;color:#a08baa!important}
+.heart-milestone{position:absolute;z-index:9;inset:50% auto auto 50%;width:min(84%,360px);transform:translate(-50%,-50%);padding:25px 22px 19px;border:1px solid #fff;border-radius:23px;background:linear-gradient(145deg,#fffdfd,#f0e9ff);color:#514267;text-align:center;box-shadow:0 18px 70px #090d2a99,0 0 35px #c8aaff66;animation:letterArrive .35s cubic-bezier(.2,.8,.2,1) both}
+.milestone-sparkles{color:#a88ad9;letter-spacing:6px;font-size:17px}
+.heart-milestone>span{display:block;margin-top:10px;color:#a078b0;font-size:8px;font-weight:800;letter-spacing:2px}
+.heart-milestone h3{font:600 25px 'Playfair Display';margin:13px 0 8px;color:#57446f}
+.heart-milestone p{font:italic 15px/1.65 'Playfair Display';margin:0;color:#766385}
+.heart-milestone small{display:block;margin-top:13px;color:#a58bb6;font-size:9px;letter-spacing:1px}
+.promise-list{max-width:560px;margin:28px auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}
+.promise-list div{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;border:1px solid #eadcf2;border-radius:14px;background:#fff9;box-shadow:0 5px 15px #9279a411;color:#c27eae;font-size:17px}
+.promise-list span{color:#75627e;font:13px/1.55 'DM Sans'}
+.wish-jar{width:145px;height:170px;margin:22px auto 16px;position:relative;border:3px solid #c7a6df;border-top:10px solid #d5b9e7;border-radius:24px 24px 34px 34px;background:linear-gradient(135deg,#ffffff99,#e9d7ff99);box-shadow:inset 0 0 25px #c49bdf55,0 15px 35px #a88bc533;display:grid;place-items:center;color:#b38bd4;font-size:48px}
+.wish-jar:before{content:"";position:absolute;top:-18px;left:34px;width:70px;height:12px;border-radius:8px;background:linear-gradient(90deg,#c39bd9,#f0d9f4,#c39bd9)}
+.wish-jar span{position:absolute;top:22px;left:20px;font-size:18px}.wish-jar i{position:absolute;right:22px;bottom:24px;font-size:17px}
+.wish-note{max-width:440px;min-height:70px;margin:10px auto;padding:18px;border:1px dashed #d6b8e8;border-radius:16px;background:#fff9;color:#946b9d;font:italic 18px/1.5 'Playfair Display'}
+.flower-garden{position:relative;max-width:550px;height:270px;margin:22px auto 10px;overflow:hidden;border-radius:24px;border:1px solid #fff;background:linear-gradient(180deg,#e8e5ff,#fff0f7 78%,#d7edda 78%);box-shadow:inset 0 0 35px #fff8}
+.garden-hint{position:absolute;inset:45% 10px auto;color:#a78eae;font:italic 15px 'Playfair Display'}
+.planted-flower{position:absolute;font-size:35px;filter:drop-shadow(0 7px 6px #81618b33);animation:flowerGrow .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes flowerGrow{from{transform:scale(.1) rotate(-25deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.garden-count{font-size:11px;color:#a17ba7;letter-spacing:1px;margin:10px}
+.reason-number{margin:26px auto 14px;font:600 48px 'Playfair Display';color:#a16db2}
+.reason-number span{font:500 15px 'DM Sans';color:#ad9ab9}
+.reason-card{max-width:480px;min-height:115px;margin:0 auto 20px;padding:25px 20px;border:1px solid #eadcf2;border-radius:20px;background:linear-gradient(145deg,#fff,#f8efff);display:grid;place-items:center;color:#765b86;font:italic 20px/1.55 'Playfair Display';box-shadow:0 12px 32px #8e73ad16}
+.reason-progress{max-width:480px;height:6px;margin:18px auto;background:#eee5f3;border-radius:10px;overflow:hidden}
+.reason-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#e6a2c7,#ad9be8);transition:width .3s}
+.star-map{position:relative;max-width:530px;height:300px;margin:24px auto 16px;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#393963,#141a38 78%);border:1px solid #7773a8;box-shadow:inset 0 0 50px #8a78d522}
+.star-map:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#bbaaff 1px,transparent 1.5px);background-size:37px 39px,69px 63px;opacity:.5}
+.message-star{position:absolute;z-index:2;border:0;background:transparent;color:#fff4bd;font-size:35px;text-shadow:0 0 10px #fff,0 0 22px #c2a7ff;cursor:pointer;animation:starPulse 2.3s ease-in-out infinite alternate}
+.message-star:hover,.message-star.star-chosen{color:#fff;text-shadow:0 0 14px #fff,0 0 32px #ffe8a4;transform:scale(1.3)}
+.star-a{left:15%;top:18%}.star-b{left:40%;top:33%;animation-delay:-.6s}.star-c{right:15%;top:15%;animation-delay:-1.1s}.star-d{left:25%;bottom:18%;animation-delay:-1.4s}.star-e{right:35%;bottom:15%;animation-delay:-.3s}.star-f{right:12%;bottom:35%;animation-delay:-1.8s}
+.constellation-line{position:absolute;height:1px;background:#d9d2ff66;transform-origin:left center;pointer-events:none}
+.line-one{left:21%;top:31%;width:28%;transform:rotate(22deg)}.line-two{left:49%;top:44%;width:30%;transform:rotate(-24deg)}
+.star-message{min-height:55px;max-width:470px;margin:0 auto;color:#9b79ac;font:italic 17px/1.6 'Playfair Display'}
+@media(max-width:560px){.heart-game-world{height:315px}.heart-game-hud{font-size:8px}.heart-move{min-width:0;flex:1;max-width:155px;padding:13px 9px}.promise-list{grid-template-columns:1fr;gap:8px}.promise-list div{padding:11px 13px}.flower-garden{height:240px}.star-map{height:260px}.reason-card{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.falling-heart,.planted-flower,.message-star{animation:none!important}}
