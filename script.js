@@ -84,19 +84,43 @@ document.querySelectorAll('.balloon').forEach(button=>button.addEventListener('c
   button.classList.add('popped');setTimeout(()=>{button.classList.remove('popped');button.style.visibility='hidden';},260);
 }));
 let hits=0;
-const compliments=['You have a lovely way of making people feel seen. 💗','Your smile deserves its own sunshine. ☀️','You are one of a kind, never forget that. 🌷','Your caring heart is something special. 🦋','You make little moments feel magical. ✨'];
+let shotBusy=false;
+const compliments=['You have a lovely way of making people feel seen.','Your smile deserves its own sunshine.','You are one of a kind, never forget that.','Your caring nature is something special.','You make little moments feel magical.'];
 function shoot(){
-  const text=document.getElementById('hitText');const rocks=[...document.querySelectorAll('.rock')];const rock=rocks[hits%rocks.length];
-  rock.style.animation='none';rock.style.top='42%';rock.style.transform='scale(1.5)';
-  text.textContent=compliments[hits%compliments.length];hits++;
-  document.getElementById('score').textContent='Hits: '+hits;
-  setTimeout(()=>{rock.style.animation='';rock.style.top='-50px';rock.style.transform='';},450);
+  if(shotBusy)return;
+  shotBusy=true;
+  const arcade=document.getElementById('arcade');
+  const shot=document.getElementById('shot');
+  const cannon=document.getElementById('cannon');
+  const rocks=[...document.querySelectorAll('.rock')];
+  const target=rocks[hits%rocks.length];
+  const text=document.getElementById('hitText');
+  cannon.classList.remove('recoil');
+  shot.classList.remove('launching');
+  target.classList.remove('target-hit');
+  void shot.offsetWidth;
+  cannon.classList.add('recoil');
+  shot.classList.add('launching');
+  text.textContent='ENERGY SHOT INCOMING…';
+  shot.addEventListener('animationend',function finish(){
+    shot.removeEventListener('animationend',finish);
+    shot.classList.remove('launching');
+    target.classList.add('target-hit');
+    text.textContent=compliments[hits%compliments.length];
+    hits++;
+    document.getElementById('score').textContent='Hits: '+hits;
+    window.setTimeout(()=>{target.classList.remove('target-hit');cannon.classList.remove('recoil');shotBusy=false;},650);
+  },{once:true});
 }
 document.getElementById('shoot').addEventListener('click',shoot);
 document.getElementById('cannon').addEventListener('click',shoot);
 document.getElementById('resetGame').addEventListener('click',()=>{
-  hits=0;document.getElementById('score').textContent='Hits: 0';document.getElementById('hitText').textContent='Ready, aim, compliment!';
-  document.querySelectorAll('.rock').forEach(rock=>{rock.style.animation='';rock.style.top='-50px';rock.style.transform='';});
+  hits=0;shotBusy=false;
+  document.getElementById('score').textContent='Hits: 0';
+  document.getElementById('hitText').textContent='SYSTEM READY · TAKE YOUR SHOT';
+  document.getElementById('shot').classList.remove('launching');
+  document.getElementById('cannon').classList.remove('recoil');
+  document.querySelectorAll('.rock').forEach(rock=>rock.classList.remove('target-hit'));
 });
 document.getElementById('loveButton').addEventListener('click',()=>{
   document.getElementById('loveResult').textContent='More than all the stars in the sky… and still growing. ♡';
