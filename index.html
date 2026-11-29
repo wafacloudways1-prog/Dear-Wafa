@@ -83,8 +83,25 @@
       </section>
       <section class="page game-page" data-page="3" aria-label="Compliment game">
         <span class="eyebrow">PAGE FOUR · ARCADE TIME</span><h2>The compliment<br><em>cannon</em></h2><p>Fire a glowing energy shot, hit a meteor and reveal a new compliment.</p>
-        <div class="arcade" id="arcade"><div class="arcade-stars" aria-hidden="true">✦　·　✧　·　✦</div><div class="rock rock-one" aria-label="Meteor target">☄</div><div class="rock rock-two" aria-label="Meteor target">☄</div><div class="hit-text" id="hitText">SYSTEM READY · TAKE YOUR SHOT</div><div class="shot" id="shot" aria-hidden="true"></div><button class="cannon" id="cannon" type="button" aria-label="Fire the energy cannon"><span class="cannon-barrel"></span><span class="cannon-base"></span></button><div class="arcade-ground"></div></div>
-        <div class="game-controls"><button class="action" id="shoot" type="button">FIRE CANNON <span>↗</span></button><button class="action secondary" id="resetGame" type="button">Reset game ↻</button></div><div class="score" id="score" aria-live="polite">Hits: 0</div><button class="next primary-button" type="button">Next page <b>→</b></button>
+        <div class="arcade game-arena" id="arcade" aria-label="Meteor arcade game">
+          <div class="arcade-stars" aria-hidden="true">✦　·　✧　·　✦　·　✧</div>
+          <div class="game-hud"><span>NEBULA DEFENDER</span><span id="score" aria-live="polite">HITS 0</span></div>
+          <div class="game-world" id="gameWorld">
+            <div class="player-cannon" id="playerCannon" aria-label="Your cannon"><span class="player-barrel"></span><span class="player-base"></span><span class="player-glow"></span></div>
+            <div class="game-flash" id="gameFlash" aria-hidden="true"></div>
+            <div class="compliment-letter" id="complimentLetter" role="status" aria-live="polite" hidden>
+              <div class="letter-sparkle">✦　✧　✦</div><span class="letter-kicker">A LITTLE NOTE FOR WAFA</span>
+              <h3>Dear Wafa,</h3><p id="letterMessage"></p><div class="letter-sign">Keep shining. ♡</div>
+              <span class="resume-count" id="resumeCount">Back to the stars in 3…</span>
+            </div>
+          </div>
+          <div class="game-status" id="gameStatus" aria-live="polite">AUTO FIRE READY · MOVE TO AIM</div>
+        </div>
+        <div class="movement-controls" aria-label="Cannon movement controls">
+          <button class="move-button" id="moveLeft" type="button" aria-label="Move cannon left">← <span>LEFT</span></button>
+          <button class="move-button" id="moveRight" type="button" aria-label="Move cannon right"><span>RIGHT</span> →</button>
+        </div>
+        <div class="game-controls"><button class="action secondary" id="resetGame" type="button">Restart game ↻</button></div><button class="next primary-button" type="button">Next page <b>→</b></button>
       </section>
       <section class="page gifts-page" data-page="4" aria-label="Three little gifts for Wafa">
         <span class="eyebrow">PAGE FIVE · LITTLE SURPRISES</span><h2>Three little gifts,<br><em>just for Wafa</em></h2><p>Choose each gift and uncover a small reminder that you deserve lovely things.</p>
