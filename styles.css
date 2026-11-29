@@ -39,7 +39,7 @@ body{background:radial-gradient(ellipse at 12% 5%,#f8d9eb 0,transparent 32%),rad
 @keyframes cannonRecoil{35%{transform:translateX(-50%) translateY(7px) scale(.96)}to{transform:translateX(-50%)}}
 .shot{position:absolute;z-index:4;left:50%;bottom:86px;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9eeaff 40%,#5d8bff 75%);box-shadow:0 0 12px 5px #8bdcffaa,0 0 30px 12px #7788ff66;opacity:0;pointer-events:none}
 .shot.launching{opacity:1;animation:energyLaunch .48s cubic-bezier(.2,.7,.25,1) forwards}
-@keyframes energyLaunch{0%{transform:translate(-50%,0) scale(.7)}70%{transform:translate(-50%,-155px) scale(1.2)}100%{transform:translate(-50%,-170px) scale(.15);opacity:0}}
+@keyframes energyLaunch{0%{transform:translate(-50%,0) scale(.7)}70%{transform:translate(-50%,-155px) scale(1.2)}100%{transform:translate(calc(-50% + var(--shot-x, 0px)),-170px) scale(.15);opacity:0}}
 .rock.target-hit{animation:meteorBurst .55s ease forwards}
 @keyframes meteorBurst{35%{transform:scale(1.55) rotate(35deg);filter:brightness(2) drop-shadow(0 0 22px #fff)}100%{transform:scale(.1) rotate(100deg);opacity:0}}
 .arcade-ground{height:12px;background:linear-gradient(90deg,#3a416d,#7884b9,#3a416d);box-shadow:0 0 20px #8f9cff66}
