@@ -151,3 +151,34 @@ body{background:radial-gradient(ellipse at 12% 5%,#f8d9eb 0,transparent 32%),rad
 .star-message{min-height:55px;max-width:470px;margin:0 auto;color:#9b79ac;font:italic 17px/1.6 'Playfair Display'}
 @media(max-width:560px){.heart-game-world{height:315px}.heart-game-hud{font-size:8px}.heart-move{min-width:0;flex:1;max-width:155px;padding:13px 9px}.promise-list{grid-template-columns:1fr;gap:8px}.promise-list div{padding:11px 13px}.flower-garden{height:240px}.star-map{height:260px}.reason-card{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.falling-heart,.planted-flower,.message-star{animation:none!important}}
+
+
+/* Balloon pop arcade — glossy balloons, soft lighting and confetti */
+.balloon-hud{max-width:550px;margin:18px auto 0;padding:11px 16px;display:flex;justify-content:space-around;gap:10px;border:1px solid #ead8f2;border-radius:16px;background:#ffffffb8;box-shadow:0 8px 24px #9875ad18;color:#987ba4;font-size:9px;font-weight:800;letter-spacing:1.2px}
+.balloon-hud b{color:#76558f;font-size:12px;margin-left:4px}
+.balloon-field{height:355px;max-width:550px;margin:12px auto 0;position:relative;overflow:hidden;border:1px solid #e6d5f1;border-radius:25px;background:radial-gradient(ellipse at 50% 0%,#fff 0%,#f4eaff 50%,#fcebf5 100%);box-shadow:inset 0 0 45px #c9a8e733,0 16px 40px #a17ab51c;isolation:isolate}
+.balloon-field:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#d9b8ed 1px,transparent 1.5px);background-size:37px 39px,61px 67px;background-position:5px 8px,23px 19px;opacity:.6;pointer-events:none}
+.balloon-floor{position:absolute;left:0;right:0;bottom:0;height:32px;background:linear-gradient(180deg,#d8c6e800,#d8c6e855);border-top:1px solid #d9c2e555}
+.balloon{position:absolute;z-index:2;width:56px;height:72px;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 9px 7px #7d60912b);transform-origin:50% 80%;animation:balloonFloat 3.6s ease-in-out infinite;transition:filter .2s}
+.balloon span{position:absolute;inset:0;border:1px solid #ffffffb8;border-radius:48% 48% 45% 45% / 43% 43% 57% 57%;background:radial-gradient(ellipse at 31% 19%,#ffffffed 0 5%,#ffffff55 12%,transparent 28%),linear-gradient(115deg,var(--balloon-light),var(--balloon-main) 48%,var(--balloon-dark));box-shadow:inset -8px -8px 13px #39254a22,inset 5px 4px 10px #ffffff75,0 0 16px var(--balloon-glow)}
+.balloon span:before{content:"";position:absolute;left:calc(50% - 4px);bottom:-6px;width:8px;height:8px;background:var(--balloon-dark);clip-path:polygon(0 0,100% 0,50% 100%)}
+.balloon span:after{content:"";position:absolute;left:50%;top:100%;height:35px;border-left:1px solid #a98da9a8;transform:rotate(2deg);transform-origin:top}
+.balloon:focus-visible{outline:3px solid #8d6eb4;outline-offset:5px;border-radius:50%}
+.balloon:hover{filter:brightness(1.08) drop-shadow(0 12px 9px #7d609144)}
+.balloon.popped{pointer-events:none;animation:balloonPop .24s ease-out forwards}
+@keyframes balloonFloat{0%,100%{translate:0 0;rotate:-3deg}50%{translate:4px -15px;rotate:4deg}}
+@keyframes balloonPop{0%{scale:1;opacity:1}45%{scale:1.45;opacity:.9;filter:brightness(1.8)}100%{scale:.1;opacity:0}}
+.b1{left:8%;top:14%;--balloon-light:#fff1f8;--balloon-main:#f5a8ca;--balloon-dark:#ce6e9e;--balloon-glow:#f2a5ca66}
+.b2{left:29%;top:8%;animation-delay:-1.1s;--balloon-light:#fff7df;--balloon-main:#f3c66e;--balloon-dark:#d99c3e;--balloon-glow:#f4ce7866}
+.b3{left:52%;top:17%;animation-delay:-.6s;--balloon-light:#f5f0ff;--balloon-main:#b9a3ed;--balloon-dark:#8068c6;--balloon-glow:#bca4f566}
+.b4{right:8%;top:9%;animation-delay:-1.7s;--balloon-light:#e9ffff;--balloon-main:#78cbd0;--balloon-dark:#419ca7;--balloon-glow:#78d5d966}
+.b5{left:17%;top:51%;animation-delay:-2s;--balloon-light:#fff0ed;--balloon-main:#f49b91;--balloon-dark:#cf686e;--balloon-glow:#f59b9866}
+.b6{left:41%;top:48%;animation-delay:-.9s;--balloon-light:#fff1fb;--balloon-main:#dc9bd5;--balloon-dark:#ad6aa9;--balloon-glow:#dd9bd566}
+.b7{right:15%;top:48%;animation-delay:-2.3s;--balloon-light:#efffe9;--balloon-main:#a7d88e;--balloon-dark:#6fa85e;--balloon-glow:#a9db9266}
+.b8{left:5%;top:27%;animation-delay:-1.4s;--balloon-light:#fff4e9;--balloon-main:#efad76;--balloon-dark:#c8794c;--balloon-glow:#f0b27b66}
+.b9{right:39%;top:7%;animation-delay:-2.7s;--balloon-light:#fff6e6;--balloon-main:#f4d68a;--balloon-dark:#c8a34f;--balloon-glow:#f4d68a66}
+.b10{right:4%;top:70%;animation-delay:-.4s;--balloon-light:#f1f1ff;--balloon-main:#9daee9;--balloon-dark:#6477c2;--balloon-glow:#a5b5f166}
+.balloon-confetti{position:absolute;z-index:5;pointer-events:none;color:#c18bcf;font-size:15px;text-shadow:0 0 8px #fff;animation:balloonConfetti .7s ease-out forwards}
+@keyframes balloonConfetti{to{transform:translate(var(--dx),var(--dy)) rotate(170deg) scale(.2);opacity:0}}
+@media(max-width:560px){.balloon-field{height:330px}.balloon{width:48px;height:62px}.balloon-hud{font-size:8px;padding:10px 7px}.balloon-hud b{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.balloon{animation:none}.balloon-confetti{animation:none;display:none}}
