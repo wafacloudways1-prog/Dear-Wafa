@@ -182,3 +182,68 @@ body{background:radial-gradient(ellipse at 12% 5%,#f8d9eb 0,transparent 32%),rad
 @keyframes balloonConfetti{to{transform:translate(var(--dx),var(--dy)) rotate(170deg) scale(.2);opacity:0}}
 @media(max-width:560px){.balloon-field{height:330px}.balloon{width:48px;height:62px}.balloon-hud{font-size:8px;padding:10px 7px}.balloon-hud b{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.balloon{animation:none}.balloon-confetti{animation:none;display:none}}
+
+
+/* Enchanted garden: layered hills, living blooms and fireflies */
+.garden-scene{position:relative;isolation:isolate;max-width:570px;height:330px;margin:22px auto 12px;overflow:hidden;border:1px solid #e7d7f3;border-radius:28px;background:linear-gradient(180deg,#a9d9f0 0%,#d8eafa 42%,#f9d9ed 73%,#c9e7c5 100%);box-shadow:inset 0 0 55px #fff8,0 16px 42px #8c77aa25;transition:filter .6s}
+.garden-scene:after{content:"";position:absolute;z-index:0;inset:0;background:radial-gradient(ellipse at 50% 80%,#fff6,transparent 52%);pointer-events:none}
+.garden-sun{position:absolute;z-index:0;right:12%;top:11%;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff9c9,#ffda9a);color:#fff;font-size:43px;box-shadow:0 0 30px #ffe6a8,0 0 70px #fff0b877;animation:sunBreathe 4s ease-in-out infinite}
+@keyframes sunBreathe{50%{transform:scale(1.08);box-shadow:0 0 45px #ffe6a8,0 0 90px #fff0b899}}
+.garden-cloud{position:absolute;z-index:0;width:88px;height:24px;border-radius:30px;background:#ffffffa8;filter:blur(.4px);animation:cloudDrift 16s ease-in-out infinite alternate}
+.garden-cloud:before,.garden-cloud:after{content:"";position:absolute;bottom:6px;border-radius:50%;background:inherit}.garden-cloud:before{width:35px;height:35px;left:15px}.garden-cloud:after{width:27px;height:27px;right:13px}
+.cloud-one{top:20%;left:12%}.cloud-two{top:37%;right:15%;scale:.72;animation-delay:-7s}
+@keyframes cloudDrift{to{transform:translateX(32px)}}
+.garden-hill{position:absolute;z-index:1;bottom:-65px;width:78%;height:180px;border-radius:50% 50% 0 0}
+.hill-back{left:-18%;background:linear-gradient(150deg,#a8d5b0,#8fc59d)}
+.hill-front{right:-20%;bottom:-86px;background:linear-gradient(150deg,#83c58e,#62ad83);width:90%;height:205px}
+.garden-hint{position:absolute;z-index:3;left:10px;right:10px;top:54%;text-align:center;color:#fff;font:italic 15px 'Playfair Display';text-shadow:0 1px 5px #507f6c}
+.garden-fireflies{position:absolute;z-index:4;inset:0;pointer-events:none}
+.garden-fireflies i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff7ae;box-shadow:0 0 9px 3px #fff1a9;animation:firefly 3s ease-in-out infinite alternate}
+.garden-fireflies i:nth-child(1){left:14%;top:43%}.garden-fireflies i:nth-child(2){left:35%;top:28%;animation-delay:-1s}.garden-fireflies i:nth-child(3){left:65%;top:37%;animation-delay:-2s}.garden-fireflies i:nth-child(4){left:84%;top:55%;animation-delay:-.5s}.garden-fireflies i:nth-child(5){left:53%;top:65%;animation-delay:-1.6s}.garden-fireflies i:nth-child(6){left:24%;top:68%;animation-delay:-2.4s}.garden-fireflies i:nth-child(7){left:74%;top:19%;animation-delay:-.8s}.garden-fireflies i:nth-child(8){left:45%;top:46%;animation-delay:-1.9s}
+@keyframes firefly{from{opacity:.15;transform:scale(.6)}to{opacity:1;transform:scale(1.7)}}
+.planted-flower{position:absolute;z-index:5;width:var(--flower-size);height:80px;display:block;transform-origin:bottom center;animation:flowerGrow 1s cubic-bezier(.2,.9,.2,1) var(--flower-delay) both}
+.planted-flower b{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-size:var(--flower-size);font-weight:400;filter:drop-shadow(0 5px 4px #4b765533);animation:flowerSway 3.2s ease-in-out infinite alternate}
+.flower-stem{position:absolute;bottom:0;left:50%;height:47px;width:3px;background:linear-gradient(#70b86c,#43885e);border-radius:8px;transform:rotate(-4deg)}
+.flower-leaf{position:absolute;bottom:15px;left:calc(50% + 1px);width:16px;height:8px;border-radius:100% 0 100% 0;background:#66aa72;transform:rotate(-28deg)}
+@keyframes flowerSway{to{rotate:7deg}}
+@keyframes flowerGrow{from{transform:scale(.05) translateY(25px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.garden-status{max-width:570px;margin:8px auto 12px;display:flex;justify-content:space-between;gap:12px;color:#8a7197;font-size:11px;letter-spacing:.4px}
+.garden-actions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.garden-butterfly{position:absolute;z-index:7;font-size:25px;pointer-events:none;animation:butterflyFlight 6.5s ease-in-out var(--flight-delay) both}
+@keyframes butterflyFlight{0%{transform:translate(0,35px) scale(.6) rotate(-15deg);opacity:0}15%{opacity:1}50%{transform:translate(45px,-35px) scale(1.1) rotate(12deg)}100%{transform:translate(95px,-80px) scale(.7) rotate(-10deg);opacity:0}}
+.garden-awake{filter:saturate(1.12)}
+@media(max-width:560px){.garden-scene{height:290px}.garden-status{font-size:9px}.garden-sun{width:48px;height:48px;font-size:35px}}
+
+/* Build-your-own birthday cake */
+.cake-studio{max-width:570px;margin:20px auto 18px;padding:14px;border:1px solid #ead9f1;border-radius:26px;background:linear-gradient(145deg,#fff,#fff5fa);box-shadow:0 18px 48px #9e79ae1c}
+.cake-stage{position:relative;height:255px;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 85%,#fff 0,transparent 48%),linear-gradient(180deg,#eee8ff,#fff0f6);display:flex;align-items:flex-end;justify-content:center;padding-bottom:34px;isolation:isolate}
+.cake-sparkles{position:absolute;top:18px;left:0;right:0;text-align:center;color:#d2a3cf;letter-spacing:8px;animation:sparkleFloat 3s ease-in-out infinite}
+.cake-body{position:relative;z-index:3;width:220px;height:95px;border-radius:18px 18px 24px 24px;background:linear-gradient(90deg,#d58ba6,#f8c9d9 22%,#f6c1d3 78%,#c77d9e);box-shadow:inset 0 -12px 0 #ad6d8c44,0 12px 20px #8f63802a;transition:background .3s}
+.cake-top{position:absolute;z-index:4;bottom:118px;width:220px;height:35px;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#fff7,#fff0 65%),linear-gradient(90deg,#f1a9c6,#ffe1ec 50%,#e79bbb);border:2px solid #fff9;box-shadow:0 5px 9px #9d6d8c22;transition:background .3s}
+.cake-drip{position:absolute;z-index:5;top:-1px;width:22px;background:#f7d0df;border-radius:0 0 12px 12px;height:20px}.drip-one{left:35px;height:27px}.drip-two{left:104px;height:18px}.drip-three{right:32px;height:30px}
+.cake-decoration{position:absolute;z-index:6;top:10px;left:0;right:0;text-align:center;color:#a96c94;font-size:18px;text-shadow:0 1px 0 #fff}
+.cake-plate{position:absolute;z-index:2;bottom:23px;width:290px;height:22px;border-radius:50%;background:linear-gradient(#fff,#d9c9e5);box-shadow:0 7px 12px #9a80a433}
+.cake-topper{position:absolute;z-index:7;bottom:158px;left:50%;transform:translateX(-50%);font-size:22px;color:#c97fa8;text-shadow:0 0 10px #fff}
+.cake-candles{position:absolute;z-index:8;bottom:150px;left:50%;transform:translateX(-50%);display:flex;gap:25px}
+.candle{position:relative;width:10px;height:42px;border-radius:4px 4px 2px 2px;background:repeating-linear-gradient(135deg,#fff 0 5px,#d9a4d3 5px 9px);box-shadow:inset -2px 0 3px #8b608622}
+.candle i{position:absolute;left:50%;top:-16px;width:12px;height:17px;transform:translateX(-50%) scale(0);border-radius:50% 50% 45% 45%;background:radial-gradient(ellipse at 50% 72%,#fff9b8 0 18%,#ffc85b 45%,#f28b51 75%);filter:drop-shadow(0 0 7px #ffbd55);transition:transform .2s}
+.candles-lit .candle i{transform:translateX(-50%) scale(1);animation:flameDance .45s ease-in-out infinite alternate}
+@keyframes flameDance{to{transform:translateX(-50%) scale(.85) rotate(5deg)}}
+.candles-out .candle i{transform:translateX(-50%) scale(0);opacity:0}
+.cake-stage[data-frosting="lavender"] .cake-body{background:linear-gradient(90deg,#9b86ce,#d9c9f5 22%,#d9c9f5 78%,#8c78c1)}
+.cake-stage[data-frosting="lavender"] .cake-top{background:linear-gradient(90deg,#b7a3e4,#f0eaff 50%,#b29bdd)}
+.cake-stage[data-frosting="peach"] .cake-body{background:linear-gradient(90deg,#d58d75,#ffd2b8 22%,#ffd2b8 78%,#c97b68)}
+.cake-stage[data-frosting="peach"] .cake-top{background:linear-gradient(90deg,#f0b69a,#fff0df 50%,#e9a58c)}
+.cake-stage[data-frosting="mint"] .cake-body{background:linear-gradient(90deg,#78b6a2,#c4eadb 22%,#c4eadb 78%,#65a48e)}
+.cake-stage[data-frosting="mint"] .cake-top{background:linear-gradient(90deg,#a5d8c5,#eafff5 50%,#8bc9b4)}
+.cake-sparkle{animation:cakeGlow .7s ease-out}
+@keyframes cakeGlow{50%{filter:brightness(1.18) drop-shadow(0 0 18px #f5c9eb)}}
+.cake-controls{padding:16px 6px 4px}
+.cake-control-label{display:block;margin:8px 0 10px;color:#9a7a9f;font-size:9px;letter-spacing:1.7px;font-weight:800}
+.cake-swatches,.cake-decor-options,.cake-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.cake-swatch{width:34px;height:34px;border:3px solid white;border-radius:50%;box-shadow:0 0 0 1px #e2d3e7;cursor:pointer}
+.cake-swatch.selected{box-shadow:0 0 0 2px #9870a7,0 4px 12px #8d6fa744}
+.swatch-pink{background:#eaa6c4}.swatch-lavender{background:#b7a2e5}.swatch-peach{background:#f3b99b}.swatch-mint{background:#9ed5c0}
+.cake-decor-options button{border:1px solid #ead9ee;background:#fff;border-radius:18px;padding:9px 13px;color:#876b91;font-size:11px;cursor:pointer}
+.cake-message{min-height:25px;color:#a8759b;font:italic 15px 'Playfair Display';margin:8px auto 0}
+@media(max-width:560px){.cake-stage{height:235px}.cake-body,.cake-top{width:190px}.cake-plate{width:250px}.cake-candles{gap:20px}.cake-studio{padding:9px}}
