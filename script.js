@@ -45,7 +45,8 @@ document.getElementById('introContinue').addEventListener('click',async()=>{
   introScreen.hidden=true;
   authScreen.hidden=false;
   authMessage.textContent='Checking your private access…';
-  if(await checkExistingSession()){enterSite();return;}
+  // Always require the visitor to enter the password after opening the intro.
+  // A previously issued session cookie must not silently skip the visible password gate.
   authMessage.textContent='';
   passwordInput.focus();
 });
@@ -81,11 +82,53 @@ document.getElementById('textSize').addEventListener('change',event=>{
 });
 document.getElementById('reduceMotion').addEventListener('change',event=>document.body.classList.toggle('reduce-motion',event.target.checked));
 document.getElementById('highContrast').addEventListener('change',event=>document.body.classList.toggle('high-contrast',event.target.checked));
-document.querySelectorAll('.balloon').forEach(button=>button.addEventListener('click',()=>{
-  if(button.classList.contains('popped')||button.style.visibility==='hidden')return;
+const balloonButtons=[...document.querySelectorAll('.balloon')];
+let poppedBalloons=0;
+let balloonStreak=0;
+let balloonBonus=0;
+const balloonField=document.getElementById('balloons');
+function updateBalloonHud(){
+  document.getElementById('balloonScore').textContent=poppedBalloons+' / '+balloonButtons.length;
+  document.getElementById('balloonCombo').textContent='×'+balloonStreak;
+  document.getElementById('balloonBonus').textContent=balloonBonus;
+}
+function burstConfetti(button){
+  const fieldRect=balloonField.getBoundingClientRect();
+  const rect=button.getBoundingClientRect();
+  const x=rect.left-fieldRect.left+rect.width/2;
+  const y=rect.top-fieldRect.top+rect.height/2;
+  const symbols=['✦','✧','•','✿'];
+  for(let i=0;i<14;i++){
+    const bit=document.createElement('span');
+    bit.className='balloon-confetti';
+    bit.textContent=symbols[i%symbols.length];
+    bit.style.left=x+'px';bit.style.top=y+'px';
+    bit.style.setProperty('--dx',(Math.cos(i*Math.PI/7)*52)+'px');
+    bit.style.setProperty('--dy',(Math.sin(i*Math.PI/7)*52)+'px');
+    balloonField.appendChild(bit);
+    setTimeout(()=>bit.remove(),720);
+  }
+}
+balloonButtons.forEach(button=>button.addEventListener('click',()=>{
+  if(button.classList.contains('popped'))return;
+  button.classList.add('popped');
+  poppedBalloons++;
+  balloonStreak++;
+  if(balloonStreak%3===0)balloonBonus+=5;
+  updateBalloonHud();
+  burstConfetti(button);
   document.getElementById('balloonText').textContent=button.dataset.compliment+' 💗';
-  button.classList.add('popped');setTimeout(()=>{button.classList.remove('popped');button.style.visibility='hidden';},260);
+  if(poppedBalloons===balloonButtons.length){
+    document.getElementById('balloonText').textContent='All ten balloons popped! You unlocked a little festival of smiles. ✨';
+  }
 }));
+document.getElementById('balloonReset').addEventListener('click',()=>{
+  poppedBalloons=0;balloonStreak=0;balloonBonus=0;
+  balloonButtons.forEach(button=>button.classList.remove('popped'));
+  document.getElementById('balloonText').textContent='🎀 The balloons are back! Pop them all again.';
+  updateBalloonHud();
+});
+updateBalloonHud();
 let hits=0;
 const gameWorld=document.getElementById('gameWorld');
 const playerCannon=document.getElementById('playerCannon');
