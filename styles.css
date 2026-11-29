@@ -100,7 +100,7 @@ body{background:radial-gradient(ellipse at 12% 5%,#f8d9eb 0,transparent 32%),rad
 .heart-game-shell{max-width:560px;margin:22px auto 0;padding:12px;border:1px solid #e8d9fa;border-radius:26px;background:linear-gradient(145deg,#f9f5ff,#fff5fa);box-shadow:0 18px 50px #8f72b322}
 .heart-game-hud{display:flex;justify-content:space-around;gap:8px;padding:6px 4px 12px;color:#8d75a8;font-size:9px;font-weight:800;letter-spacing:1.4px}
 .heart-game-hud b{color:#694d91;font-size:13px;margin-left:4px}
-.heart-game-world{height:340px;position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#34345f,#171b3d 72%,#11162d);border:1px solid #7976b0;touch-action:pan-y;isolation:isolate}
+.heart-game-world{height:340px;position:relative;overflow:hidden;border-radius:18px;touch-action:none;background:radial-gradient(ellipse at 50% 0%,#34345f,#171b3d 72%,#11162d);border:1px solid #7976b0;touch-action:pan-y;isolation:isolate}
 .heart-game-world:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.6px),radial-gradient(#c6baff 1px,transparent 1.7px);background-size:47px 43px,71px 61px;background-position:5px 8px,23px 19px;opacity:.43}
 .heart-game-world:after{content:"";position:absolute;left:0;right:0;bottom:0;height:45px;background:linear-gradient(transparent,#a48ad52b);pointer-events:none}
 .heart-game-stars{position:absolute;top:12px;left:0;width:100%;text-align:center;color:#d6d1ff;letter-spacing:8px;font-size:11px;opacity:.65}
