@@ -9,7 +9,11 @@ A mobile-first, romantic surprise website for Wafa. This repository is being dev
 - Responsive visitor shell with page navigation, back/next controls and page selector.
 - Journey progress indicator.
 - Accessibility settings: text size, reduced motion and higher contrast.
-- Seven-page Wafa-focused visitor experience with a birthday welcome, letter, balloon game, compliment cannon, three interactive gifts, a playful reveal and final message. The reference project's photos and photo gallery are intentionally excluded.
+- Twelve-page Wafa-focused visitor experience with a birthday welcome, letter, balloon game, compliment cannon, three interactive gifts, a heart-catching arcade, ten promises, wish jar, flower garden, 100 reasons, a star-message sky and final message. The reference project's photos and photo gallery are intentionally excluded.
+
+## Authentication configuration
+
+The visitor password gate uses the existing server-side Pages Functions. Keep the `VISITOR_PASSWORD` and `SESSION_SECRET` environment variables private in Cloudflare Pages; never put them in this repository.
 
 ## Important: secure access is not configured yet
 
