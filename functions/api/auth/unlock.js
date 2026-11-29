@@ -1,4 +1,4 @@
-import { constantTimeEqual, createSessionCookie, jsonResponse } from "../../../_utils/session.js";
+import { constantTimeEqual, createSessionCookie, jsonResponse } from "../../_utils/session.js";
 
 export async function onRequestPost({ request, env }) {
   if (!env.VISITOR_PASSWORD || !env.SESSION_SECRET || env.SESSION_SECRET.length < 32) {
