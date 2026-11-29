@@ -1,32 +1,47 @@
 # Dear Wafa 💌
 
-A pink-and-lavender interactive surprise website, built as a mobile-first static frontend.
+A mobile-first, romantic surprise website for Wafa. This repository is being developed in stages.
 
-## Preview locally
-Open `index.html` in a browser, or use a local static server.
+## Current stage: visitor foundation
 
-## Deploy with GitHub Pages
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Choose branch `main` and folder `/ (root)`, then save.
-4. GitHub Pages will provide the public URL after deployment.
+- Magical animated intro before the password screen.
+- Password form wired to a server-side authentication API contract.
+- Responsive visitor shell with page navigation, back/next controls and page selector.
+- Journey progress indicator.
+- Accessibility settings: text size, reduced motion and higher contrast.
+- Existing seven-page prototype content retained as the initial visitor experience.
+
+## Important: secure access is not configured yet
+
+The frontend calls these same-origin endpoints:
+
+- `POST /api/auth/unlock` with JSON `{"password":"…"}`; expected success response: `{"authenticated":true}`.
+- `GET /api/auth/session`; expected success response: `{"authenticated":true}`.
+
+The backend must verify the password using a server-side secret and issue a secure HttpOnly session cookie. The password must never be placed in frontend JavaScript, HTML, Git history, or public repository settings. Until the backend is deployed, the password screen will report that secure access is not connected. Do not upload private photos yet.
+
+## Local preview
+
+Open `index.html` in a browser or use a local static server. The intro and password UI can be inspected, but entering the site requires the authentication API to be configured.
+
+## Planned technical architecture
+
+- Cloudflare Pages for hosting
+- Cloudflare Workers for authentication and protected APIs
+- Cloudflare D1 for content, progress and limited analytics
+- Cloudflare R2 for private media
+
+These services still need to be configured. No deployment or live authentication is implied by the current frontend commit.
 
 ## Personalisation still to add
-- Personal relationship message
-- User-provided photos
-- User-provided Hindi song/audio
+
+- Personal letter and relationship message
+- 20–30 user-provided photos and five scrapbook pages
+- User-provided music/audio
 - Birthday date and birthday content
-- Final password/authentication setup
+- 100 reasons, 10 promises, secret messages and final signature
+- Expanded games, surprises, visitor responses and admin dashboard
 
-## Privacy and security status
-This initial version is a frontend preview. It does **not** implement real password protection or secure private photo storage. Do not upload private photos or secrets to this public static site yet. A client-side password prompt is not security; private content requires server-side authentication and protected storage. Browser-local visit messages are stored on the current device only and do not sync between devices.
+## Privacy notes
 
-Photo-download prevention cannot be guaranteed on the web; the site can only discourage casual saving.
-
-## Current features
-- Responsive layout for mobile and desktop
-- Cinematic gift-box intro
-- Story, letter, reasons, garden, quiz, open-when notes and final message sections
-- Interactive flowers, surprise messages and animations
-- Different welcome line on repeat visits
-- Placeholder spaces for later personalisation
+A client-side password prompt is not security. Private pages and media require server-side authentication and protected storage. Browser-based photo-download prevention cannot be guaranteed.
