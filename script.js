@@ -26,6 +26,8 @@ function showPage(n){
   document.getElementById('progressLabel').textContent=current===pages.length-1?'You reached the final page':'A little journey, just for you';
   window.scrollTo({top:0,behavior:document.body.classList.contains('reduce-motion')?'auto':'smooth'});
   if(current===3)startGame();else stopGame();
+  if(current===5)startHeartGame();else stopHeartGame();
+  if(current===5)startHeartGame();else stopHeartGame();
 }
 function enterSite(){
   unlocked=true;introScreen.hidden=true;authScreen.hidden=true;siteShell.hidden=false;
@@ -243,8 +245,144 @@ document.querySelectorAll('.gift-card').forEach(button=>button.addEventListener(
   button.setAttribute('aria-expanded',String(isOpen));
   button.querySelector('small').textContent=isOpen?'A little note for you':'Tap to open';
 }));
-document.getElementById('loveButton').addEventListener('click',()=>{
-  document.getElementById('loveResult').textContent='More than all the stars in the sky… and still growing. ♡';
-  const box=document.getElementById('heartRain');
-  for(let i=0;i<22;i++){const heart=document.createElement('span');heart.className='heart';heart.textContent=['💗','♡','💖','✨'][i%4];heart.style.left=Math.random()*95+'%';heart.style.bottom='5px';heart.style.fontSize=(16+Math.random()*20)+'px';box.appendChild(heart);setTimeout(()=>heart.remove(),2200);}
+
+// Heart Catcher: falling hearts, pointer-drag basket, combo scoring and milestone notes.
+const heartWorld=document.getElementById('heartGameWorld');
+const heartBasket=document.getElementById('heartBasket');
+const heartScoreEl=document.getElementById('heartScore');
+const heartComboEl=document.getElementById('heartCombo');
+const heartLivesEl=document.getElementById('heartLives');
+const heartStatus=document.getElementById('heartGameStatus');
+const heartMilestone=document.getElementById('heartMilestone');
+const milestoneMessage=document.getElementById('milestoneMessage');
+const milestoneCountdown=document.getElementById('milestoneCountdown');
+const heartCompliments=[
+  'Your kindness is a quiet kind of magic. Keep sharing it with the world.',
+  'You deserve days filled with peaceful moments and reasons to smile.',
+  'Your ideas, hopes and dreams are worth giving a chance.',
+  'You have your own beautiful way of making ordinary moments memorable.',
+  'Keep growing at your own pace. There is no need to rush your story.',
+  'You deserve the same care and encouragement you give to others.'
+];
+let heartGameActive=false,heartFrame=0,heartLast=0,heartSpawn=0,heartScore=0,heartCombo=0,heartLives=3,heartPlayerX=.5,heartDirection=0,heartDrops=[],heartSpawned=0,heartMilestoneTimer=0,heartMilestoneUntil=0,heartPointerDown=false;
+function positionBasket(){heartBasket.style.left=(heartPlayerX*100)+'%';}
+function spawnFallingHeart(){
+  const golden=(heartSpawned+1)%8===0;
+  const size=golden?34:24+Math.random()*15;
+  const el=document.createElement('span');
+  el.className='falling-heart'+(golden?' golden-heart':'');
+  el.textContent=golden?'♥':['♥','♡','💗'][Math.floor(Math.random()*3)];
+  el.style.fontSize=size+'px';
+  heartWorld.appendChild(el);
+  heartDrops.push({el,x:22+Math.random()*(heartWorld.clientWidth-44),y:-40,size,speed:95+Math.random()*75,golden});
+  heartSpawned++;
+}
+function updateHeartHud(){
+  heartScoreEl.textContent=heartScore;
+  heartComboEl.textContent='×'+heartCombo;
+  heartLivesEl.textContent='♥ '.repeat(heartLives).trim()||'0';
+}
+function showHeartMilestone(){
+  const msg=heartCompliments[Math.floor((heartScore/10-1)%heartCompliments.length)];
+  milestoneMessage.textContent=msg;
+  heartMilestone.hidden=false;
+  heartMilestoneUntil=performance.now()+3000;
+  let seconds=3;
+  milestoneCountdown.textContent='Back to the game in 3…';
+  clearInterval(heartMilestoneTimer);
+  heartMilestoneTimer=setInterval(()=>{
+    seconds--;
+    if(seconds>0)milestoneCountdown.textContent='Back to the game in '+seconds+'…';
+    else{clearInterval(heartMilestoneTimer);heartMilestone.hidden=true;if(heartGameActive)heartStatus.textContent='KEEP CATCHING · YOU ARE DOING GREAT';}
+  },1000);
+  heartStatus.textContent='MILESTONE UNLOCKED · A NOTE FOR WAFA';
+}
+function catchFallingHeart(index){
+  const heart=heartDrops.splice(index,1)[0];
+  heart.el.classList.add('heart-caught');
+  setTimeout(()=>heart.el.remove(),300);
+  heartCombo++;
+  heartScore+=heart.golden?5:1;
+  updateHeartHud();
+  heartStatus.textContent=heart.golden?'GOLDEN HEART! +5 POINTS ✨':'NICE CATCH! COMBO ×'+heartCombo;
+  if([10,25,50].includes(heartScore)||([10,25,50].some(n=>heartScore>n&&heartScore-heartCombo<n))){
+    showHeartMilestone();
+  }
+}
+function moveHeartBasketTo(clientX){
+  const rect=heartWorld.getBoundingClientRect();
+  heartPlayerX=Math.max(.09,Math.min(.91,(clientX-rect.left)/rect.width));
+  positionBasket();
+}
+function heartGameLoop(now){
+  if(!heartGameActive)return;
+  if(!heartWorld.isConnected||!heartWorld.closest('.page').classList.contains('active')){stopHeartGame();return;}
+  const dt=Math.min((now-heartLast)/1000,.04);heartLast=now;
+  const width=heartWorld.clientWidth,height=heartWorld.clientHeight;
+  const paused=now<heartMilestoneUntil;
+  if(!paused){
+    if(heartDirection){heartPlayerX=Math.max(.09,Math.min(.91,heartPlayerX+heartDirection*dt*.72));positionBasket();}
+    heartSpawn+=dt;
+    if(heartSpawn>.72){heartSpawn=0;spawnFallingHeart();}
+    const basketCenter=heartPlayerX*width,basketY=height-48;
+    for(let i=heartDrops.length-1;i>=0;i--){
+      const heart=heartDrops[i];heart.y+=heart.speed*dt;
+      heart.el.style.left=heart.x+'px';heart.el.style.top=heart.y+'px';
+      heart.el.style.transform='translate(-50%,-50%) rotate('+(Math.sin(now/240+i)*12)+'deg)';
+      if(heart.y>=basketY-5&&heart.y<=basketY+22&&Math.abs(heart.x-basketCenter)<58){catchFallingHeart(i);continue;}
+      if(heart.y>height+28){heart.el.remove();heartDrops.splice(i,1);heartCombo=0;heartLives=Math.max(0,heartLives-1);updateHeartHud();
+        if(heartLives===0){heartStatus.textContent='GAME OVER · YOUR SCORE: '+heartScore;stopHeartGame();return;}
+      }
+    }
+  }
+  heartFrame=requestAnimationFrame(heartGameLoop);
+}
+function startHeartGame(){
+  if(heartGameActive)return;
+  heartGameActive=true;heartLast=performance.now();heartStatus.textContent='CATCH THE HEARTS · GOLDEN ONES ARE RARE';
+  heartFrame=requestAnimationFrame(heartGameLoop);
+}
+function stopHeartGame(){
+  heartGameActive=false;cancelAnimationFrame(heartFrame);heartDirection=0;heartPointerDown=false;
+}
+function resetHeartGame(){
+  stopHeartGame();clearInterval(heartMilestoneTimer);heartMilestone.hidden=true;heartMilestoneUntil=0;
+  heartDrops.forEach(h=>h.el.remove());heartDrops=[];heartScore=0;heartCombo=0;heartLives=3;heartSpawn=0;heartSpawned=0;heartPlayerX=.5;positionBasket();updateHeartHud();startHeartGame();
+}
+function bindHeartMove(id,direction){
+  const button=document.getElementById(id);
+  button.addEventListener('pointerdown',event=>{event.preventDefault();heartDirection=direction;button.setPointerCapture(event.pointerId);heartPlayerX=Math.max(.09,Math.min(.91,heartPlayerX+direction*.08));positionBasket();});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(type=>button.addEventListener(type,()=>{if(heartDirection===direction)heartDirection=0;}));
+}
+bindHeartMove('heartLeft',-1);bindHeartMove('heartRight',1);
+heartWorld.addEventListener('pointerdown',event=>{heartPointerDown=true;moveHeartBasketTo(event.clientX);});
+heartWorld.addEventListener('pointermove',event=>{if(heartPointerDown)moveHeartBasketTo(event.clientX);});
+['pointerup','pointercancel','pointerleave'].forEach(type=>heartWorld.addEventListener(type,()=>{heartPointerDown=false;}));
+document.getElementById('heartRestart').addEventListener('click',resetHeartGame);
+document.getElementById('nextReason').addEventListener('click',()=>{
+  const list=["Your curiosity makes the world feel bigger.","You notice little details others might miss.","Your laugh can turn a regular moment into a memory.","You have ideas that are uniquely yours.","You keep learning, even when something feels new.","Your kindness can make someone feel welcome.","You bring your own colour into every room.","You deserve time to rest and recharge.","You can make simple things feel special.","Your perspective matters.","You have the courage to try again.","You are allowed to take things at your own pace.","You can find beauty in unexpected places.","Your creativity deserves space to grow.","You make memories in your own special way.","You have a voice worth hearing.","You can be proud of small steps.","You deserve friends who cheer you on.","Your hopes are worth taking seriously.","You make the world a little more interesting.","You are more than one difficult day.","You can learn something from every chapter.","Your enthusiasm is contagious.","You deserve to feel appreciated.","You have your own kind of sparkle.","You can choose a fresh start.","Your questions help you discover new things.","You bring warmth to ordinary conversations.","You are allowed to be a work in progress.","You can turn ideas into something real.","You deserve peaceful mornings.","Your determination can take you far.","You have so many stories still to write.","You can make someone feel included.","Your individuality is worth celebrating.","You are allowed to say no when you need to.","Your future has room for wonderful surprises.","You deserve encouragement, especially from yourself.","You can find strength in asking for help.","Your small wins count.","You make thoughtful moments matter.","You can grow without comparing your journey.","Your imagination has no tiny limits.","You deserve laughter that feels effortless.","You can make a difference in quiet ways.","Your patience can become a superpower.","You bring a fresh point of view.","You are worthy of respect on every kind of day.","You can be both brave and gentle.","You deserve to be celebrated just as you are.","You can turn a page whenever you are ready.","Your dreams can evolve with you.","You have the ability to surprise yourself.","You can make room for joy today.","Your effort matters, even when unseen.","You deserve people who listen.","You can create traditions that feel like you.","Your presence can be reassuring.","You can learn at your own rhythm.","Your next chapter is still unwritten.","You deserve moments of calm.","You have a lot left to discover.","Your kindness can travel further than you know.","You can make ordinary days memorable.","Your ideas deserve a chance.","You are allowed to change your mind.","You can celebrate someone else and still shine.","You deserve honest and gentle words.","You can find a little magic in the everyday.","Your interests make life richer.","You can keep going one step at a time.","You deserve to feel safe being yourself.","Your perspective can open new doors.","You have the power to make thoughtful choices.","Your future self will thank you for trying.","You can bring hope into a hard moment.","You deserve a break without guilt.","Your talents can grow with practice.","You can make something beautiful from an idea.","Your story belongs to you.","You can be proud of how far you have come.","You deserve a day that feels like sunshine.","Your smile is worth sharing when it comes naturally.","You can keep your sense of wonder.","Your goals are worth taking one step toward.","You deserve supportive people around you.","You can find joy in small discoveries.","Your honesty is valuable.","You can be gentle with yourself while growing.","Your dreams deserve a little space.","You make this world more colourful by being yourself.","You deserve kindness in every season.","You can always begin with one small step.","There are still countless lovely moments ahead.","You are worth celebrating today and every day."];
+  const count=Number(document.getElementById('reasonNumber').dataset.count||0);
+  if(count>=100){document.getElementById('reasonCard').textContent='And reason number 100: simply because you are you. Keep that close. ♡';return;}
+  const next=count+1;
+  document.getElementById('reasonNumber').innerHTML=String(next).padStart(2,'0')+' <span>/ 100</span>';
+  document.getElementById('reasonNumber').dataset.count=String(next);
+  document.getElementById('reasonCard').textContent=list[(next-1)%list.length];
+  document.getElementById('reasonProgress').style.width=next+'%';
+  document.getElementById('nextReason').textContent=next===100?'You found all 100 ♡':'Reveal a reason ♡';
 });
+const wishes=['May today bring you one lovely surprise.','May you feel proud of a little thing you do today.','May you find time for something that makes you happy.','May a kind word find its way to you.','May your plans unfold at a pace that feels right.','May you discover something that makes you curious.','May you get a peaceful moment just for yourself.','May you remember how much you have already learned.','May laughter find you in an unexpected moment.','May tomorrow bring a fresh reason to hope.'];
+let wishIndex=0;
+document.getElementById('drawWish').addEventListener('click',()=>{
+  const wish=wishes[wishIndex%wishes.length];wishIndex++;
+  document.getElementById('wishNote').textContent=wish;
+  document.getElementById('wishCount').textContent=(wishes.length-wishIndex%wishes.length)+' little wishes left in this round';
+});
+document.getElementById('plantFlower').addEventListener('click',()=>{
+  const garden=document.getElementById('flowerGarden');const hint=garden.querySelector('.garden-hint');if(hint)hint.remove();
+  const flowers=['🌷','🌼','🌸','🌺','🪻','🌻','💐'];const flower=document.createElement('span');flower.className='planted-flower';flower.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+  flower.style.left=(5+Math.random()*85)+'%';flower.style.top=(8+Math.random()*75)+'%';flower.style.animationDelay=(Math.random()*.3)+'s';garden.appendChild(flower);
+  const count=garden.querySelectorAll('.planted-flower').length;document.getElementById('gardenCount').textContent=count+' flower'+(count===1?'':'s')+' blooming';
+});
+document.getElementById('starMap').querySelectorAll('.message-star').forEach(star=>star.addEventListener('click',()=>{
+  document.getElementById('starMessage').textContent=star.dataset.message;star.classList.add('star-chosen');
+}));
