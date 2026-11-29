@@ -70,16 +70,25 @@
         <article class="paper"><div class="paper-top">A LITTLE LETTER <span>♡</span></div><h3>Dear Wafa,</h3><p>I don't know where to begin, but I know this is all for you...</p><p>Wafa, I hope this little letter reminds you that you deserve to be celebrated, appreciated and surrounded by good things. I made this page as a small place for warm words, happy thoughts and a few surprises.</p><p class="placeholder">My personal words for you will be added here soon. Until then, let this little letter remind you to keep smiling and being wonderfully yourself. 💗</p><div class="sign">With lots of care, <b>♡</b></div></article>
         <button class="next primary-button" type="button">Next surprise <b>→</b></button>
       </section>
-      <section class="page game-page" data-page="2" aria-label="Balloon game">
-        <span class="eyebrow">PAGE THREE · A LITTLE GAME</span><h2>Pop a balloon,<br><em>find a compliment!</em></h2><p>Tap any balloon and discover a little thing worth celebrating about you.</p>
-        <div class="balloon-field" id="balloons">
-          <button class="balloon b1" type="button" data-compliment="Your smile can brighten an ordinary day." aria-label="Pop balloon one">🎈</button>
-          <button class="balloon b2" type="button" data-compliment="Your kindness is one of your lovely little superpowers." aria-label="Pop balloon two">🎈</button>
-          <button class="balloon b3" type="button" data-compliment="The way you talk makes even simple moments memorable." aria-label="Pop balloon three">🎈</button>
-          <button class="balloon b4" type="button" data-compliment="Your personality is wonderfully, completely yours." aria-label="Pop balloon four">🎈</button>
-          <button class="balloon b5" type="button" data-compliment="You deserve to feel appreciated every single day." aria-label="Pop balloon five">🎈</button>
+      <section class="page game-page" data-page="2" aria-label="Balloon popping arcade">
+        <span class="eyebrow">PAGE THREE · THE BALLOON ARCADE</span><h2>Pop the colour,<br><em>catch a little joy!</em></h2><p>Tap the floating balloons, enjoy the pop effects and uncover ten cheerful notes for Wafa.</p>
+        <div class="balloon-hud"><span>POPPED <b id="balloonScore">0 / 10</b></span><span>STREAK <b id="balloonCombo">×0</b></span><span>✨ BONUS <b id="balloonBonus">0</b></span></div>
+        <div class="balloon-field" id="balloons" aria-label="Ten floating balloons to pop">
+          <button class="balloon b1" type="button" data-compliment="Your smile can brighten an ordinary day." aria-label="Pop balloon one"><span></span></button>
+          <button class="balloon b2" type="button" data-compliment="Your kindness is one of your lovely little superpowers." aria-label="Pop balloon two"><span></span></button>
+          <button class="balloon b3" type="button" data-compliment="The way you talk makes even simple moments memorable." aria-label="Pop balloon three"><span></span></button>
+          <button class="balloon b4" type="button" data-compliment="Your personality is wonderfully, completely yours." aria-label="Pop balloon four"><span></span></button>
+          <button class="balloon b5" type="button" data-compliment="You deserve to feel appreciated every single day." aria-label="Pop balloon five"><span></span></button>
+          <button class="balloon b6" type="button" data-compliment="Your ideas bring fresh colour to the world around you." aria-label="Pop balloon six"><span></span></button>
+          <button class="balloon b7" type="button" data-compliment="You make ordinary moments feel a little more special." aria-label="Pop balloon seven"><span></span></button>
+          <button class="balloon b8" type="button" data-compliment="Your curiosity and creativity are worth celebrating." aria-label="Pop balloon eight"><span></span></button>
+          <button class="balloon b9" type="button" data-compliment="You deserve happy surprises and peaceful little moments." aria-label="Pop balloon nine"><span></span></button>
+          <button class="balloon b10" type="button" data-compliment="Keep being yourself; that is already something wonderful." aria-label="Pop balloon ten"><span></span></button>
+          <div class="balloon-floor" aria-hidden="true"></div>
         </div>
-        <div class="reveal" id="balloonText" aria-live="polite">🎀 Choose a balloon to pop it!</div><button class="next primary-button" type="button">Next game <b>→</b></button>
+        <div class="reveal" id="balloonText" aria-live="polite">🎀 Tap a balloon to pop it!</div>
+        <button class="action secondary" id="balloonReset" type="button">Refill balloons ↻</button>
+        <button class="next primary-button" type="button">Next game <b>→</b></button>
       </section>
       <section class="page game-page" data-page="3" aria-label="Compliment game">
         <span class="eyebrow">PAGE FOUR · ARCADE TIME</span><h2>The compliment<br><em>cannon</em></h2><p>Fire a glowing energy shot, hit a meteor and reveal a new compliment.</p>
