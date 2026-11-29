@@ -9,7 +9,7 @@ A mobile-first, romantic surprise website for Wafa. This repository is being dev
 - Responsive visitor shell with page navigation, back/next controls and page selector.
 - Journey progress indicator.
 - Accessibility settings: text size, reduced motion and higher contrast.
-- Existing seven-page prototype content retained as the initial visitor experience.
+- Seven-page Wafa-focused visitor experience with a birthday welcome, letter, balloon game, compliment cannon, three interactive gifts, a playful reveal and final message. The reference project's photos and photo gallery are intentionally excluded.
 
 ## Important: secure access is not configured yet
 
@@ -36,7 +36,7 @@ These services still need to be configured. No deployment or live authentication
 ## Personalisation still to add
 
 - Personal letter and relationship message
-- 20–30 user-provided photos and five scrapbook pages
+- Optional scrapbook content can be added later only if requested; no photos are currently included
 - User-provided music/audio
 - Birthday date and birthday content
 - 100 reasons, 10 promises, secret messages and final signature
@@ -57,7 +57,7 @@ Before deployment, create a Cloudflare Pages project connected to this repositor
 
 Set the variables for the production environment (and preview environment only if you intend to test there). Redeploy after adding or changing secrets. The API deliberately returns a configuration error until both secrets are present.
 
-The current visitor session lasts eight hours. Rate limiting and the remaining admin authentication / private-media controls are still future work; do not upload private photos until those controls are complete. This code has been committed but has not yet been deployed or tested against a live Cloudflare Pages project.
+The current visitor session lasts eight hours. The current visitor experience is image-free: no personal photos or imported image assets from the reference project are included. Rate limiting and the remaining admin authentication / private-media controls are still future work; do not upload private photos until those controls are complete. This code has been committed but has not yet been deployed or tested against a live Cloudflare Pages project.
 
 ## Privacy notes
 
