@@ -125,6 +125,11 @@ document.getElementById('resetGame').addEventListener('click',()=>{
   document.getElementById('cannon').classList.remove('recoil');
   document.querySelectorAll('.rock').forEach(rock=>rock.classList.remove('target-hit'));
 });
+document.querySelectorAll('.gift-card').forEach(button=>button.addEventListener('click',()=>{
+  const isOpen=button.classList.toggle('opened');
+  button.setAttribute('aria-expanded',String(isOpen));
+  button.querySelector('small').textContent=isOpen?'A little note for you':'Tap to open';
+}));
 document.getElementById('loveButton').addEventListener('click',()=>{
   document.getElementById('loveResult').textContent='More than all the stars in the sky… and still growing. ♡';
   const box=document.getElementById('heartRain');
