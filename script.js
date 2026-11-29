@@ -94,6 +94,9 @@ function shoot(){
   const cannon=document.getElementById('cannon');
   const rocks=[...document.querySelectorAll('.rock')];
   const target=rocks[hits%rocks.length];
+  const arcadeRect=arcade.getBoundingClientRect();
+  const targetRect=target.getBoundingClientRect();
+  shot.style.setProperty('--shot-x',(targetRect.left+targetRect.width/2-(arcadeRect.left+arcadeRect.width/2))+'px');
   const text=document.getElementById('hitText');
   cannon.classList.remove('recoil');
   shot.classList.remove('launching');
