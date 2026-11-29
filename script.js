@@ -347,7 +347,7 @@ function stopHeartGame(){
 }
 function resetHeartGame(){
   stopHeartGame();clearInterval(heartMilestoneTimer);heartMilestone.hidden=true;heartMilestoneUntil=0;
-  heartDrops.forEach(h=>h.el.remove());heartDrops=[];heartScore=0;heartCombo=0;heartLives=3;heartSpawn=0;heartSpawned=0;heartPlayerX=.5;positionBasket();updateHeartHud();startHeartGame();
+  heartDrops.forEach(h=>h.el.remove());heartDrops=[];heartScore=0;heartCombo=0;heartLives=3;heartSpawn=0;heartSpawned=0;heartMilestonesShown.clear();heartPlayerX=.5;positionBasket();updateHeartHud();startHeartGame();
 }
 function bindHeartMove(id,direction){
   const button=document.getElementById(id);
