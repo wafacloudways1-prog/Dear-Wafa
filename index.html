@@ -1,103 +1,12 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff0f7">
-  <meta name="description" content="A little universe made especially for Wafa.">
-  <title>Dear Wafa 💌</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="Dear Wafa home"><span class="brand-mark">♡</span> Dear Wafa <span>💌</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    <nav id="mainNav">
-      <a href="#story">Our story</a><a href="#letter">A letter</a><a href="#reasons">Reasons</a><a href="#garden">Garden</a><a href="#games">Little games</a><a href="#openwhen">Open when</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero section" id="home">
-      <div class="hero-copy">
-        <span class="eyebrow">A LITTLE UNIVERSE, JUST FOR YOU</span>
-        <h1>I made something<br><em>special just for you</em> 🥹</h1>
-        <p class="hero-lead">A collection of little moments, warm words, tiny surprises and all the things I wanted you to see.</p>
-        <div class="hero-actions"><a class="button primary" href="#surprise">Open your surprise <span>↗</span></a><a class="text-link" href="#story">Take a little tour ↓</a></div>
-        <div class="hero-note"><span class="sparkle">✦</span> Made with care, one little detail at a time</div>
-      </div>
-      <div class="hero-art">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="hero-flower flower-a">✿</div><div class="hero-flower flower-b">✾</div>
-        <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open the gift"><div class="gift-lid"></div><div class="gift-box"><span>♡</span></div><div class="gift-ribbon"></div><div class="gift-bow">∞</div></div>
-        <span class="floating-note note-a">for you ♡</span><span class="floating-note note-b">a little magic ✨</span>
-      </div>
-    </section>
-
-    <section class="welcome-strip"><span>♡</span> Some things are too lovely to fit into one message. <span>♡</span></section>
-
-    <section class="section two-col" id="story">
-      <div class="section-heading"><span class="eyebrow">CHAPTER ONE</span><h2>And then, our<br><em>story began...</em></h2><p>Some connections begin in the most unexpected ways. Ours began through mutual friends, and slowly became a collection of moments worth keeping.</p></div>
-      <article class="story-card glass"><div class="story-icon">🌷</div><span class="card-kicker">A LITTLE BEGINNING</span><h3>One connection, many memories</h3><p>There was Mahim, my best friend, and your cousin. Somehow, through that connection, our paths crossed. The rest of this story is still being written.</p><span class="card-foot">Our story · To be continued</span></article>
-    </section>
-
-    <section class="section letter-section" id="letter">
-      <div class="section-heading centered"><span class="eyebrow">A NOTE FROM THE HEART</span><h2>A little letter,<br><em>just for Wafa</em></h2></div>
-      <article class="letter-card">
-        <div class="letter-top"><span>✉</span><span>01 / A LITTLE LETTER</span><span>♡</span></div>
-        <h3>Dear Wafa, I don't know where to begin, but I know this is all for you...</h3>
-        <p>Maybe words won't ever be enough to explain how much you mean, but I still wanted to try. So here's a tiny corner of the internet filled with things that remind me of you.</p>
-        <p class="placeholder-note">Your personal message will be added here later. This space is waiting for your words.</p>
-        <div class="letter-sign">With lots of care, <span>♡</span></div>
-      </article>
-    </section>
-
-    <section class="section" id="reasons">
-      <div class="section-heading centered"><span class="eyebrow">LITTLE THINGS I NOTICE</span><h2>Reasons you're <em>so special</em></h2><p>Not a complete list. Just a few reminders that you deserve to hear.</p></div>
-      <div class="reason-grid">
-        <article class="reason-card"><span>☀</span><h3>Your smile</h3><p>It can make an ordinary moment feel brighter.</p></article>
-        <article class="reason-card"><span>🦋</span><h3>Your personality</h3><p>The little things that make you unmistakably you.</p></article>
-        <article class="reason-card"><span>💬</span><h3>The way you talk</h3><p>Even everyday conversations become memories.</p></article>
-        <article class="reason-card"><span>🌸</span><h3>Your caring nature</h3><p>The kindness you show in your own little ways.</p></article>
-        <article class="reason-card"><span>✨</span><h3>Your voice & eyes</h3><p>Details that make you wonderfully you.</p></article>
-        <article class="reason-card"><span>💗</span><h3>Simply everything</h3><p>There are too many reasons to fit on one page.</p></article>
-      </div>
-    </section>
-
-    <section class="section garden-section" id="garden">
-      <div class="section-heading centered"><span class="eyebrow">A PLACE TO PAUSE</span><h2>Your little <em>flower garden</em></h2><p>Tap the garden and watch a few flowers bloom. 🌷</p></div>
-      <div class="garden" id="gardenArea" aria-label="Interactive flower garden"><div class="garden-sky">✦　♡　✧　♡　✦</div><div class="ground"></div><button class="flower-stem stem-one" aria-label="Bloom a flower"><span>🌷</span></button><button class="flower-stem stem-two" aria-label="Bloom a flower"><span>🌼</span></button><button class="flower-stem stem-three" aria-label="Bloom a flower"><span>🌸</span></button><button class="flower-stem stem-four" aria-label="Bloom a flower"><span>🌺</span></button><div class="garden-message" id="gardenMessage">A little love makes everything bloom.</div></div>
-    </section>
-
-    <section class="section games-section" id="games">
-      <div class="section-heading centered"><span class="eyebrow">A LITTLE PLAY TIME</span><h2>Let's see what <em>you know</em></h2><p>A tiny quiz, just for fun. You can try again anytime.</p></div>
-      <div class="quiz-card glass" id="quizCard"><div class="quiz-progress"><span id="quizCount">QUESTION 1 OF 3</span><span id="quizScore">♡ 0 points</span></div><h3 id="quizQuestion">Where did our story begin?</h3><div class="quiz-options" id="quizOptions"></div><p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p><button class="button primary hidden" id="nextQuestion">Next question →</button></div>
-      <div class="mini-surprises"><button class="surprise-tile" id="heartReveal"><span>💗</span><strong>Choose a heart</strong><small>Unlock a tiny message</small></button><button class="surprise-tile" id="hugButton"><span>🫶</span><strong>Virtual hug</strong><small>Tap for a warm reminder</small></button><button class="surprise-tile" id="wishButton"><span>🌠</span><strong>Make a wish</strong><small>Send a wish into the stars</small></button></div>
-      <p class="surprise-output" id="surpriseOutput" aria-live="polite"></p>
-    </section>
-
-    <section class="section open-when-section" id="openwhen">
-      <div class="section-heading centered"><span class="eyebrow">FOR DIFFERENT KIND OF DAYS</span><h2>Open this <em>when...</em></h2><p>Little notes for moments when you might need one.</p></div>
-      <div class="when-grid">
-        <button class="when-card" data-note="sad"><span>🌧️</span><strong>You're feeling sad</strong><small>There's room for every feeling.</small></button>
-        <button class="when-card" data-note="miss"><span>💌</span><strong>You miss me</strong><small>Remember the good little moments.</small></button>
-        <button class="when-card" data-note="sleep"><span>🌙</span><strong>You can't sleep</strong><small>Take a breath and rest gently.</small></button>
-        <button class="when-card" data-note="motivation"><span>🌻</span><strong>You need motivation</strong><small>One small step is still progress.</small></button>
-      </div>
-      <div class="note-reveal hidden" id="noteReveal" aria-live="polite"><button class="close-note" id="closeNote" aria-label="Close note">×</button><span>♡ A LITTLE REMINDER</span><p id="noteText"></p></div>
-    </section>
-
-    <section class="birthday-banner section" id="birthday"><div class="birthday-deco">🎂　✨　🎀</div><span class="eyebrow">SAVE A LITTLE MAGIC</span><h2>A birthday surprise<br><em>is waiting to happen</em></h2><p>We'll make this page extra special when you add the date, photos and your own birthday message.</p><span class="birthday-tag">Birthday page · Coming soon</span></section>
-
-    <section class="final-section section" id="surprise"><div class="final-heart">♡</div><span class="eyebrow">ONE LAST LITTLE THING</span><h2>Thank you for being<br><em>my favourite person.</em> 💗</h2><p>This little website is only a small collection of words and moments. The best parts are still the memories waiting to be made.</p><button class="button light" id="finalBloom">Make it bloom ✨</button><div class="final-footer">Made with care, for Wafa <span>♡</span></div></section>
-  </main>
-  <footer class="footer">Dear Wafa 💌 <span>·</span> A little universe made with care</footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff0f7"><title>Dear Wafa 💌</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
+<body><div class="sparkles" aria-hidden="true"></div><header class="top"><a class="brand" href="#" aria-label="Start">♡ Dear Wafa</a><div class="counter" id="counter">01 / 07</div></header>
+<main>
+<section class="page active" data-page="0"><div class="decor">✿　♡　✧　♡　✿</div><span class="eyebrow">A DAY MADE EXTRA SPECIAL</span><h1>Happy Birthday,<br><em>Wafa!</em> 🎂</h1><p class="lead">Today deserves all the flowers, all the sparkle, and a little surprise made just for you.</p><div class="cake" aria-label="Birthday cake">🎂</div><p class="soft">May your day be filled with smiles, lovely moments and everything that makes you happy. ♡</p><button class="next">Begin your surprise <b>→</b></button></section>
+<section class="page" data-page="1"><span class="eyebrow">PAGE TWO · FROM THE HEART</span><div class="envelope">💌</div><h2>A letter for <em>you</em></h2><article class="paper"><div class="paper-top">A LITTLE LETTER <span>♡</span></div><h3>Dear Wafa,</h3><p>I don't know where to begin, but I know this is all for you...</p><p>Some people make ordinary days feel a little more special just by being themselves. This little page is a place for all the things I want you to know and all the words I will add for you.</p><p class="placeholder">My personal letter will be written here soon. This space is waiting for my own words. 💗</p><div class="sign">With lots of care, <b>♡</b></div></article><button class="next">Next surprise <b>→</b></button></section>
+<section class="page game-page" data-page="2"><span class="eyebrow">PAGE THREE · A LITTLE GAME</span><h2>Pop a balloon,<br><em>find a compliment!</em></h2><p>Tap any balloon and discover a little thing worth celebrating about you.</p><div class="balloon-field" id="balloons"><button class="balloon b1" data-compliment="Your smile can brighten an ordinary day.">🎈</button><button class="balloon b2" data-compliment="Your kindness is one of your lovely little superpowers.">🎈</button><button class="balloon b3" data-compliment="The way you talk makes even simple moments memorable.">🎈</button><button class="balloon b4" data-compliment="Your personality is wonderfully, completely yours.">🎈</button><button class="balloon b5" data-compliment="You deserve to feel appreciated every single day.">🎈</button></div><div class="reveal" id="balloonText">🎀 Choose a balloon to pop it!</div><button class="next">Next game <b>→</b></button></section>
+<section class="page game-page" data-page="3"><span class="eyebrow">PAGE FOUR · ARCADE TIME</span><h2>A tiny compliment<br><em>cannon! 💗</em></h2><p>Tap the cannon to launch a heart at a falling rock. Every hit reveals a compliment.</p><div class="arcade" id="arcade"><div class="rock rock-one">🪨</div><div class="rock rock-two">🪨</div><div class="hit-text" id="hitText">Ready, aim, compliment!</div><div class="cannon" id="cannon">💗<span>▰</span></div><div class="arcade-ground"></div></div><div class="game-controls"><button class="action" id="shoot">Shoot a heart ✦</button><button class="action secondary" id="resetGame">Reset game ↻</button></div><div class="score" id="score">Hits: 0</div><button class="next">Next page <b>→</b></button></section>
+<section class="page" data-page="4"><span class="eyebrow">PAGE FIVE · LITTLE MEMORIES</span><h2>Our little <em>photo corner</em></h2><p>One day, these spaces will hold your favourite pictures and memories.</p><div class="photo-grid"><div class="photo placeholder-photo">🌷<small>Photo 01 · Add later</small></div><div class="photo placeholder-photo">🦋<small>Photo 02 · Add later</small></div><div class="photo placeholder-photo">💗<small>Photo 03 · Add later</small></div><div class="photo placeholder-photo">✨<small>Photo 04 · Add later</small></div></div><p class="soft">A few pictures, a thousand little memories. ♡</p><button class="next">One more surprise <b>→</b></button></section>
+<section class="page love-page" data-page="5"><span class="eyebrow">PAGE SIX · A VERY IMPORTANT QUESTION</span><h2>How much do<br><em>I love you?</em></h2><p>There is only one way to find out. Tap the button.</p><button class="love-button" id="loveButton">HOW MUCH? ♡</button><div class="love-result" id="loveResult">The answer is waiting…</div><div class="heart-rain" id="heartRain"></div><button class="next">The final page <b>→</b></button></section>
+<section class="page" data-page="6"><span class="eyebrow">PAGE SEVEN · THE WORDS I WANT TO SAY</span><h2>One last thing,<br><em>from my heart</em></h2><article class="final-paper"><div class="final-flower">🌸</div><h3>Dear Wafa,</h3><p class="big-placeholder">[ Your big personal paragraph will go here. Write whatever is in your heart, and we'll add it to this page later. ]</p><div class="sign">Thank you for being my favourite person. <b>💗</b></div></article><div class="end-note">THE END OF THIS LITTLE SURPRISE · THE START OF MORE MEMORIES ♡</div><button class="restart" id="restart">↻ Start again</button></section>
+</main><footer>Made with care, for Wafa · ♡</footer><script src="script.js"></script></body></html>
