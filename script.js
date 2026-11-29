@@ -219,9 +219,8 @@ function stopGame(){
 function setMove(direction){moveDirection=direction;}
 function bindMovement(id,direction){
   const button=document.getElementById(id);
-  button.addEventListener('pointerdown',event=>{event.preventDefault();setMove(direction);button.setPointerCapture(event.pointerId);});
+  button.addEventListener('pointerdown',event=>{event.preventDefault();setMove(direction);button.setPointerCapture(event.pointerId);playerX=Math.max(7,Math.min(93,playerX+direction*5));setPlayerPosition();});
   ['pointerup','pointercancel','lostpointercapture'].forEach(name=>button.addEventListener(name,()=>{if(moveDirection===direction)setMove(0);}));
-  button.addEventListener('click',()=>{playerX=Math.max(7,Math.min(93,playerX+direction*8));setPlayerPosition();});
 }
 bindMovement('moveLeft',-1);
 bindMovement('moveRight',1);
