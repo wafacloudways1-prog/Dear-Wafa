@@ -42,7 +42,7 @@
     <header class="topbar">
       <a class="brand" href="#" id="homeLink" aria-label="Dear Wafa home">♡ <span>Dear Wafa</span></a>
       <div class="topbar-tools">
-        <span class="counter" id="counter">01 / 07</span>
+        <span class="counter" id="counter">01 / 12</span>
         <button class="icon-button" id="settingsToggle" type="button" aria-label="Open accessibility settings" title="Accessibility settings">⚙</button>
       </div>
     </header>
@@ -112,11 +112,82 @@
         </div>
         <p class="soft">No photographs needed — just little words made for you. ♡</p><button class="next primary-button" type="button">One more surprise <b>→</b></button>
       </section>
-      <section class="page love-page" data-page="5" aria-label="How much reveal">
-        <span class="eyebrow">PAGE SIX · A VERY IMPORTANT QUESTION</span><h2>How much do<br><em>I love you?</em></h2><p>There is only one way to find out. Tap the button.</p>
-        <button class="love-button" id="loveButton" type="button">HOW MUCH? ♡</button><div class="love-result" id="loveResult" aria-live="polite">The answer is waiting…</div><div class="heart-rain" id="heartRain"></div><button class="next primary-button" type="button">The final page <b>→</b></button>
+      <section class="page heart-catch-page" data-page="5" aria-label="Heart catcher game">
+        <span class="eyebrow">PAGE SIX · THE HEART CATCHER</span><h2>Catch the falling<br><em>little hearts</em></h2>
+        <p>Move your basket, catch the glowing hearts and watch for rare golden ones. Every milestone brings a little note.</p>
+        <div class="heart-game-shell">
+          <div class="heart-game-hud"><span>SCORE <b id="heartScore">0</b></span><span>COMBO <b id="heartCombo">×0</b></span><span>✨ <b id="heartLives">3</b></span></div>
+          <div class="heart-game-world" id="heartGameWorld" aria-label="Game area. Move the basket left and right to catch hearts.">
+            <div class="heart-game-stars" aria-hidden="true">✦　·　✧　·　✦　·　✧　·　✦</div>
+            <div class="heart-basket" id="heartBasket" aria-label="Catching basket"><span>♡</span></div>
+            <div class="heart-milestone" id="heartMilestone" role="status" aria-live="polite" hidden>
+              <div class="milestone-sparkles">✧ ✦ ✧</div><span>A LITTLE NOTE FOR WAFA</span><h3>Dear Wafa,</h3><p id="milestoneMessage"></p><small id="milestoneCountdown">Back to the game in 3…</small>
+            </div>
+          </div>
+          <div class="heart-game-status" id="heartGameStatus" aria-live="polite">READY · CATCH YOUR FIRST HEART</div>
+        </div>
+        <div class="heart-controls" aria-label="Move basket controls">
+          <button type="button" class="heart-move" id="heartLeft" aria-label="Move basket left">← <span>LEFT</span></button>
+          <button type="button" class="heart-move" id="heartRight" aria-label="Move basket right"><span>RIGHT</span> →</button>
+        </div>
+        <div class="heart-game-actions"><button class="action secondary" id="heartRestart" type="button">Restart game ↻</button></div>
+        <p class="heart-game-tip">Tip: You can also drag the basket with your finger. Golden hearts are worth 5 points!</p>
+        <button class="next primary-button" type="button">Continue the journey <b>→</b></button>
       </section>
-      <section class="page" data-page="6" aria-label="Final message">
+      <section class="page promise-page" data-page="6" aria-label="Ten little promises">
+        <span class="eyebrow">PAGE SEVEN · TEN LITTLE PROMISES</span><h2>A few promises<br><em>to always remember</em></h2>
+        <p>Little reminders for brighter days, quieter days and every day in between.</p>
+        <div class="promise-list">
+          <div>♡ <span>Make room for your own happiness.</span></div><div>♡ <span>Never dim your curiosity or your ideas.</span></div>
+          <div>♡ <span>Celebrate the tiny wins, too.</span></div><div>♡ <span>Give yourself the kindness you give others.</span></div>
+          <div>♡ <span>Keep making space for things that make you feel alive.</span></div><div>♡ <span>Remember that asking for help is a strength.</span></div>
+          <div>♡ <span>Let yourself learn at your own pace.</span></div><div>♡ <span>Keep choosing what feels honest and right for you.</span></div>
+          <div>♡ <span>Take breaks without feeling you have to earn them.</span></div><div>♡ <span>Never forget that you deserve good things.</span></div>
+        </div>
+        <button class="next primary-button" type="button">Open the wish jar <b>→</b></button>
+      </section>
+      <section class="page wish-page" data-page="7" aria-label="Wish jar">
+        <span class="eyebrow">PAGE EIGHT · A JAR FULL OF WISHES</span><h2>Pick a little<br><em>wish for today</em></h2>
+        <p>Every note holds a small wish for your day. Tap the jar whenever you need a gentle reminder.</p>
+        <div class="wish-jar" aria-hidden="true"><span>✧</span><b>♡</b><i>✦</i></div>
+        <div class="wish-note" id="wishNote" aria-live="polite">Your first little wish is waiting…</div>
+        <button class="primary-button" id="drawWish" type="button">Pick a wish <span>✧</span></button>
+        <p class="soft" id="wishCount">10 little wishes inside</p>
+        <button class="next primary-button" type="button">Let something bloom <b>→</b></button>
+      </section>
+      <section class="page garden-page" data-page="8" aria-label="Blooming flower garden">
+        <span class="eyebrow">PAGE NINE · A LITTLE FLOWER GARDEN</span><h2>Tap to make<br><em>the garden bloom</em></h2>
+        <p>Every tap plants a new little flower. Keep going and make a garden full of colour.</p>
+        <div class="flower-garden" id="flowerGarden" aria-live="polite"><span class="garden-hint">Your garden is waiting for its first flower…</span></div>
+        <div class="garden-count" id="gardenCount">0 flowers blooming</div>
+        <button class="primary-button" id="plantFlower" type="button">Plant a flower <span>✿</span></button>
+        <button class="next primary-button" type="button">A hundred little reasons <b>→</b></button>
+      </section>
+      <section class="page reasons-page" data-page="9" aria-label="One hundred little reasons">
+        <span class="eyebrow">PAGE TEN · ONE HUNDRED LITTLE REASONS</span><h2>100 little reasons<br><em>to smile</em></h2>
+        <p>One at a time, just like little stars appearing in the sky.</p>
+        <div class="reason-number" id="reasonNumber">00 <span>/ 100</span></div>
+        <div class="reason-card" id="reasonCard" aria-live="polite">Tap below to reveal your first reason.</div>
+        <button class="primary-button" id="nextReason" type="button">Reveal a reason <span>♡</span></button>
+        <div class="reason-progress"><span id="reasonProgress"></span></div>
+        <button class="next primary-button" type="button">Look up at the stars <b>→</b></button>
+      </section>
+      <section class="page stars-page" data-page="10" aria-label="A sky full of little messages">
+        <span class="eyebrow">PAGE ELEVEN · YOUR LITTLE NIGHT SKY</span><h2>A sky full of<br><em>little reminders</em></h2>
+        <p>Choose a star and let it reveal a message just for you.</p>
+        <div class="star-map" id="starMap">
+          <button type="button" class="message-star star-a" data-message="You do not have to have everything figured out today. One step is enough.">✦</button>
+          <button type="button" class="message-star star-b" data-message="Your dreams deserve patience, effort and room to grow.">✧</button>
+          <button type="button" class="message-star star-c" data-message="There is still so much beauty waiting in ordinary days.">✦</button>
+          <button type="button" class="message-star star-d" data-message="You are allowed to change, learn and begin again.">✧</button>
+          <button type="button" class="message-star star-e" data-message="Keep a little wonder in your heart wherever you go.">✦</button>
+          <button type="button" class="message-star star-f" data-message="You deserve moments that feel peaceful, safe and bright.">✧</button>
+          <span class="constellation-line line-one"></span><span class="constellation-line line-two"></span>
+        </div>
+        <div class="star-message" id="starMessage" aria-live="polite">Tap a star to discover its message.</div>
+        <button class="next primary-button" type="button">One last page <b>→</b></button>
+      </section>
+      <section class="page" data-page="11" aria-label="Final message">
         <span class="eyebrow">PAGE SEVEN · THE WORDS I WANT TO SAY</span><h2>One last thing,<br><em>from my heart</em></h2>
         <article class="final-paper"><div class="final-flower">🌸</div><h3>Dear Wafa,</h3><p class="big-placeholder">Wafa, I hope this little world brings a smile to your day. May the year ahead bring you peaceful moments, exciting opportunities, kind people and countless reasons to feel proud of yourself. Keep being your own wonderful person. You deserve a birthday as lovely as the joy you bring to the people around you. 💗</p><div class="sign">Thank you for being my favourite person. <b>💗</b></div></article>
         <div class="end-note">THE END OF THIS LITTLE SURPRISE · THE START OF MORE MEMORIES ♡</div><button class="restart" id="restart" type="button">↻ Start again</button>
@@ -125,7 +196,7 @@
     <nav class="journey-nav" aria-label="Page navigation">
       <button id="backButton" class="nav-button secondary" type="button" disabled>← Back</button>
       <label class="sr-only" for="pageSelect">Jump to a page</label>
-      <select id="pageSelect" aria-label="Choose a page"><option value="0">Birthday welcome</option><option value="1">A letter</option><option value="2">Balloon game</option><option value="3">Compliment game</option><option value="4">Little gifts</option><option value="5">How much?</option><option value="6">Final message</option></select>
+      <select id="pageSelect" aria-label="Choose a page"><option value="0">Birthday welcome</option><option value="1">A letter</option><option value="2">Balloon game</option><option value="3">Compliment cannon</option><option value="4">Little gifts</option><option value="5">Heart catcher</option><option value="6">Ten promises</option><option value="7">Wish jar</option><option value="8">Flower garden</option><option value="9">100 reasons</option><option value="10">Night sky</option><option value="11">Final message</option></select>
       <button id="forwardButton" class="nav-button" type="button">Next →</button>
     </nav>
     <footer>Made with care, for Wafa · ♡</footer>
