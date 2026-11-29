@@ -128,7 +128,7 @@ function makeRock(){
   rock.style.height=size+'px';
   rock.innerHTML='<span>✦</span>';
   gameWorld.appendChild(rock);
-  rocks.push({el:rock,x:x/100,y:-size-10,size,speed:65+Math.random()*55,spin:(Math.random()-.5)*130});
+  rocks.push({el:rock,x:x/100,y:(-size-10)/gameHeight,size,speed:65+Math.random()*55,spin:(Math.random()-.5)*130});
 }
 function fireBullet(){
   const bullet=document.createElement('div');
@@ -189,6 +189,7 @@ function gameLoop(now){
       if(bullet.y< -10){bullet.el.remove();bullets.splice(index,1);}
     });
     rocks.forEach((rock,index)=>{
+      if(performance.now()<frozenUntil)return;
       rock.y+=rock.speed*delta/gameHeight;
       rock.el.style.top=(rock.y*gameHeight)+'px';
       rock.el.style.transform='rotate('+(now/1000*rock.spin)+'deg)';
