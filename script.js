@@ -19,7 +19,7 @@ function showPage(n){
   document.getElementById('counter').textContent=String(current+1).padStart(2,'0')+' / '+count;
   document.getElementById('pageSelect').value=String(current);
   document.getElementById('backButton').disabled=current===0;
-  document.getElementById('forwardButton').textContent=current===pages.length-1?'Finish ♡':'Next →';
+  document.getElementById('forwardButton').textContent=current===pages.length-1?'Restart ↻':'Next →';
   const percent=Math.round(((current+1)/pages.length)*100);
   document.getElementById('progressFill').style.width=percent+'%';
   document.getElementById('progressPercent').textContent=percent+'%';
@@ -64,7 +64,7 @@ document.getElementById('unlockForm').addEventListener('submit',async event=>{
 function move(delta){showPage(current+delta);}
 document.querySelectorAll('.next').forEach(button=>button.addEventListener('click',()=>move(1)));
 document.getElementById('backButton').addEventListener('click',()=>move(-1));
-document.getElementById('forwardButton').addEventListener('click',()=>move(1));
+document.getElementById('forwardButton').addEventListener('click',()=>current===pages.length-1?showPage(0):move(1));
 document.getElementById('pageSelect').addEventListener('change',event=>showPage(Number(event.target.value)));
 document.getElementById('homeLink').addEventListener('click',event=>{event.preventDefault();showPage(0);});
 document.getElementById('restart').addEventListener('click',()=>showPage(0));
