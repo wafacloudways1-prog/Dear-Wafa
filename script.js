@@ -420,11 +420,52 @@ document.getElementById('drawWish').addEventListener('click',()=>{
   document.getElementById('wishNote').textContent=wish;
   document.getElementById('wishCount').textContent=(wishes.length-wishIndex%wishes.length)+' little wishes left in this round';
 });
+const gardenFlowers=['🌷','🌼','🌸','🌺','🪻','🌻','💐','🌹','🪷'];
 document.getElementById('plantFlower').addEventListener('click',()=>{
   const garden=document.getElementById('flowerGarden');const hint=garden.querySelector('.garden-hint');if(hint)hint.remove();
-  const flowers=['🌷','🌼','🌸','🌺','🪻','🌻','💐'];const flower=document.createElement('span');flower.className='planted-flower';flower.textContent=flowers[Math.floor(Math.random()*flowers.length)];
-  flower.style.left=(5+Math.random()*85)+'%';flower.style.top=(8+Math.random()*75)+'%';flower.style.animationDelay=(Math.random()*.3)+'s';garden.appendChild(flower);
-  const count=garden.querySelectorAll('.planted-flower').length;document.getElementById('gardenCount').textContent=count+' flower'+(count===1?'':'s')+' blooming';
+  const flower=document.createElement('span');flower.className='planted-flower';
+  flower.innerHTML='<i class="flower-stem"></i><b>'+gardenFlowers[Math.floor(Math.random()*gardenFlowers.length)]+'</b><i class="flower-leaf"></i>';
+  flower.style.left=(4+Math.random()*88)+'%';flower.style.bottom=(12+Math.random()*37)+'%';
+  flower.style.setProperty('--flower-delay',(Math.random()*.35)+'s');
+  flower.style.setProperty('--flower-size',(27+Math.random()*18)+'px');
+  garden.appendChild(flower);
+  const count=garden.querySelectorAll('.planted-flower').length;
+  document.getElementById('gardenCount').textContent=count+' flower'+(count===1?'s':'')+' blooming';
+  document.getElementById('gardenMood').textContent=count>=15?'A whole meadow of magic! ✨':count>=8?'The garden is glowing! 🌸':'Every little bloom adds magic ♡';
+  garden.classList.add('garden-awake');
+});
+document.getElementById('gardenButterflies').addEventListener('click',()=>{
+  const garden=document.getElementById('flowerGarden');
+  for(let i=0;i<4;i++){
+    const butterfly=document.createElement('span');butterfly.className='garden-butterfly';butterfly.textContent='🦋';
+    butterfly.style.left=(8+i*22+Math.random()*8)+'%';butterfly.style.top=(20+Math.random()*35)+'%';
+    butterfly.style.setProperty('--flight-delay',(i*.45)+'s');garden.appendChild(butterfly);
+    setTimeout(()=>butterfly.remove(),6500);
+  }
+  document.getElementById('gardenMood').textContent='Butterflies are dancing through the garden! 🦋';
+});
+
+/* Interactive birthday cake studio */
+let candlesLit=false;
+const cakeStage=document.getElementById('cakeStage');
+document.querySelectorAll('.cake-swatch').forEach(swatch=>swatch.addEventListener('click',()=>{
+  cakeStage.dataset.frosting=swatch.dataset.frosting;
+  document.querySelectorAll('.cake-swatch').forEach(item=>{const active=item===swatch;item.classList.toggle('selected',active);item.setAttribute('aria-pressed',String(active));});
+  document.getElementById('cakeMessage').textContent='A lovely new frosting colour! Add a decoration next. ♡';
+}));
+document.querySelectorAll('.cake-decor-options button').forEach(button=>button.addEventListener('click',()=>{
+  document.getElementById('cakeDecoration').textContent=button.dataset.decor;
+  document.getElementById('cakeMessage').textContent='Your cake is getting more magical! ✨';
+  cakeStage.classList.remove('cake-sparkle');void cakeStage.offsetWidth;cakeStage.classList.add('cake-sparkle');
+}));
+document.getElementById('lightCandles').addEventListener('click',()=>{
+  candlesLit=true;cakeStage.classList.add('candles-lit');cakeStage.classList.remove('candles-out');
+  document.getElementById('cakeMessage').textContent='The candles are glowing! Make a little birthday wish, Wafa. ✨';
+});
+document.getElementById('blowCandles').addEventListener('click',()=>{
+  if(!candlesLit){document.getElementById('cakeMessage').textContent='Light the candles first, then blow them out! ♡';return;}
+  candlesLit=false;cakeStage.classList.remove('candles-lit');cakeStage.classList.add('candles-out','cake-sparkle');
+  document.getElementById('cakeMessage').textContent='Wish made! May your year be filled with lovely surprises. 💗';
 });
 document.getElementById('starMap').querySelectorAll('.message-star').forEach(star=>star.addEventListener('click',()=>{
   document.getElementById('starMessage').textContent=star.dataset.message;star.classList.add('star-chosen');
