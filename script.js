@@ -20,8 +20,9 @@ function typeBirthdayWelcome(){
   const targets=hero.querySelectorAll('.birthday-ribbon,.birthday-kicker,.birthday-title,.birthday-lead,.birthday-wish,.birthday-celebrate,.birthday-feedback,.birthday-next');
   let letterIndex=0;
   targets.forEach(target=>{
-    const original=target.getAttribute('data-typing-original')||target.textContent;
-    target.setAttribute('data-typing-original',original);
+    if(!target.hasAttribute('data-typing-html'))target.setAttribute('data-typing-html',target.innerHTML);
+    target.innerHTML=target.getAttribute('data-typing-html');
+    const original=target.textContent;
     target.setAttribute('aria-label',original);
     const walker=document.createTreeWalker(target,NodeFilter.SHOW_TEXT);
     const nodes=[];
