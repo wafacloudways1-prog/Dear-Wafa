@@ -44,6 +44,36 @@ function typeBirthdayWelcome(){
   void hero.offsetWidth;
   if(run===birthdayTypingRun)hero.classList.add('typing-ready');
 }
+function typeLetterPage(){
+  const page=document.querySelector('.page[data-page="1"]');
+  if(!page)return;
+  const run=++birthdayTypingRun;
+  const targets=page.querySelectorAll('.eyebrow,.envelope,h2,.paper-top,.paper h3,.paper p,.paper .sign,.next');
+  let letterIndex=0;
+  targets.forEach(target=>{
+    if(!target.hasAttribute('data-typing-html'))target.setAttribute('data-typing-html',target.innerHTML);
+    target.innerHTML=target.getAttribute('data-typing-html');
+    target.setAttribute('aria-label',target.textContent);
+    const walker=document.createTreeWalker(target,NodeFilter.SHOW_TEXT);
+    const nodes=[];
+    while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(node=>{
+      const fragment=document.createDocumentFragment();
+      for(const character of node.textContent){
+        const span=document.createElement('span');
+        span.className='typing-letter';
+        span.textContent=character===' '?'\\u00a0':character;
+        span.style.setProperty('--type-delay',(letterIndex*24)+'ms');
+        letterIndex++;
+        fragment.appendChild(span);
+      }
+      node.replaceWith(fragment);
+    });
+  });
+  page.classList.remove('typing-ready');
+  void page.offsetWidth;
+  if(run===birthdayTypingRun)page.classList.add('typing-ready');
+}
 function showPage(n){
   if(!unlocked)return;
   current=Math.max(0,Math.min(pages.length-1,n));
@@ -59,6 +89,7 @@ function showPage(n){
   document.getElementById('progressLabel').textContent=current===pages.length-1?'You reached the final page':'A little journey, just for you';
   window.scrollTo({top:0,behavior:document.body.classList.contains('reduce-motion')?'auto':'smooth'});
   if(current===0)typeBirthdayWelcome();
+  if(current===1)typeLetterPage();
   if(current===3)startGame();else stopGame();
   if(current===5)startHeartGame();else stopHeartGame();
 }
