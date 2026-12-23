@@ -621,3 +621,20 @@ document.addEventListener('keydown',event=>{
   if(event.key==='ArrowRight')showGalleryPhoto(activeGalleryIndex+1);
   if(event.key==='ArrowLeft')showGalleryPhoto(activeGalleryIndex-1);
 });
+
+/* Birthday welcome celebration interaction */
+document.getElementById('birthdayCelebrate')?.addEventListener('click',()=>{
+  const page=document.querySelector('.birthday-hero');
+  const feedback=document.getElementById('birthdayFeedback');
+  page.classList.remove('celebrating');void page.offsetWidth;page.classList.add('celebrating');
+  feedback.textContent='Make a wish, Wafa — may this year bring bright and beautiful things. ✨';
+  const symbols=['✦','✧','♡','✿','•','✨'];
+  for(let i=0;i<34;i++){
+    const bit=document.createElement('span');bit.className='birthday-confetti';bit.textContent=symbols[i%symbols.length];
+    bit.style.setProperty('--dx',(Math.random()*360-180)+'px');
+    bit.style.setProperty('--dy',(Math.random()*-260-45)+'px');
+    bit.style.left=(50+Math.random()*24-12)+'%';bit.style.top=(42+Math.random()*18-9)+'%';
+    page.appendChild(bit);setTimeout(()=>bit.remove(),1900);
+  }
+  setTimeout(()=>page.classList.remove('celebrating'),1500);
+});
