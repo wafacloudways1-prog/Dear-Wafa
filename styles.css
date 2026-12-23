@@ -437,3 +437,12 @@ body{background:radial-gradient(ellipse at 12% 5%,#f8d9eb 0,transparent 32%),rad
 @keyframes confettiFly{to{transform:translate(var(--dx),var(--dy)) rotate(520deg) scale(.4);opacity:0}}
 @media(max-width:560px){.birthday-hero{padding:30px 15px 25px}.birthday-stage{height:255px}.real-cake{transform:scale(.88)}.birthday-kicker{font-size:8px;letter-spacing:1.5px}.birthday-title{font-size:48px!important}.birthday-wish{font-size:14px!important}.birthday-ribbon{font-size:8px;letter-spacing:1.3px}}
 @media(prefers-reduced-motion:reduce){.birthday-hero *, .birthday-hero *:before{animation:none!important}}
+
+
+/* Cinematic letter-by-letter birthday welcome */
+.birthday-hero .typing-letter{display:inline-block;opacity:0;transform:translateY(.34em);filter:blur(3px);white-space:pre}
+.birthday-hero.typing-ready .typing-letter{animation:birthdayTypeIn .42s cubic-bezier(.2,.75,.25,1) forwards;animation-delay:var(--type-delay,0ms)}
+@keyframes birthdayTypeIn{to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.birthday-hero.typing-ready .birthday-title .typing-letter{ text-shadow:0 3px 14px #d7b5d533}
+@media(prefers-reduced-motion:reduce){.birthday-hero .typing-letter{opacity:1;transform:none;filter:none}.birthday-hero.typing-ready .typing-letter{animation:none}}
+body.reduce-motion .birthday-hero .typing-letter{opacity:1;transform:none;filter:none;animation:none!important}
