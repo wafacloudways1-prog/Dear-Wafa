@@ -305,3 +305,12 @@ body{background:radial-gradient(ellipse at 12% 5%,#f8d9eb 0,transparent 32%),rad
  .balloon-field{touch-action:manipulation}
 }
 @media(prefers-reduced-motion:reduce){.balloon-victory{animation:none}}
+
+/* Giant three-stage meteors */
+.falling-rock{display:grid;place-items:center;background:radial-gradient(circle at 32% 25%,#fff7d7 0 5%,#ffbd79 12%,#d66a91 43%,#744e9d 76%,#332b68 100%);border:3px solid #ffe2b6;box-shadow:inset -10px -12px 18px #30204c88,inset 5px 5px 12px #fff8,0 0 24px #f5a7d8aa;transition:width .22s ease,height .22s ease,filter .18s ease}
+.falling-rock>span{font-size:clamp(25px,4vw,42px);color:#fff5d5;text-shadow:0 0 12px #fff,0 0 20px #ffb2d8}
+.falling-rock .rock-health{position:absolute;right:-7px;top:-8px;min-width:25px;height:25px;padding:2px 6px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#754c91;border:2px solid #f4c8e5;font-size:13px;box-shadow:0 3px 10px #33204b66}
+.falling-rock.rock-hit{animation:meteorImpact .24s ease}
+@keyframes meteorImpact{50%{filter:brightness(1.9) saturate(1.5);transform:scale(.88)}}
+.falling-rock.rock-burst{animation:meteorShatter .4s ease forwards}
+@keyframes meteorShatter{to{opacity:0;transform:scale(.15) rotate(160deg);filter:brightness(2)}}
