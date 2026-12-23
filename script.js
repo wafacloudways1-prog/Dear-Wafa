@@ -30,9 +30,13 @@ function typeBirthdayWelcome(){
     nodes.forEach(node=>{
       const fragment=document.createDocumentFragment();
       for(const character of node.textContent){
+        if(/\s/.test(character)){
+          fragment.appendChild(document.createTextNode(character));
+          continue;
+        }
         const span=document.createElement('span');
         span.className='typing-letter';
-        span.textContent=character===' '?'\u00a0':character;
+        span.textContent=character;
         span.style.setProperty('--type-delay',(letterIndex*34)+'ms');
         letterIndex++;
         fragment.appendChild(span);
@@ -60,9 +64,13 @@ function typeLetterPage(){
     nodes.forEach(node=>{
       const fragment=document.createDocumentFragment();
       for(const character of node.textContent){
+        if(/\s/.test(character)){
+          fragment.appendChild(document.createTextNode(character));
+          continue;
+        }
         const span=document.createElement('span');
         span.className='typing-letter';
-        span.textContent=character===' '?' ':character;
+        span.textContent=character;
         span.style.setProperty('--type-delay',(letterIndex*24)+'ms');
         letterIndex++;
         fragment.appendChild(span);
