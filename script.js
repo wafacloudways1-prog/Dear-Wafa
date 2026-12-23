@@ -453,29 +453,54 @@ document.getElementById('drawWish').addEventListener('click',()=>{
   document.getElementById('wishNote').textContent=wish;
   document.getElementById('wishCount').textContent=(wishes.length-wishIndex%wishes.length)+' little wishes left in this round';
 });
-const gardenFlowers=['🌷','🌼','🌸','🌺','🪻','🌻','💐','🌹','🪷'];
+const gardenFlowers=['🌷','🌼','🌸','🌺','🪻','🌻','🌹','🪷'];
+const garden=document.getElementById('flowerGarden');
+function updateGardenCount(){
+  const sprouts=garden.querySelectorAll('.planted-flower').length;
+  const blooms=garden.querySelectorAll('.planted-flower.bloomed').length;
+  document.getElementById('gardenCount').textContent=blooms+' blooming · '+(sprouts-blooms)+' growing';
+}
 document.getElementById('plantFlower').addEventListener('click',()=>{
-  const garden=document.getElementById('flowerGarden');const hint=garden.querySelector('.garden-hint');if(hint)hint.remove();
-  const flower=document.createElement('span');flower.className='planted-flower';
-  flower.innerHTML='<i class="flower-stem"></i><b>'+gardenFlowers[Math.floor(Math.random()*gardenFlowers.length)]+'</b><i class="flower-leaf"></i>';
-  flower.style.left=(4+Math.random()*88)+'%';flower.style.bottom=(12+Math.random()*37)+'%';
-  flower.style.setProperty('--flower-delay',(Math.random()*.35)+'s');
-  flower.style.setProperty('--flower-size',(27+Math.random()*18)+'px');
-  garden.appendChild(flower);
-  const count=garden.querySelectorAll('.planted-flower').length;
-  document.getElementById('gardenCount').textContent=count+' flower'+(count===1?'s':'')+' blooming';
-  document.getElementById('gardenMood').textContent=count>=15?'A whole meadow of magic! ✨':count>=8?'The garden is glowing! 🌸':'Every little bloom adds magic ♡';
-  garden.classList.add('garden-awake');
+  const hint=garden.querySelector('.garden-hint');if(hint)hint.remove();
+  const flower=document.createElement('span');flower.className='planted-flower garden-sprout';
+  flower.innerHTML='<i class="flower-stem"></i><b>🌱</b><i class="flower-leaf"></i>';
+  flower.style.left=(5+Math.random()*86)+'%';flower.style.bottom=(12+Math.random()*35)+'%';
+  flower.style.setProperty('--flower-delay',(Math.random()*.25)+'s');
+  flower.style.setProperty('--flower-size',(27+Math.random()*15)+'px');
+  garden.appendChild(flower);garden.classList.add('garden-awake');
+  updateGardenCount();
+  document.getElementById('gardenMood').textContent='A tiny seed is resting in the soil. Give it some water! 💧';
+});
+document.getElementById('waterGarden').addEventListener('click',()=>{
+  const waiting=[...garden.querySelectorAll('.planted-flower:not(.bloomed)')];
+  if(!waiting.length){
+    document.getElementById('gardenMood').textContent='Plant a seed first — then give it a drink! 🌱';
+    garden.classList.add('garden-watered');setTimeout(()=>garden.classList.remove('garden-watered'),900);return;
+  }
+  waiting.forEach((flower,index)=>{
+    flower.classList.add('bloomed');
+    flower.querySelector('b').textContent=gardenFlowers[Math.floor(Math.random()*gardenFlowers.length)];
+    flower.style.setProperty('--bloom-delay',(index*.12)+'s');
+  });
+  for(let i=0;i<12;i++){
+    const drop=document.createElement('i');drop.className='garden-water-drop';
+    drop.style.left=(8+Math.random()*84)+'%';drop.style.top=(12+Math.random()*48)+'%';
+    drop.style.setProperty('--drop-delay',(Math.random()*.35)+'s');garden.appendChild(drop);
+    setTimeout(()=>drop.remove(),1150);
+  }
+  garden.classList.add('garden-watered');setTimeout(()=>garden.classList.remove('garden-watered'),1000);
+  updateGardenCount();
+  const blooms=garden.querySelectorAll('.planted-flower.bloomed').length;
+  document.getElementById('gardenMood').textContent=blooms>=12?'A flourishing meadow, full of colour! 🌸':blooms>=5?'Look at your lovely little garden! ✨':'Your seeds are waking up and blooming! 🌷';
 });
 document.getElementById('gardenButterflies').addEventListener('click',()=>{
-  const garden=document.getElementById('flowerGarden');
-  for(let i=0;i<4;i++){
+  for(let i=0;i<6;i++){
     const butterfly=document.createElement('span');butterfly.className='garden-butterfly';butterfly.textContent='🦋';
-    butterfly.style.left=(8+i*22+Math.random()*8)+'%';butterfly.style.top=(20+Math.random()*35)+'%';
-    butterfly.style.setProperty('--flight-delay',(i*.45)+'s');garden.appendChild(butterfly);
+    butterfly.style.left=(5+i*15+Math.random()*7)+'%';butterfly.style.top=(18+Math.random()*42)+'%';
+    butterfly.style.setProperty('--flight-delay',(i*.32)+'s');garden.appendChild(butterfly);
     setTimeout(()=>butterfly.remove(),6500);
   }
-  document.getElementById('gardenMood').textContent='Butterflies are dancing through the garden! 🦋';
+  document.getElementById('gardenMood').textContent='Butterflies are fluttering through your meadow! 🦋';
 });
 
 /* Interactive birthday cake studio */
