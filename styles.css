@@ -442,6 +442,7 @@ body{background:radial-gradient(ellipse at 12% 5%,#f8d9eb 0,transparent 32%),rad
 /* Cinematic letter-by-letter birthday welcome */
 .birthday-hero .typing-letter{display:inline-block;opacity:0;transform:translateY(.34em);filter:blur(3px);white-space:pre}
 .birthday-hero.typing-ready .typing-letter{animation:birthdayTypeIn .42s cubic-bezier(.2,.75,.25,1) forwards;animation-delay:var(--type-delay,0ms)}
+.page.typing-ready .typing-letter{animation:birthdayTypeIn .42s cubic-bezier(.2,.75,.25,1) forwards;animation-delay:var(--type-delay,0ms)}
 @keyframes birthdayTypeIn{to{opacity:1;transform:translateY(0);filter:blur(0)}}
 .birthday-hero.typing-ready .birthday-title .typing-letter{ text-shadow:0 3px 14px #d7b5d533}
 @media(prefers-reduced-motion:reduce){.birthday-hero .typing-letter{opacity:1;transform:none;filter:none}.birthday-hero.typing-ready .typing-letter{animation:none}}
