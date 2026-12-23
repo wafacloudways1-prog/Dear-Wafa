@@ -506,24 +506,55 @@ document.getElementById('gardenButterflies').addEventListener('click',()=>{
 /* Interactive birthday cake studio */
 let candlesLit=false;
 const cakeStage=document.getElementById('cakeStage');
+const cakeMessage=document.getElementById('cakeMessage');
+function cakeSparkle(){
+  cakeStage.classList.remove('cake-sparkle');void cakeStage.offsetWidth;cakeStage.classList.add('cake-sparkle');
+  const layer=document.getElementById('cakeConfetti');
+  for(let i=0;i<22;i++){
+    const bit=document.createElement('i');bit.textContent=['✦','♡','✧','•'][i%4];
+    bit.style.left=(8+Math.random()*84)+'%';bit.style.top=(25+Math.random()*45)+'%';
+    bit.style.setProperty('--confetti-delay',(Math.random()*.35)+'s');layer.appendChild(bit);
+    setTimeout(()=>bit.remove(),1500);
+  }
+}
 document.querySelectorAll('.cake-swatch').forEach(swatch=>swatch.addEventListener('click',()=>{
   cakeStage.dataset.frosting=swatch.dataset.frosting;
   document.querySelectorAll('.cake-swatch').forEach(item=>{const active=item===swatch;item.classList.toggle('selected',active);item.setAttribute('aria-pressed',String(active));});
-  document.getElementById('cakeMessage').textContent='A lovely new frosting colour! Add a decoration next. ♡';
+  cakeMessage.textContent='Fresh frosting, freshly whipped! Your cake is getting beautiful. ♡';cakeSparkle();
 }));
-document.querySelectorAll('.cake-decor-options button').forEach(button=>button.addEventListener('click',()=>{
+document.querySelectorAll('.cake-decor-options button[data-decor]').forEach(button=>button.addEventListener('click',()=>{
   document.getElementById('cakeDecoration').textContent=button.dataset.decor;
-  document.getElementById('cakeMessage').textContent='Your cake is getting more magical! ✨';
-  cakeStage.classList.remove('cake-sparkle');void cakeStage.offsetWidth;cakeStage.classList.add('cake-sparkle');
+  cakeMessage.textContent='A little handmade detail makes it extra special! ✨';cakeSparkle();
 }));
+document.querySelectorAll('.topper-options button').forEach(button=>button.addEventListener('click',()=>{
+  document.getElementById('cakeTopper').textContent=button.dataset.topper;
+  cakeMessage.textContent='The perfect topper for Wafa’s celebration! 👑';cakeSparkle();
+}));
+document.getElementById('addSprinkles').addEventListener('click',()=>{
+  const layer=document.getElementById('cakeSprinkles');layer.innerHTML='';
+  const colours=['#fff','#ffe36e','#f28fbd','#9be3d0','#a9a1f5','#ffad75'];
+  for(let i=0;i<46;i++){
+    const sprinkle=document.createElement('i');sprinkle.style.left=(4+Math.random()*92)+'%';sprinkle.style.top=(8+Math.random()*80)+'%';
+    sprinkle.style.background=colours[i%colours.length];sprinkle.style.setProperty('--sprinkle-tilt',(Math.random()*130-65)+'deg');layer.appendChild(sprinkle);
+  }
+  cakeMessage.textContent='Rainbow sprinkles everywhere! The sweetest finishing touch. 🌈';cakeSparkle();
+});
+document.getElementById('surpriseCake').addEventListener('click',()=>{
+  const colours=['pink','lavender','peach','mint','blue','choco'];const toppers=['♡','👑','🦋','🌙'];
+  cakeStage.dataset.frosting=colours[Math.floor(Math.random()*colours.length)];
+  document.getElementById('cakeTopper').textContent=toppers[Math.floor(Math.random()*toppers.length)];
+  document.getElementById('cakeDecoration').textContent=['✿　♡　✿','🍓　✦　🍓','🦋　✧　🦋','💎　♡　💎'][Math.floor(Math.random()*4)];
+  document.querySelectorAll('.cake-swatch').forEach(item=>{const active=item.dataset.frosting===cakeStage.dataset.frosting;item.classList.toggle('selected',active);item.setAttribute('aria-pressed',String(active));});
+  cakeMessage.textContent='Ta-da! A one-of-a-kind birthday cake design! 🎀';cakeSparkle();
+});
 document.getElementById('lightCandles').addEventListener('click',()=>{
   candlesLit=true;cakeStage.classList.add('candles-lit');cakeStage.classList.remove('candles-out');
-  document.getElementById('cakeMessage').textContent='The candles are glowing! Make a little birthday wish, Wafa. ✨';
+  cakeMessage.textContent='The candle flames are dancing! Make a little birthday wish, Wafa. ✨';cakeSparkle();
 });
 document.getElementById('blowCandles').addEventListener('click',()=>{
-  if(!candlesLit){document.getElementById('cakeMessage').textContent='Light the candles first, then blow them out! ♡';return;}
+  if(!candlesLit){cakeMessage.textContent='Light the candles first, then blow them out! ♡';return;}
   candlesLit=false;cakeStage.classList.remove('candles-lit');cakeStage.classList.add('candles-out','cake-sparkle');
-  document.getElementById('cakeMessage').textContent='Wish made! May your year be filled with lovely surprises. 💗';
+  cakeMessage.textContent='Wish made! May your year be filled with lovely surprises. 💗';
 });
 document.getElementById('starMap').querySelectorAll('.message-star').forEach(star=>star.addEventListener('click',()=>{
   document.getElementById('starMessage').textContent=star.dataset.message;star.classList.add('star-chosen');
