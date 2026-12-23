@@ -470,3 +470,17 @@ document.getElementById('blowCandles').addEventListener('click',()=>{
 document.getElementById('starMap').querySelectorAll('.message-star').forEach(star=>star.addEventListener('click',()=>{
   document.getElementById('starMessage').textContent=star.dataset.message;star.classList.add('star-chosen');
 }));
+
+/* Photo gallery lightbox */
+const photoViewer=document.getElementById('photoViewer');
+const photoViewerImage=document.getElementById('photoViewerImage');
+document.querySelectorAll('.gallery-photo').forEach(button=>button.addEventListener('click',()=>{
+  photoViewerImage.src=button.dataset.photo;
+  if(typeof photoViewer.showModal==='function')photoViewer.showModal();
+  else photoViewer.setAttribute('open','');
+}));
+document.getElementById('photoViewerClose').addEventListener('click',()=>{
+  if(typeof photoViewer.close==='function')photoViewer.close();
+  else photoViewer.removeAttribute('open');
+});
+photoViewer.addEventListener('click',event=>{if(event.target===photoViewer){if(typeof photoViewer.close==='function')photoViewer.close();else photoViewer.removeAttribute('open');}});
