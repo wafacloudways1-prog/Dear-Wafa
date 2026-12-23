@@ -58,13 +58,21 @@
       <div class="progress-meta"><span id="progressLabel">A little journey, just for you</span><span id="progressPercent">14%</span></div>
     </div>
     <main id="mainContent">
-      <section class="page active" data-page="0" aria-label="Birthday welcome">
-        <div class="decor">✿　♡　✧　♡　✿</div><span class="eyebrow">A DAY MADE EXTRA SPECIAL</span>
-        <h1>Happy Birthday,<br><em>Wafa!</em> 🎂</h1>
-        <p class="lead">Wafa, today is your little corner of the universe — filled with colour, sparkle and surprises chosen with care.</p>
-        <div class="cake" aria-label="Birthday cake">🎂</div>
-        <p class="soft">May your day be filled with smiles, lovely moments and everything that makes you happy. ♡</p>
-        <button class="next primary-button" type="button">Begin your surprise <b>→</b></button>
+      <section class="page active birthday-hero" data-page="0" aria-label="Birthday welcome">
+        <div class="birthday-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="birthday-ribbon"><span>✦</span> TODAY IS ALL ABOUT YOU <span>✦</span></div>
+        <div class="birthday-kicker">A VERY SPECIAL DAY · A LITTLE MAGIC JUST FOR WAFA</div>
+        <h1 class="birthday-title">Happy Birthday,<br><em>Wafa!</em></h1>
+        <p class="lead birthday-lead">May your day unfold like a beautiful story — full of bright surprises, genuine smiles and moments you’ll want to keep.</p>
+        <div class="birthday-stage" aria-label="A decorated three-tier birthday cake with glowing candles">
+          <div class="cake-halo"></div><div class="cake-stars" aria-hidden="true">✧　✦　♡　✦　✧</div>
+          <div class="real-cake"><div class="cake-candles"><i></i><i></i><i></i><i></i><i></i></div><div class="cake-tier tier-top"><b>♡</b></div><div class="cake-tier tier-middle"><b>✿　✧　✿</b></div><div class="cake-tier tier-bottom"><b>WAFA</b></div><div class="cake-plate"></div></div>
+          <span class="cake-spark cake-spark-a">✦</span><span class="cake-spark cake-spark-b">✧</span><span class="cake-spark cake-spark-c">♡</span>
+        </div>
+        <p class="birthday-wish">A new year of life, new little adventures, and countless reasons to feel proud of yourself. You deserve a day as lovely as the happiness you bring. ♡</p>
+        <button class="birthday-celebrate" id="birthdayCelebrate" type="button">Make a birthday wish <span>✧</span></button>
+        <p class="birthday-feedback" id="birthdayFeedback" role="status" aria-live="polite">Your little celebration is ready whenever you are.</p>
+        <button class="next primary-button birthday-next" type="button">Enter the birthday wonderland <b>→</b></button>
       </section>
       <section class="page" data-page="1" aria-label="A letter">
         <span class="eyebrow">PAGE TWO · FROM THE HEART</span><div class="envelope">💌</div><h2>A letter for <em>you</em></h2>
