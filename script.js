@@ -174,6 +174,36 @@ function burstConfetti(button){
     setTimeout(()=>bit.remove(),720);
   }
 }
+function showBalloonCelebration(){
+  const overlay=document.getElementById('balloonCelebration');
+  const layer=document.getElementById('balloonFireworks');
+  if(!overlay||!layer)return;
+  layer.innerHTML='';
+  overlay.hidden=false;
+  for(let burst=0;burst<7;burst++){
+    const center=document.createElement('span');
+    center.className='firework-burst';
+    center.style.left=(12+Math.random()*76)+'%';
+    center.style.top=(12+Math.random()*68)+'%';
+    center.style.setProperty('--burst-delay',(burst*180)+'ms');
+    for(let spark=0;spark<18;spark++){
+      const dot=document.createElement('i');
+      dot.style.setProperty('--angle',(spark*20)+'deg');
+      dot.style.setProperty('--distance',(34+Math.random()*48)+'px');
+      center.appendChild(dot);
+    }
+    layer.appendChild(center);
+  }
+}
+function resetBalloonGame(){
+  poppedBalloons=0;balloonStreak=0;balloonBonus=0;
+  balloonField.classList.remove('balloon-victory');
+  document.getElementById('balloonCelebration').hidden=true;
+  document.getElementById('balloonFireworks').innerHTML='';
+  balloonButtons.forEach(button=>button.classList.remove('popped'));
+  document.getElementById('balloonText').textContent='🎀 The balloons are back! Pop them all again.';
+  updateBalloonHud();
+}
 balloonButtons.forEach(button=>button.addEventListener('click',()=>{
   if(button.classList.contains('popped'))return;
   button.classList.add('popped');
@@ -184,16 +214,13 @@ balloonButtons.forEach(button=>button.addEventListener('click',()=>{
   burstConfetti(button);
   document.getElementById('balloonText').textContent=button.dataset.compliment+' 💗';
   if(poppedBalloons===balloonButtons.length){
-    document.getElementById('balloonText').textContent='PERFECT FESTIVAL! All ten balloons popped — you did it! 🎉✨';
+    document.getElementById('balloonText').textContent='Every balloon has carried a little joy into the sky. Your celebration is here! 🎉';
     balloonField.classList.add('balloon-victory');
+    showBalloonCelebration();
   }
 }));
-document.getElementById('balloonReset').addEventListener('click',()=>{
-  poppedBalloons=0;balloonStreak=0;balloonBonus=0;balloonField.classList.remove('balloon-victory');
-  balloonButtons.forEach(button=>button.classList.remove('popped'));
-  document.getElementById('balloonText').textContent='🎀 The balloons are back! Pop them all again.';
-  updateBalloonHud();
-});
+document.getElementById('balloonReset').addEventListener('click',resetBalloonGame);
+document.getElementById('balloonReplay').addEventListener('click',resetBalloonGame);
 updateBalloonHud();
 let hits=0;
 const gameWorld=document.getElementById('gameWorld');
