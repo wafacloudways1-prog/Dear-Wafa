@@ -283,3 +283,25 @@ body{background:radial-gradient(ellipse at 12% 5%,#f8d9eb 0,transparent 32%),rad
   .photo-viewer-caption h3{font-size:21px;margin-bottom:8px}
   .photo-viewer-caption p{font-size:13px;line-height:1.65}
 }
+
+
+/* Arcade polish pass: clearer controls, joyful feedback and mobile touch comfort */
+.game-page .movement-controls,.game-page .heart-controls{gap:14px;margin:14px auto}
+.move-button,.heart-move{min-height:54px;min-width:130px;border-radius:18px;font-weight:800;letter-spacing:1px;box-shadow:0 8px 0 #b9a1c9,0 12px 24px #8d70a522;touch-action:none;transition:transform .12s,box-shadow .12s}
+.move-button:active,.heart-move:active{transform:translateY(5px);box-shadow:0 3px 0 #b9a1c9,0 6px 14px #8d70a522}
+.balloon{touch-action:manipulation}
+.balloon-victory{animation:balloonFestival .7s ease-in-out 2}
+@keyframes balloonFestival{50%{filter:saturate(1.4) brightness(1.08);box-shadow:inset 0 0 75px #fff,0 0 35px #e8b7e8}}
+.balloon-confetti{font-size:19px;font-weight:900}
+.game-status,.heart-game-status{padding:10px 14px;border-radius:999px;background:#ffffffc9;border:1px solid #eadcf2;box-shadow:0 5px 18px #9274a018}
+.game-arena,.heart-game-shell{box-shadow:0 18px 45px #78618d20,inset 0 0 40px #ffffff12}
+.heart-game-world{touch-action:pan-y}
+.heart-basket{filter:drop-shadow(0 8px 10px #9b73b755);transition:left .08s linear}
+.falling-heart{filter:drop-shadow(0 4px 8px #ed8db766)}
+.gift-card{transition:transform .22s ease,box-shadow .22s ease}
+.gift-card:active{transform:scale(.97)}
+@media(max-width:560px){
+ .move-button,.heart-move{min-height:58px;flex:1;min-width:0;font-size:12px}
+ .balloon-field{touch-action:manipulation}
+}
+@media(prefers-reduced-motion:reduce){.balloon-victory{animation:none}}
