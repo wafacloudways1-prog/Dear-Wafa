@@ -58,7 +58,8 @@ function showPage(n){
   document.getElementById('progressPercent').textContent=percent+'%';
   document.getElementById('progressLabel').textContent=current===pages.length-1?'You reached the final page':'A little journey, just for you';
   window.scrollTo({top:0,behavior:document.body.classList.contains('reduce-motion')?'auto':'smooth'});
-  if(current===0)typeBirthdayWelcome();\n  if(current===3)startGame();else stopGame();
+  if(current===0)typeBirthdayWelcome();
+  if(current===3)startGame();else stopGame();
   if(current===5)startHeartGame();else stopHeartGame();
 }
 function enterSite(){
