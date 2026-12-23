@@ -71,7 +71,7 @@ function typeLetterPage(){
         const span=document.createElement('span');
         span.className='typing-letter';
         span.textContent=character;
-        span.style.setProperty('--type-delay',(letterIndex*24)+'ms');
+        span.style.setProperty('--type-delay',(letterIndex*34)+'ms');
         letterIndex++;
         fragment.appendChild(span);
       }
