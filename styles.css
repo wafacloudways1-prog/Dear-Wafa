@@ -260,3 +260,26 @@ body{background:radial-gradient(ellipse at 12% 5%,#f8d9eb 0,transparent 32%),rad
 .photo-viewer-close{position:absolute;right:10px;top:7px;width:34px;height:34px;border:0;border-radius:50%;background:#f4e6f1;color:#815b82;font-size:25px;cursor:pointer}
 @media(max-width:560px){.photo-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gallery-photo{border-radius:14px}.photo-viewer{width:94vw}}
 @media(prefers-reduced-motion:reduce){.gallery-photo{transition:none}}
+
+/* Expanded photo viewer with story captions */
+.photo-viewer{width:min(94vw,820px);max-width:820px;padding:48px 16px 18px;overflow:auto}
+.photo-viewer-content{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);gap:20px;align-items:center}
+.photo-viewer-image-wrap{position:relative;min-width:0;display:flex;align-items:center;justify-content:center;min-height:220px;background:linear-gradient(145deg,#f8e8f1,#ece5fa);border-radius:17px;padding:10px}
+.photo-viewer img{max-width:100%;max-height:70vh;object-fit:contain;border-radius:12px;margin:auto}
+.photo-viewer-arrow{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:38px;height:46px;border:1px solid rgba(255,255,255,.8);border-radius:15px;background:rgba(255,255,255,.86);color:#805f91;font-size:32px;line-height:1;cursor:pointer;box-shadow:0 5px 18px rgba(64,36,74,.15)}
+.photo-viewer-prev{left:8px}.photo-viewer-next{right:8px}
+.photo-viewer-arrow:active{transform:translateY(-50%) scale(.94)}
+.photo-viewer-caption{text-align:left;padding:10px 8px}
+.photo-viewer-caption>span{display:inline-block;color:#a77aa2;font-size:11px;font-weight:700;letter-spacing:1.5px;margin-bottom:12px}
+.photo-viewer-caption h3{font:600 23px 'Playfair Display',serif;color:#775b83;margin:0 0 12px}
+.photo-viewer-caption p{font-size:14px;line-height:1.8;color:#806f87;margin:0 0 15px;white-space:normal}
+.photo-viewer-caption small{font-size:11px;color:#b18cae;font-style:italic}
+@media(max-width:640px){
+  .photo-viewer{padding:45px 12px 14px;width:94vw;max-height:92vh}
+  .photo-viewer-content{grid-template-columns:1fr;gap:12px}
+  .photo-viewer-image-wrap{min-height:180px;padding:6px}
+  .photo-viewer img{max-height:48vh}
+  .photo-viewer-caption{text-align:center;padding:4px 8px}
+  .photo-viewer-caption h3{font-size:21px;margin-bottom:8px}
+  .photo-viewer-caption p{font-size:13px;line-height:1.65}
+}
