@@ -314,3 +314,38 @@ body{background:radial-gradient(ellipse at 12% 5%,#f8d9eb 0,transparent 32%),rad
 @keyframes meteorImpact{50%{filter:brightness(1.9) saturate(1.5);transform:scale(.88)}}
 .falling-rock.rock-burst{animation:meteorShatter .4s ease forwards}
 @keyframes meteorShatter{to{opacity:0;transform:scale(.15) rotate(160deg);filter:brightness(2)}}
+
+/* Living meadow upgrade: distant mountains, stream, stone path and watering */
+.garden-scene{height:390px;max-width:620px;background:linear-gradient(180deg,#8ec8e8 0%,#c9e8f1 39%,#f7dce9 67%,#8cc68e 100%);box-shadow:inset 0 0 70px #fff8,0 20px 48px #527e7133}
+.garden-sky-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 24%,#fff8d788,transparent 32%),linear-gradient(180deg,#ffffff22,transparent 55%);pointer-events:none}
+.garden-sun{right:13%;top:9%;width:66px;height:66px;background:radial-gradient(circle at 38% 35%,#fffde2 0 12%,#ffe6a2 48%,#f5bd79 100%);font-size:0;box-shadow:0 0 24px 8px #fff0b877,0 0 75px 22px #ffe5a455}
+.garden-sun:after{content:"";position:absolute;inset:-10px;border:1px solid #fff8;border-radius:50%;animation:sunHalo 6s linear infinite}
+@keyframes sunHalo{to{transform:rotate(360deg) scale(1.08);opacity:.3}}
+.garden-mountain{position:absolute;z-index:0;bottom:37%;width:48%;height:35%;clip-path:polygon(0 100%,48% 0,100% 100%);background:linear-gradient(135deg,#9eb9c8,#789eaf 65%,#66899c)}
+.mountain-one{left:-4%}.mountain-two{right:5%;height:29%;width:42%;background:linear-gradient(135deg,#b3c8ce,#89aeb7 70%,#6e9ba0)}
+.garden-mountain:after{content:"";position:absolute;left:34%;top:0;width:30%;height:32%;background:#fff9;clip-path:polygon(50% 0,100% 100%,50% 72%,0 100%)}
+.garden-hill{bottom:-76px;height:205px;border-radius:48% 52% 0 0}
+.hill-back{left:-15%;width:83%;background:linear-gradient(165deg,#9bcf9b,#73b77d 75%,#5da66f)}
+.hill-front{right:-17%;bottom:-95px;width:100%;height:230px;background:linear-gradient(155deg,#84c77e,#4e9b68 76%,#347e59)}
+.garden-stream{position:absolute;z-index:2;right:8%;bottom:0;width:23%;height:38%;background:linear-gradient(100deg,#7cc8d4,#d4f5ed 38%,#6ab7c7 72%,#4d9eaf);clip-path:polygon(34% 0,74% 0,100% 100%,0 100%);opacity:.9;filter:drop-shadow(0 0 8px #d9ffff)}
+.garden-stream:after{content:"";position:absolute;inset:8% 20%;background:repeating-linear-gradient(165deg,transparent 0 15px,#ffffff77 16px 18px,transparent 19px 30px)}
+.garden-stone-path{position:absolute;z-index:3;left:44%;bottom:-5px;width:24%;height:44%;transform:rotate(8deg);pointer-events:none}
+.garden-stone-path i{position:absolute;width:34px;height:18px;border-radius:50%;background:linear-gradient(145deg,#e5d9c6,#a99d91);box-shadow:inset 2px 2px 4px #fff9,0 3px 4px #345b4a55}
+.garden-stone-path i:nth-child(1){left:12%;bottom:4%}.garden-stone-path i:nth-child(2){left:44%;bottom:25%;scale:.88}.garden-stone-path i:nth-child(3){left:5%;bottom:47%;scale:.78}.garden-stone-path i:nth-child(4){left:48%;bottom:68%;scale:.68}.garden-stone-path i:nth-child(5){left:20%;bottom:88%;scale:.58}
+.garden-bush{position:absolute;z-index:4;bottom:9%;width:100px;height:55px;border-radius:50%;background:radial-gradient(circle at 30% 35%,#b7df9b 0 14%,transparent 15%),radial-gradient(circle at 58% 25%,#9bce83 0 24%,transparent 25%),radial-gradient(circle at 75% 55%,#6eae70 0 28%,transparent 29%),#75b978;filter:drop-shadow(0 6px 5px #315e3b55)}
+.bush-left{left:2%}.bush-right{right:2%;bottom:15%;scale:.8}
+.garden-grass{position:absolute;z-index:4;inset:auto 0 0;height:28%;background:repeating-linear-gradient(78deg,transparent 0 11px,#3d955b 12px 14px,transparent 15px 23px),linear-gradient(0deg,#3d915f88,transparent);clip-path:polygon(0 20%,4% 0,8% 24%,13% 4%,18% 25%,24% 0,30% 28%,37% 3%,43% 24%,50% 0,57% 26%,64% 4%,71% 26%,78% 0,84% 24%,91% 2%,96% 23%,100% 0,100% 100%,0 100%);pointer-events:none}
+.garden-hint{top:51%;font-size:14px}
+.planted-flower{z-index:6}
+.planted-flower.garden-sprout b{filter:drop-shadow(0 3px 3px #355d3c66);transform:translateX(-50%) scale(.75)}
+.planted-flower.bloomed b{animation:flowerBloom .75s var(--bloom-delay,0s) cubic-bezier(.2,.9,.2,1) both,flowerSway 3.2s ease-in-out 1s infinite alternate}
+@keyframes flowerBloom{from{transform:translateX(-50%) scale(.15) rotate(-35deg);filter:blur(3px)}to{transform:translateX(-50%) scale(1) rotate(0);filter:drop-shadow(0 5px 4px #4b765533)}}
+.garden-water-drop{position:absolute;z-index:8;width:7px;height:12px;border-radius:80% 15% 70% 70%;background:linear-gradient(145deg,#fff,#72d5ef);box-shadow:0 0 8px #d8fbff;transform:rotate(35deg);animation:waterDrop .85s var(--drop-delay) ease-in forwards}
+@keyframes waterDrop{to{transform:translateY(90px) rotate(35deg) scale(.4);opacity:0}}
+.garden-watered .garden-stream{filter:brightness(1.2) drop-shadow(0 0 12px #cfffff);transition:filter .3s}
+.garden-status{max-width:620px}
+.garden-actions{gap:9px}
+.garden-actions .primary-button,.garden-actions .action{min-height:46px}
+.garden-butterfly{filter:drop-shadow(0 3px 5px #315b4777)}
+@media(max-width:560px){.garden-scene{height:330px}.garden-sun{width:50px;height:50px}.garden-mountain{bottom:39%}.garden-stone-path{width:27%}.garden-bush{width:75px;height:43px}.garden-actions{gap:7px}.garden-actions button{font-size:11px;padding:11px 13px}}
+@media(prefers-reduced-motion:reduce){.garden-sun:after,.garden-water-drop,.planted-flower.bloomed b{animation:none!important}}
