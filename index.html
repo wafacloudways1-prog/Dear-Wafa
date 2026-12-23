@@ -212,29 +212,44 @@
         <h2>A cake made with<br><em>extra sparkle</em></h2>
         <p>Choose the frosting, add your favourite decorations, then light the candles and make a little birthday wish.</p>
         <div class="cake-studio">
-          <div class="cake-stage" id="cakeStage">
+          <div class="cake-stage" id="cakeStage" data-frosting="pink">
+            <div class="cake-backdrop-stars" aria-hidden="true">✦　✧　⋆　✧　✦</div>
             <div class="cake-sparkles" aria-hidden="true">✦　✧　✦　✧　✦</div>
             <div class="cake-candles" id="cakeCandles"><span class="candle"><i></i></span><span class="candle"><i></i></span><span class="candle"><i></i></span></div>
             <div class="cake-topper" id="cakeTopper">♡</div>
             <div class="cake-top" id="cakeTop"></div>
-            <div class="cake-body" id="cakeBody"><span class="cake-drip drip-one"></span><span class="cake-drip drip-two"></span><span class="cake-drip drip-three"></span><span class="cake-decoration" id="cakeDecoration">✿　♡　✿</span></div>
-            <div class="cake-plate"></div>
+            <div class="cake-body" id="cakeBody">
+              <span class="cake-drip drip-one"></span><span class="cake-drip drip-two"></span><span class="cake-drip drip-three"></span><span class="cake-drip drip-four"></span><span class="cake-drip drip-five"></span>
+              <span class="cake-decoration" id="cakeDecoration">✿　♡　✿</span><span class="cake-sprinkle-layer" id="cakeSprinkles" aria-hidden="true"></span>
+            </div>
+            <div class="cake-bottom-ribbon" aria-hidden="true"></div><div class="cake-plate"></div>
             <div class="cake-glow" aria-hidden="true"></div>
+            <div class="cake-confetti" id="cakeConfetti" aria-hidden="true"></div>
           </div>
           <div class="cake-controls">
-            <span class="cake-control-label">CHOOSE YOUR FROSTING</span>
+            <span class="cake-control-label">PICK YOUR SIGNATURE FROSTING</span>
             <div class="cake-swatches" role="group" aria-label="Frosting colour">
-              <button type="button" class="cake-swatch swatch-pink selected" data-frosting="pink" aria-label="Pink frosting" aria-pressed="true"></button>
+              <button type="button" class="cake-swatch swatch-pink selected" data-frosting="pink" aria-label="Strawberry pink frosting" aria-pressed="true"></button>
               <button type="button" class="cake-swatch swatch-lavender" data-frosting="lavender" aria-label="Lavender frosting" aria-pressed="false"></button>
               <button type="button" class="cake-swatch swatch-peach" data-frosting="peach" aria-label="Peach frosting" aria-pressed="false"></button>
               <button type="button" class="cake-swatch swatch-mint" data-frosting="mint" aria-label="Mint frosting" aria-pressed="false"></button>
+              <button type="button" class="cake-swatch swatch-blue" data-frosting="blue" aria-label="Sky blue frosting" aria-pressed="false"></button>
+              <button type="button" class="cake-swatch swatch-choco" data-frosting="choco" aria-label="Chocolate frosting" aria-pressed="false"></button>
             </div>
-            <span class="cake-control-label">ADD A LITTLE DECORATION</span>
+            <span class="cake-control-label">CHOOSE YOUR CAKE TOPPER</span>
+            <div class="cake-decor-options topper-options">
+              <button type="button" data-topper="♡">Heart ♡</button><button type="button" data-topper="👑">Royal crown 👑</button><button type="button" data-topper="🦋">Butterfly 🦋</button><button type="button" data-topper="🌙">Moon 🌙</button>
+            </div>
+            <span class="cake-control-label">ADD YOUR FAVOURITE DECORATIONS</span>
             <div class="cake-decor-options">
-              <button type="button" data-decor="✿　♡　✿">Flowers ♡</button>
-              <button type="button" data-decor="🍓　✦　🍓">Strawberries</button>
-              <button type="button" data-decor="✨　☆　✨">Stardust ✨</button>
+              <button type="button" data-decor="✿　♡　✿">Flower piping 🌸</button>
+              <button type="button" data-decor="🍓　✦　🍓">Strawberries 🍓</button>
+              <button type="button" data-decor="🍒　♡　🍒">Cherry kisses 🍒</button>
+              <button type="button" data-decor="🦋　✧　🦋">Butterflies 🦋</button>
+              <button type="button" data-decor="✨　☆　✨">Sugar stars ✨</button>
+              <button type="button" data-decor="💎　♡　💎">Sugar gems 💎</button>
             </div>
+            <div class="cake-extra-actions"><button type="button" class="action secondary" id="addSprinkles">Add rainbow sprinkles 🌈</button><button type="button" class="action secondary" id="surpriseCake">Surprise me 🎀</button></div>
             <div class="cake-actions">
               <button type="button" class="action" id="lightCandles">Light candles ✨</button>
               <button type="button" class="action secondary" id="blowCandles">Blow candles 🌬</button>
