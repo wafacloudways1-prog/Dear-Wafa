@@ -197,10 +197,10 @@ const meteorWishes=[
   'May today bring you a memory worth keeping. 🎀',
   'May you always have the courage to chase your brightest ideas. 🌈'
 ];
-let wishIndex=0;
+let meteorWishIndex=0;
 function showCompliment(){
-  const wish=meteorWishes[wishIndex%meteorWishes.length];
-  wishIndex++;
+  const wish=meteorWishes[meteorWishIndex%meteorWishes.length];
+  meteorWishIndex++;
   letterMessage.textContent=wish;
   complimentLetter.hidden=false;
   gameFlash.classList.remove('flash-hit');
@@ -310,7 +310,7 @@ window.addEventListener('keyup',event=>{
   if(event.key==='ArrowLeft'||event.key.toLowerCase()==='a'||event.key==='ArrowRight'||event.key.toLowerCase()==='d')setMove(0);
 });
 document.getElementById('resetGame').addEventListener('click',()=>{
-  stopGame();hits=0;wishIndex=0;playerX=50;setPlayerPosition();rocks.forEach(item=>item.el.remove());bullets.forEach(item=>item.el.remove());rocks=[];bullets=[];
+  stopGame();hits=0;meteorWishIndex=0;playerX=50;setPlayerPosition();rocks.forEach(item=>item.el.remove());bullets.forEach(item=>item.el.remove());rocks=[];bullets=[];
   complimentLetter.hidden=true;frozenUntil=0;spawnClock=0;fireClock=0;gameScore.textContent='HITS 0';gameStatus.textContent='AUTO FIRE READY · MOVE TO AIM';startGame();
 });
 document.querySelectorAll('.gift-card').forEach(button=>button.addEventListener('click',()=>{
