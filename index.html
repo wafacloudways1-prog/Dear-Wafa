@@ -279,7 +279,22 @@
       <button id="forwardButton" class="nav-button" type="button">Next →</button>
     </nav>
     <footer>Made with care, for Wafa · ♡</footer>
-    <dialog class="photo-viewer" id="photoViewer" aria-label="Photo viewer"><button class="photo-viewer-close" id="photoViewerClose" type="button" aria-label="Close photo">×</button><img id="photoViewerImage" alt="Selected gallery photo"></dialog>
+    <dialog class="photo-viewer" id="photoViewer" aria-label="Photo viewer">
+      <button class="photo-viewer-close" id="photoViewerClose" type="button" aria-label="Close photo">×</button>
+      <div class="photo-viewer-content">
+        <div class="photo-viewer-image-wrap">
+          <button class="photo-viewer-arrow photo-viewer-prev" id="photoViewerPrev" type="button" aria-label="Previous photo">‹</button>
+          <img id="photoViewerImage" alt="Selected gallery photo">
+          <button class="photo-viewer-arrow photo-viewer-next" id="photoViewerNext" type="button" aria-label="Next photo">›</button>
+        </div>
+        <div class="photo-viewer-caption">
+          <span id="photoViewerCount">01 / 19</span>
+          <h3>A little moment to keep ♡</h3>
+          <p id="photoViewerParagraph"></p>
+          <small>Swipe to explore the next little memory</small>
+        </div>
+      </div>
+    </dialog>
   </div>
   <script src="script.js"></script>
 </body>
