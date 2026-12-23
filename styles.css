@@ -349,3 +349,47 @@ body{background:radial-gradient(ellipse at 12% 5%,#f8d9eb 0,transparent 32%),rad
 .garden-butterfly{filter:drop-shadow(0 3px 5px #315b4777)}
 @media(max-width:560px){.garden-scene{height:330px}.garden-sun{width:50px;height:50px}.garden-mountain{bottom:39%}.garden-stone-path{width:27%}.garden-bush{width:75px;height:43px}.garden-actions{gap:7px}.garden-actions button{font-size:11px;padding:11px 13px}}
 @media(prefers-reduced-motion:reduce){.garden-sun:after,.garden-water-drop,.planted-flower.bloomed b{animation:none!important}}
+
+/* Deluxe patisserie cake decorator */
+.cake-studio{max-width:650px;padding:16px;background:linear-gradient(145deg,#fffdfd,#fff0f7 48%,#f4efff);border:1px solid #f1d7e8;box-shadow:0 22px 60px #9d75a52b,inset 0 1px #fff}
+.cake-stage{height:330px;border:1px solid #ffffffb8;background:radial-gradient(ellipse at 50% 80%,#fff 0 8%,#fff0 48%),radial-gradient(circle at 50% 55%,#fff8 0 2%,transparent 50%),linear-gradient(145deg,#e9e4ff,#ffeaf3 58%,#fff0df);background-size:cover}
+.cake-backdrop-stars{position:absolute;inset:18px 0 auto;text-align:center;color:#c59acb;font-size:17px;letter-spacing:13px;opacity:.75;animation:sparkleFloat 4s ease-in-out infinite}
+.cake-stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 95%,#f6c9e866,transparent 55%);pointer-events:none}
+.cake-body{width:250px;height:112px;border-radius:18px 18px 28px 28px;background:linear-gradient(90deg,#c9769c,#f7c2d8 18%,#ffe0eb 50%,#f3b5d0 82%,#b96891);box-shadow:inset 0 -15px 0 #9d587b33,inset 0 5px 9px #fff9,0 17px 23px #8f638044;overflow:visible}
+.cake-top{bottom:135px;width:250px;height:42px;background:radial-gradient(ellipse at 50% 35%,#fff9,#fff0 70%),linear-gradient(90deg,#eaa3c0,#fff0f6 50%,#dc8eb1);box-shadow:0 7px 14px #9d6d8c33,inset 0 3px 5px #fff9}
+.cake-plate{bottom:20px;width:330px;height:28px;background:linear-gradient(#fff,#d8c4e6 65%,#b9a3ca);box-shadow:0 10px 17px #806b9344,inset 0 3px 5px #fff}
+.cake-drip{background:linear-gradient(90deg,#fff1f8,#ffe4ef);box-shadow:inset -2px -2px 3px #c77b9b22}
+.drip-four{left:72px;height:23px;width:15px}.drip-five{right:72px;height:16px;width:18px}
+.cake-decoration{top:16px;font-size:21px;letter-spacing:2px;filter:drop-shadow(0 2px 2px #a76c9444)}
+.cake-bottom-ribbon{position:absolute;z-index:7;bottom:82px;width:254px;height:12px;border-radius:3px;background:linear-gradient(#fff7,#d58eb5,#fff8);box-shadow:0 2px 5px #965a7c44}
+.cake-bottom-ribbon:after{content:"";position:absolute;left:50%;top:-5px;width:19px;height:19px;transform:translateX(-50%) rotate(45deg);border:4px solid #f6d1e3;border-radius:5px;background:#d88fb5}
+.cake-topper{bottom:190px;font-size:30px;filter:drop-shadow(0 3px 5px #9e6c9c55);transition:transform .25s}
+.cake-candles{bottom:177px;gap:32px}
+.candle{height:48px;width:11px;background:repeating-linear-gradient(135deg,#fff 0 5px,#d6a1d2 5px 9px);box-shadow:inset -2px 0 3px #8b608622,0 2px 3px #8b608622}
+.cake-sprinkle-layer{position:absolute;inset:5px 10px 12px;z-index:7;pointer-events:none;overflow:hidden}
+.cake-sprinkle-layer i{position:absolute;width:5px;height:2px;border-radius:5px;transform:rotate(var(--sprinkle-tilt));box-shadow:0 0 2px #fff8}
+.cake-stage[data-frosting="lavender"] .cake-body{background:linear-gradient(90deg,#8f7abf,#d7c7f5 20%,#f0eaff 50%,#d4c2f2 80%,#8570b6)}
+.cake-stage[data-frosting="lavender"] .cake-top{background:linear-gradient(90deg,#a38ed4,#f6f0ff 50%,#a18bce)}
+.cake-stage[data-frosting="peach"] .cake-body{background:linear-gradient(90deg,#c77d65,#ffd0b2 20%,#fff0df 50%,#ffd0b2 80%,#bd725e)}
+.cake-stage[data-frosting="peach"] .cake-top{background:linear-gradient(90deg,#e9a68b,#fff6e9 50%,#e5a087)}
+.cake-stage[data-frosting="mint"] .cake-body{background:linear-gradient(90deg,#6ca88e,#bce8d4 20%,#edfff5 50%,#bce8d4 80%,#609a82)}
+.cake-stage[data-frosting="mint"] .cake-top{background:linear-gradient(90deg,#8bc8af,#f2fff8 50%,#84c4aa)}
+.cake-stage[data-frosting="blue"] .cake-body{background:linear-gradient(90deg,#6598c7,#b6dcf7 20%,#e9f7ff 50%,#b6dcf7 80%,#5889b7)}
+.cake-stage[data-frosting="blue"] .cake-top{background:linear-gradient(90deg,#8bbde5,#f4fcff 50%,#83b4df)}
+.cake-stage[data-frosting="choco"] .cake-body{background:linear-gradient(90deg,#69402f,#b87954 20%,#e8c09b 50%,#b87954 80%,#5b3528)}
+.cake-stage[data-frosting="choco"] .cake-top{background:linear-gradient(90deg,#986044,#f4d9b8 50%,#8e573c)}
+.cake-confetti{position:absolute;z-index:12;inset:0;overflow:hidden;pointer-events:none}
+.cake-confetti i{position:absolute;color:#d98ab4;font-size:17px;animation:cakeConfettiPop .95s var(--confetti-delay) ease-out both}
+@keyframes cakeConfettiPop{from{transform:translateY(22px) scale(.2) rotate(-50deg);opacity:0}35%{opacity:1}to{transform:translateY(-65px) scale(1.2) rotate(80deg);opacity:0}}
+.cake-swatches{gap:13px}
+.cake-swatch{width:38px;height:38px;transition:transform .2s,box-shadow .2s}
+.cake-swatch:active{transform:scale(.88)}
+.swatch-blue{background:#91c5e9}.swatch-choco{background:linear-gradient(135deg,#70432f,#d29a72)}
+.cake-decor-options{gap:8px}
+.cake-decor-options button{border-radius:15px;padding:10px 13px;background:linear-gradient(145deg,#fff,#fff7fc);box-shadow:0 3px 9px #9875a512;transition:transform .2s,border-color .2s,box-shadow .2s}
+.cake-decor-options button:active{transform:scale(.96)}
+.cake-extra-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:2px 0 14px}
+.cake-extra-actions button{font-size:11px}
+.cake-message{min-height:32px;padding:8px 10px;border-radius:14px;background:#fff9;color:#a8759b}
+@media(max-width:560px){.cake-stage{height:285px}.cake-body{width:215px;height:100px}.cake-top{width:215px;bottom:125px}.cake-plate{width:280px}.cake-bottom-ribbon{width:218px;bottom:78px}.cake-topper{bottom:176px}.cake-candles{bottom:163px;gap:26px}.cake-studio{padding:9px}}
+@media(prefers-reduced-motion:reduce){.cake-confetti i{animation:none!important}}
