@@ -11,6 +11,38 @@ const passwordInput=document.getElementById('passwordInput');
 const pages=[...document.querySelectorAll('.page')];
 let current=0;
 let unlocked=false;
+/* Birthday welcome typewriter: replay whenever page one is opened. */
+let birthdayTypingRun=0;
+function typeBirthdayWelcome(){
+  const hero=document.querySelector('.birthday-hero');
+  if(!hero)return;
+  const run=++birthdayTypingRun;
+  const targets=hero.querySelectorAll('.birthday-ribbon,.birthday-kicker,.birthday-title,.birthday-lead,.birthday-wish,.birthday-celebrate,.birthday-feedback,.birthday-next');
+  let letterIndex=0;
+  targets.forEach(target=>{
+    const original=target.getAttribute('data-typing-original')||target.textContent;
+    target.setAttribute('data-typing-original',original);
+    target.setAttribute('aria-label',original);
+    const walker=document.createTreeWalker(target,NodeFilter.SHOW_TEXT);
+    const nodes=[];
+    while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(node=>{
+      const fragment=document.createDocumentFragment();
+      for(const character of node.textContent){
+        const span=document.createElement('span');
+        span.className='typing-letter';
+        span.textContent=character===' '?'\\u00a0':character;
+        span.style.setProperty('--type-delay',(letterIndex*34)+'ms');
+        letterIndex++;
+        fragment.appendChild(span);
+      }
+      node.replaceWith(fragment);
+    });
+  });
+  hero.classList.remove('typing-ready');
+  void hero.offsetWidth;
+  if(run===birthdayTypingRun)hero.classList.add('typing-ready');
+}
 function showPage(n){
   if(!unlocked)return;
   current=Math.max(0,Math.min(pages.length-1,n));
@@ -25,7 +57,7 @@ function showPage(n){
   document.getElementById('progressPercent').textContent=percent+'%';
   document.getElementById('progressLabel').textContent=current===pages.length-1?'You reached the final page':'A little journey, just for you';
   window.scrollTo({top:0,behavior:document.body.classList.contains('reduce-motion')?'auto':'smooth'});
-  if(current===3)startGame();else stopGame();
+  if(current===0)typeBirthdayWelcome();\n  if(current===3)startGame();else stopGame();
   if(current===5)startHeartGame();else stopHeartGame();
 }
 function enterSite(){
