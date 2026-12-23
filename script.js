@@ -119,11 +119,12 @@ balloonButtons.forEach(button=>button.addEventListener('click',()=>{
   burstConfetti(button);
   document.getElementById('balloonText').textContent=button.dataset.compliment+' 💗';
   if(poppedBalloons===balloonButtons.length){
-    document.getElementById('balloonText').textContent='All ten balloons popped! You unlocked a little festival of smiles. ✨';
+    document.getElementById('balloonText').textContent='PERFECT FESTIVAL! All ten balloons popped — you did it! 🎉✨';
+    balloonField.classList.add('balloon-victory');
   }
 }));
 document.getElementById('balloonReset').addEventListener('click',()=>{
-  poppedBalloons=0;balloonStreak=0;balloonBonus=0;
+  poppedBalloons=0;balloonStreak=0;balloonBonus=0;balloonField.classList.remove('balloon-victory');
   balloonButtons.forEach(button=>button.classList.remove('popped'));
   document.getElementById('balloonText').textContent='🎀 The balloons are back! Pop them all again.';
   updateBalloonHud();
