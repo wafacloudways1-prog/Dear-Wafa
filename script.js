@@ -167,14 +167,14 @@ let gameStarted=false;
 function makeRock(){
   const rock=document.createElement('div');
   rock.className='falling-rock';
-  const size=34+Math.random()*20;
-  const x=6+Math.random()*88;
+  const size=82+Math.random()*24;
+  const x=8+Math.random()*84;
   rock.style.left=x+'%';
   rock.style.width=size+'px';
   rock.style.height=size+'px';
-  rock.innerHTML='<span>✦</span>';
+  rock.innerHTML='<span>✦</span><b class="rock-health">3</b>';
   gameWorld.appendChild(rock);
-  rocks.push({el:rock,x:x/100,y:(-size-10)/gameHeight,size,speed:48+Math.random()*38,spin:(Math.random()-.5)*130});
+  rocks.push({el:rock,x:x/100,y:(-size-10)/gameHeight,size,originalSize:size,hp:3,speed:43+Math.random()*28,spin:(Math.random()-.5)*90});
 }
 function fireBullet(){
   const bullet=document.createElement('div');
@@ -185,15 +185,29 @@ function fireBullet(){
 function setPlayerPosition(){
   playerCannon.style.left=playerX+'%';
 }
+const meteorWishes=[
+  'May a lovely surprise find you today. ✨',
+  'May your dreams keep finding new ways to bloom. 🌸',
+  'May every little step bring you somewhere wonderful. 💗',
+  'May your days be filled with laughter and bright moments. ☀️',
+  'May you always find a reason to believe in yourself. ⭐',
+  'May kindness and happiness follow you wherever you go. 🦋',
+  'May something beautiful happen when you least expect it. 🌷',
+  'May your heart feel light and your hopes feel close. 💫',
+  'May today bring you a memory worth keeping. 🎀',
+  'May you always have the courage to chase your brightest ideas. 🌈'
+];
+let wishIndex=0;
 function showCompliment(){
-  const message=compliments[(hits-1)%compliments.length];
-  letterMessage.textContent=message;
+  const wish=meteorWishes[wishIndex%meteorWishes.length];
+  wishIndex++;
+  letterMessage.textContent=wish;
   complimentLetter.hidden=false;
   gameFlash.classList.remove('flash-hit');
   void gameFlash.offsetWidth;
   gameFlash.classList.add('flash-hit');
   frozenUntil=performance.now()+3000;
-  gameStatus.textContent='DIRECT HIT · A NOTE JUST FOR WAFA';
+  gameStatus.textContent='METEOR BROKEN · A WISH FOR WAFA';
   let seconds=3;
   resumeCount.textContent='Back to the stars in 3…';
   const countdown=setInterval(()=>{
@@ -203,13 +217,28 @@ function showCompliment(){
   },1000);
 }
 function hitRock(rockIndex,bulletIndex){
-  const rock=rocks.splice(rockIndex,1)[0];
+  const rock=rocks[rockIndex];
   const bullet=bullets.splice(bulletIndex,1)[0];
-  rock.el.classList.add('rock-burst');
   bullet.el.remove();
+  rock.hp--;
+  rock.size=rock.originalSize*(rock.hp/3);
+  rock.el.style.width=rock.size+'px';
+  rock.el.style.height=rock.size+'px';
+  rock.el.style.left=rock.x*100+'%';
+  rock.el.classList.remove('rock-hit');
+  void rock.el.offsetWidth;
+  rock.el.classList.add('rock-hit');
+  const health=rock.el.querySelector('.rock-health');
+  if(health)health.textContent=String(rock.hp);
+  if(rock.hp>0){
+    gameStatus.textContent='NICE HIT · METEOR SHRINKING · '+rock.hp+' LEFT';
+    return;
+  }
+  rocks.splice(rockIndex,1);
+  rock.el.classList.add('rock-burst');
   setTimeout(()=>rock.el.remove(),420);
   hits++;
-  gameScore.textContent='HITS '+hits;
+  gameScore.textContent='METEORS '+hits;
   showCompliment();
 }
 function gameLoop(now){
@@ -281,7 +310,7 @@ window.addEventListener('keyup',event=>{
   if(event.key==='ArrowLeft'||event.key.toLowerCase()==='a'||event.key==='ArrowRight'||event.key.toLowerCase()==='d')setMove(0);
 });
 document.getElementById('resetGame').addEventListener('click',()=>{
-  stopGame();hits=0;playerX=50;setPlayerPosition();rocks.forEach(item=>item.el.remove());bullets.forEach(item=>item.el.remove());rocks=[];bullets=[];
+  stopGame();hits=0;wishIndex=0;playerX=50;setPlayerPosition();rocks.forEach(item=>item.el.remove());bullets.forEach(item=>item.el.remove());rocks=[];bullets=[];
   complimentLetter.hidden=true;frozenUntil=0;spawnClock=0;fireClock=0;gameScore.textContent='HITS 0';gameStatus.textContent='AUTO FIRE READY · MOVE TO AIM';startGame();
 });
 document.querySelectorAll('.gift-card').forEach(button=>button.addEventListener('click',()=>{
