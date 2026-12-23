@@ -471,16 +471,64 @@ document.getElementById('starMap').querySelectorAll('.message-star').forEach(sta
   document.getElementById('starMessage').textContent=star.dataset.message;star.classList.add('star-chosen');
 }));
 
-/* Photo gallery lightbox */
+/* Photo gallery slideshow, captions and swipe navigation */
 const photoViewer=document.getElementById('photoViewer');
 const photoViewerImage=document.getElementById('photoViewerImage');
-document.querySelectorAll('.gallery-photo').forEach(button=>button.addEventListener('click',()=>{
+const photoViewerParagraph=document.getElementById('photoViewerParagraph');
+const photoViewerCount=document.getElementById('photoViewerCount');
+const galleryButtons=[...document.querySelectorAll('.gallery-photo')];
+const galleryCaptions=[
+  "A photograph can hold a whole little feeling. This one is here as a reminder that ordinary moments can become the ones we are happiest to look back on. ♡",
+  "Some pictures do not need a big explanation. They simply deserve a place where they can be revisited whenever a little smile is needed.",
+  "A tiny pause in the middle of a busy day: look back, enjoy the moment, and remember that there is always something lovely worth appreciating.",
+  "Every picture adds its own colour to this little collection. I hope this one brings a calm, happy feeling whenever you see it.",
+  "Not every special moment needs a perfect caption. Sometimes keeping the picture safe and giving it a little space is more than enough.",
+  "Here is another page in this small collection of moments. May it remind you to notice the good things, even the simple ones.",
+  "A snapshot is a little time-capsule. Whenever you return to it, you can pause for a second and enjoy the feeling of that moment again.",
+  "This gallery is made of little pieces, not grand stories. Each photo has a place here because it belongs to a collection worth keeping.",
+  "A gentle reminder to celebrate the small things: a good day, a quiet moment, a new memory, or simply being yourself.",
+  "Some moments are best kept just as they are. No extra words can improve them; this little paragraph is only here to say they matter.",
+  "One more picture, one more reason to slow down and appreciate the present. I hope it makes this page feel a little brighter.",
+  "A memory does not have to be loud to be meaningful. Sometimes a simple photograph is enough to make a day feel special.",
+  "This is a little corner of the website made for looking back without rushing. Take your time with every photo and enjoy the collection.",
+  "A lovely collection is built one small moment at a time. This picture is another little piece of that collection.",
+  "Whenever life feels busy, let this be a reminder to pause, breathe, and make room for the moments that bring you happiness.",
+  "Every photo has a different feeling, and that is what makes looking through them special. I hope this one adds a little joy to your day.",
+  "A small reminder that you deserve days filled with kindness, laughter, peaceful moments, and things that make you feel proud.",
+  "Keep this moment in the gallery and carry the good feeling into whatever comes next. There are always new memories waiting to be made.",
+  "And here is the last photo in this little set. Thank you for taking the time to explore every page of this collection. ♡"
+];
+let activeGalleryIndex=0;
+function showGalleryPhoto(index){
+  if(!galleryButtons.length)return;
+  activeGalleryIndex=(index+galleryButtons.length)%galleryButtons.length;
+  const button=galleryButtons[activeGalleryIndex];
   photoViewerImage.src=button.dataset.photo;
+  photoViewerImage.alt='Gallery photo '+(activeGalleryIndex+1);
+  photoViewerParagraph.textContent=galleryCaptions[activeGalleryIndex]||"A little moment worth keeping. ♡";
+  photoViewerCount.textContent=String(activeGalleryIndex+1).padStart(2,'0')+' / '+String(galleryButtons.length).padStart(2,'0');
+}
+galleryButtons.forEach((button,index)=>button.addEventListener('click',()=>{
+  showGalleryPhoto(index);
   if(typeof photoViewer.showModal==='function')photoViewer.showModal();
   else photoViewer.setAttribute('open','');
 }));
-document.getElementById('photoViewerClose').addEventListener('click',()=>{
+document.getElementById('photoViewerPrev').addEventListener('click',()=>showGalleryPhoto(activeGalleryIndex-1));
+document.getElementById('photoViewerNext').addEventListener('click',()=>showGalleryPhoto(activeGalleryIndex+1));
+function closePhotoViewer(){
   if(typeof photoViewer.close==='function')photoViewer.close();
   else photoViewer.removeAttribute('open');
+}
+document.getElementById('photoViewerClose').addEventListener('click',closePhotoViewer);
+photoViewer.addEventListener('click',event=>{if(event.target===photoViewer)closePhotoViewer();});
+let galleryTouchStartX=0;
+photoViewer.addEventListener('touchstart',event=>{galleryTouchStartX=event.changedTouches[0].screenX;},{passive:true});
+photoViewer.addEventListener('touchend',event=>{
+  const delta=event.changedTouches[0].screenX-galleryTouchStartX;
+  if(Math.abs(delta)>45)showGalleryPhoto(activeGalleryIndex+(delta<0?1:-1));
+},{passive:true});
+document.addEventListener('keydown',event=>{
+  if(!photoViewer.open)return;
+  if(event.key==='ArrowRight')showGalleryPhoto(activeGalleryIndex+1);
+  if(event.key==='ArrowLeft')showGalleryPhoto(activeGalleryIndex-1);
 });
-photoViewer.addEventListener('click',event=>{if(event.target===photoViewer){if(typeof photoViewer.close==='function')photoViewer.close();else photoViewer.removeAttribute('open');}});
