@@ -27,7 +27,6 @@ function showPage(n){
   window.scrollTo({top:0,behavior:document.body.classList.contains('reduce-motion')?'auto':'smooth'});
   if(current===3)startGame();else stopGame();
   if(current===5)startHeartGame();else stopHeartGame();
-  if(current===5)startHeartGame();else stopHeartGame();
 }
 function enterSite(){
   unlocked=true;introScreen.hidden=true;authScreen.hidden=true;siteShell.hidden=false;
@@ -83,6 +82,7 @@ document.getElementById('textSize').addEventListener('change',event=>{
 document.getElementById('reduceMotion').addEventListener('change',event=>document.body.classList.toggle('reduce-motion',event.target.checked));
 document.getElementById('highContrast').addEventListener('change',event=>document.body.classList.toggle('high-contrast',event.target.checked));
 const balloonButtons=[...document.querySelectorAll('.balloon')];
+let balloonPerfectRun=true;
 let poppedBalloons=0;
 let balloonStreak=0;
 let balloonBonus=0;
@@ -103,8 +103,8 @@ function burstConfetti(button){
     bit.className='balloon-confetti';
     bit.textContent=symbols[i%symbols.length];
     bit.style.left=x+'px';bit.style.top=y+'px';
-    bit.style.setProperty('--dx',(Math.cos(i*Math.PI/7)*52)+'px');
-    bit.style.setProperty('--dy',(Math.sin(i*Math.PI/7)*52)+'px');
+    bit.style.setProperty('--dx',(Math.cos(i*Math.PI/12)*(42+Math.random()*42))+'px');
+    bit.style.setProperty('--dy',(Math.sin(i*Math.PI/12)*(42+Math.random()*42))+'px');
     balloonField.appendChild(bit);
     setTimeout(()=>bit.remove(),720);
   }
@@ -166,14 +166,14 @@ let gameStarted=false;
 function makeRock(){
   const rock=document.createElement('div');
   rock.className='falling-rock';
-  const size=30+Math.random()*17;
+  const size=34+Math.random()*20;
   const x=6+Math.random()*88;
   rock.style.left=x+'%';
   rock.style.width=size+'px';
   rock.style.height=size+'px';
   rock.innerHTML='<span>✦</span>';
   gameWorld.appendChild(rock);
-  rocks.push({el:rock,x:x/100,y:(-size-10)/gameHeight,size,speed:65+Math.random()*55,spin:(Math.random()-.5)*130});
+  rocks.push({el:rock,x:x/100,y:(-size-10)/gameHeight,size,speed:48+Math.random()*38,spin:(Math.random()-.5)*130});
 }
 function fireBullet(){
   const bullet=document.createElement('div');
@@ -222,11 +222,11 @@ function gameLoop(now){
   gameHeight=gameWorld.clientHeight;
   const frozen=now<frozenUntil;
   if(!frozen){
-    if(moveDirection){playerX=Math.max(7,Math.min(93,playerX+moveDirection*delta*48));setPlayerPosition();}
+    if(moveDirection){playerX=Math.max(7,Math.min(93,playerX+moveDirection*delta*58));setPlayerPosition();}
     spawnClock+=delta;
     fireClock+=delta;
-    if(spawnClock>1.15){spawnClock=0;makeRock();}
-    if(fireClock>.52){fireClock=0;fireBullet();}
+    if(spawnClock>1.45){spawnClock=0;makeRock();}
+    if(fireClock>.38){fireClock=0;fireBullet();}
     bullets.forEach((bullet,index)=>{
       bullet.y-=bullet.speed*delta;
       bullet.el.style.left=bullet.x+'%';
@@ -307,7 +307,8 @@ const heartCompliments=[
   'Keep growing at your own pace. There is no need to rush your story.',
   'You deserve the same care and encouragement you give to others.'
 ];
-let heartGameActive=false,heartFrame=0,heartLast=0,heartSpawn=0,heartScore=0,heartCombo=0,heartLives=3,heartPlayerX=.5,heartDirection=0,heartDrops=[],heartSpawned=0,heartMilestoneTimer=0,heartMilestoneUntil=0,heartPointerDown=false;
+let heartGameActive=false,heartFrame=0,heartLast=0,heartSpawn=0,heartScore=0,heartCombo=0,heartLives=5,heartPlayerX=.5,heartDirection=0,heartDrops=[],heartSpawned=0,heartMilestoneTimer=0,heartMilestoneUntil=0,heartPointerDown=false;
+const heartMilestonesShown=new Set();
 function positionBasket(){heartBasket.style.left=(heartPlayerX*100)+'%';}
 function spawnFallingHeart(){
   const golden=(heartSpawned+1)%8===0;
@@ -317,7 +318,7 @@ function spawnFallingHeart(){
   el.textContent=golden?'♥':['♥','♡','💗'][Math.floor(Math.random()*3)];
   el.style.fontSize=size+'px';
   heartWorld.appendChild(el);
-  heartDrops.push({el,x:22+Math.random()*(heartWorld.clientWidth-44),y:-40,size,speed:95+Math.random()*75,golden});
+  heartDrops.push({el,x:22+Math.random()*(heartWorld.clientWidth-44),y:-40,size,speed:62+Math.random()*42,golden});
   heartSpawned++;
 }
 function updateHeartHud(){
@@ -366,15 +367,15 @@ function heartGameLoop(now){
   if(!paused){
     if(heartDirection){heartPlayerX=Math.max(.09,Math.min(.91,heartPlayerX+heartDirection*dt*.72));positionBasket();}
     heartSpawn+=dt;
-    if(heartSpawn>.72){heartSpawn=0;spawnFallingHeart();}
+    if(heartSpawn>1.02){heartSpawn=0;spawnFallingHeart();}
     const basketCenter=heartPlayerX*width,basketY=height-48;
     for(let i=heartDrops.length-1;i>=0;i--){
       const heart=heartDrops[i];heart.y+=heart.speed*dt;
       heart.el.style.left=heart.x+'px';heart.el.style.top=heart.y+'px';
       heart.el.style.transform='translate(-50%,-50%) rotate('+(Math.sin(now/240+i)*12)+'deg)';
-      if(heart.y>=basketY-5&&heart.y<=basketY+22&&Math.abs(heart.x-basketCenter)<58){catchFallingHeart(i);continue;}
+      if(heart.y>=basketY-5&&heart.y<=basketY+22&&Math.abs(heart.x-basketCenter)<76){catchFallingHeart(i);continue;}
       if(heart.y>height+28){heart.el.remove();heartDrops.splice(i,1);heartCombo=0;heartLives=Math.max(0,heartLives-1);updateHeartHud();
-        if(heartLives===0){heartStatus.textContent='GAME OVER · YOUR SCORE: '+heartScore;stopHeartGame();return;}
+        if(heartLives===0){heartStatus.textContent='GENTLE RESET · YOU CAN KEEP PLAYING!';heartLives=5;heartCombo=0;updateHeartHud();heartStatus.textContent='NO WORRIES — FIVE MORE CHANCES! 💗';}
       }
     }
   }
@@ -398,6 +399,8 @@ function bindHeartMove(id,direction){
   ['pointerup','pointercancel','lostpointercapture'].forEach(type=>button.addEventListener(type,()=>{if(heartDirection===direction)heartDirection=0;}));
 }
 bindHeartMove('heartLeft',-1);bindHeartMove('heartRight',1);
+window.addEventListener('keydown',event=>{if(current!==5)return;if(event.key==='ArrowLeft'||event.key.toLowerCase()==='a'){event.preventDefault();heartDirection=-1;}if(event.key==='ArrowRight'||event.key.toLowerCase()==='d'){event.preventDefault();heartDirection=1;}});
+window.addEventListener('keyup',event=>{if(['ArrowLeft','ArrowRight','a','d'].includes(event.key))heartDirection=0;});
 heartWorld.addEventListener('pointerdown',event=>{heartPointerDown=true;moveHeartBasketTo(event.clientX);});
 heartWorld.addEventListener('pointermove',event=>{if(heartPointerDown)moveHeartBasketTo(event.clientX);});
 ['pointerup','pointercancel','pointerleave'].forEach(type=>heartWorld.addEventListener(type,()=>{heartPointerDown=false;}));
