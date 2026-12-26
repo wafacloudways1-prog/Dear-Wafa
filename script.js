@@ -166,31 +166,33 @@ document.getElementById('textSize').addEventListener('change',event=>{
 document.getElementById('reduceMotion').addEventListener('change',event=>document.body.classList.toggle('reduce-motion',event.target.checked));
 document.getElementById('highContrast').addEventListener('change',event=>document.body.classList.toggle('high-contrast',event.target.checked));
 const balloonButtons=[...document.querySelectorAll('.balloon')];
-let balloonPerfectRun=true;
 let poppedBalloons=0;
 let balloonStreak=0;
 let balloonBonus=0;
+let balloonPoints=0;
 const balloonField=document.getElementById('balloons');
 function updateBalloonHud(){
   document.getElementById('balloonScore').textContent=poppedBalloons+' / '+balloonButtons.length;
   document.getElementById('balloonCombo').textContent='×'+balloonStreak;
   document.getElementById('balloonBonus').textContent=balloonBonus;
+  document.getElementById('balloonPoints').textContent=balloonPoints;
+  document.getElementById('balloonProgress').style.width=(poppedBalloons/balloonButtons.length*100)+'%';
 }
 function burstConfetti(button){
   const fieldRect=balloonField.getBoundingClientRect();
   const rect=button.getBoundingClientRect();
   const x=rect.left-fieldRect.left+rect.width/2;
   const y=rect.top-fieldRect.top+rect.height/2;
-  const symbols=['✦','✧','•','✿'];
-  for(let i=0;i<14;i++){
+  const symbols=['✦','✧','•','✿','♡','✴'];
+  for(let i=0;i<22;i++){
     const bit=document.createElement('span');
     bit.className='balloon-confetti';
     bit.textContent=symbols[i%symbols.length];
     bit.style.left=x+'px';bit.style.top=y+'px';
-    bit.style.setProperty('--dx',(Math.cos(i*Math.PI/12)*(42+Math.random()*42))+'px');
-    bit.style.setProperty('--dy',(Math.sin(i*Math.PI/12)*(42+Math.random()*42))+'px');
+    bit.style.setProperty('--dx',(Math.cos(i*Math.PI/11)*(48+Math.random()*58))+'px');
+    bit.style.setProperty('--dy',(Math.sin(i*Math.PI/11)*(48+Math.random()*58))+'px');
     balloonField.appendChild(bit);
-    setTimeout(()=>bit.remove(),720);
+    setTimeout(()=>bit.remove(),900);
   }
 }
 function showBalloonCelebration(){
@@ -198,42 +200,54 @@ function showBalloonCelebration(){
   const layer=document.getElementById('balloonFireworks');
   if(!overlay||!layer)return;
   layer.innerHTML='';
+  document.getElementById('balloonFinalScore').textContent='FINAL SCORE · '+balloonPoints+' POINTS';
   overlay.hidden=false;
-  for(let burst=0;burst<7;burst++){
+  for(let burst=0;burst<9;burst++){
     const center=document.createElement('span');
     center.className='firework-burst';
-    center.style.left=(12+Math.random()*76)+'%';
-    center.style.top=(12+Math.random()*68)+'%';
-    center.style.setProperty('--burst-delay',(burst*180)+'ms');
-    for(let spark=0;spark<18;spark++){
+    center.style.left=(10+Math.random()*80)+'%';
+    center.style.top=(10+Math.random()*72)+'%';
+    center.style.setProperty('--burst-delay',(burst*150)+'ms');
+    for(let spark=0;spark<22;spark++){
       const dot=document.createElement('i');
-      dot.style.setProperty('--angle',(spark*20)+'deg');
-      dot.style.setProperty('--distance',(34+Math.random()*48)+'px');
+      dot.style.setProperty('--angle',(spark*(360/22))+'deg');
+      dot.style.setProperty('--distance',(38+Math.random()*56)+'px');
       center.appendChild(dot);
     }
     layer.appendChild(center);
   }
 }
 function resetBalloonGame(){
-  poppedBalloons=0;balloonStreak=0;balloonBonus=0;
+  poppedBalloons=0;balloonStreak=0;balloonBonus=0;balloonPoints=0;
   balloonField.classList.remove('balloon-victory');
   document.getElementById('balloonCelebration').hidden=true;
   document.getElementById('balloonFireworks').innerHTML='';
-  balloonButtons.forEach(button=>button.classList.remove('popped'));
-  document.getElementById('balloonText').textContent='🎀 The balloons are back! Pop them all again.';
+  balloonButtons.forEach(button=>{button.classList.remove('popped');button.disabled=false;});
+  document.getElementById('balloonText').textContent='🎀 The balloons are back! Build a combo and pop them all!';
+  document.querySelector('.balloon-stage-note').textContent='✨ Find your rhythm — every third pop earns bonus points!';
   updateBalloonHud();
 }
 balloonButtons.forEach(button=>button.addEventListener('click',()=>{
-  if(button.classList.contains('popped'))return;
+  if(button.classList.contains('popped')||poppedBalloons===balloonButtons.length)return;
   button.classList.add('popped');
+  button.disabled=true;
   poppedBalloons++;
   balloonStreak++;
-  if(balloonStreak%3===0)balloonBonus+=5;
+  const points=Number(button.dataset.points||10);
+  balloonPoints+=points;
+  let comboMessage='';
+  if(balloonStreak%3===0){
+    balloonBonus+=25;
+    balloonPoints+=25;
+    comboMessage=' ✨ COMBO BONUS +25!';
+  }
   updateBalloonHud();
   burstConfetti(button);
-  document.getElementById('balloonText').textContent=button.dataset.compliment+' 💗';
+  document.querySelector('.balloon-stage-note').textContent='+'+points+' points'+comboMessage;
+  document.getElementById('balloonText').textContent=button.dataset.compliment+' 💗'+comboMessage;
   if(poppedBalloons===balloonButtons.length){
-    document.getElementById('balloonText').textContent='Every balloon has carried a little joy into the sky. Your celebration is here! 🎉';
+    document.getElementById('balloonText').textContent='Every balloon has carried a little joy into the sky. You did it! 🎉';
+    document.querySelector('.balloon-stage-note').textContent='🏆 ARCADE CHAMPION — all balloons popped!';
     balloonField.classList.add('balloon-victory');
     showBalloonCelebration();
   }
