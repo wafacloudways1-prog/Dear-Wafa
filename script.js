@@ -438,11 +438,48 @@ document.getElementById('resetGame').addEventListener('click',()=>{
   stopGame();hits=0;meteorWishIndex=0;playerX=50;setPlayerPosition();rocks.forEach(item=>item.el.remove());bullets.forEach(item=>item.el.remove());rocks=[];bullets=[];
   complimentLetter.hidden=true;frozenUntil=0;spawnClock=0;fireClock=0;gameScore.textContent='HITS 0';gameStatus.textContent='AUTO FIRE READY · MOVE TO AIM';startGame();
 });
-document.querySelectorAll('.gift-card').forEach(button=>button.addEventListener('click',()=>{
-  const isOpen=button.classList.toggle('opened');
-  button.setAttribute('aria-expanded',String(isOpen));
-  button.querySelector('small').textContent=isOpen?'A little note for you':'Tap to open';
+// Three Little Gifts: unwrap-once surprises with a shared progress reveal.
+const giftCards=[...document.querySelectorAll('.gift-card')];
+const giftProgressText=document.getElementById('giftProgressText');
+const giftProgressBar=document.getElementById('giftProgressBar');
+const giftCompleteNote=document.getElementById('giftCompleteNote');
+function updateGiftProgress(){
+  const opened=giftCards.filter(card=>card.classList.contains('opened')).length;
+  if(giftProgressText)giftProgressText.textContent=opened+' / 3 OPENED';
+  if(giftProgressBar)giftProgressBar.style.width=(opened/3*100)+'%';
+  if(giftCompleteNote){
+    giftCompleteNote.textContent=opened===3
+      ?'THE GIFT VAULT IS COMPLETE ✨ All three little surprises are yours to keep. ♡'
+      :opened===0?'Three gifts are waiting. Which one will you open first? ♡'
+      :opened+' little surprise'+(opened===1?'':'s')+' opened — '+(3-opened)+' more '+((3-opened)===1?'to go':'to discover')+'! ✨';
+    giftCompleteNote.classList.toggle('gift-all-opened',opened===3);
+  }
+}
+function giftSparkBurst(card){
+  const symbols=['✦','✧','♡','✳','⋆','✴'];
+  for(let i=0;i<12;i++){
+    const spark=document.createElement('i');
+    spark.className='gift-spark';
+    spark.textContent=symbols[i%symbols.length];
+    spark.style.setProperty('--gift-angle',(i*30)+'deg');
+    spark.style.setProperty('--gift-distance',(45+Math.random()*45)+'px');
+    spark.style.setProperty('--gift-delay',(Math.random()*120)+'ms');
+    card.appendChild(spark);
+    setTimeout(()=>spark.remove(),950);
+  }
+}
+giftCards.forEach(button=>button.addEventListener('click',()=>{
+  if(button.classList.contains('opened'))return;
+  button.classList.add('opened');
+  button.setAttribute('aria-expanded','true');
+  const small=button.querySelector('small');
+  if(small)small.textContent='A little surprise for you';
+  const label=button.querySelector('.gift-open-label');
+  if(label)label.textContent='UNWRAPPED ✓';
+  giftSparkBurst(button);
+  updateGiftProgress();
 }));
+updateGiftProgress();
 
 // Heart Catcher: falling hearts, pointer-drag basket, combo scoring and milestone notes.
 const heartWorld=document.getElementById('heartGameWorld');
