@@ -583,3 +583,57 @@ body.reduce-motion .birthday-hero .typing-letter{opacity:1;transform:none;filter
 .gift-card.opened .gift-message{position:relative;z-index:10;background:linear-gradient(135deg,#fff,#fff9f1);border-color:#ead1ef;box-shadow:0 8px 25px #b18bc522;font-size:14px}
 .gift-card.opened .gift-box-aura{opacity:.15}
 @media(prefers-reduced-motion:reduce){.gift-card.opening .gift-box-art,.gift-card.opening .gift-crate,.gift-card.opening .gift-crate-lid,.gift-card.opening .gift-crate-panel,.gift-card.opening .gift-crate-core,.gift-card.opening .gift-crate-ribbon,.gift-card.opening .gift-box-aura{animation:none!important}.gift-card.opening .gift-crate-lid{transform:translate3d(0,-35px,55px) rotateX(-110deg)}.gift-card.opening .gift-crate-panel{opacity:.2}}
+
+
+/* GIFT VAULT VISIBILITY FIX — clean layered gift art with a reliable animation timeline */
+.gift-card{overflow:visible!important;isolation:isolate}
+.gift-card:after{z-index:12}
+.gift-box-art{position:relative!important;display:grid!important;place-items:center!important;width:100%!important;height:158px!important;min-height:158px!important;margin:3px auto 0!important;overflow:visible!important;filter:none!important;perspective:900px}
+.gift-box-scene{position:relative;display:block;width:142px;height:132px;transform-style:preserve-3d;transform:rotateX(-7deg) rotateY(-12deg);filter:drop-shadow(0 14px 12px #79558b38)}
+.gift-box-body{position:absolute!important;display:grid!important;place-items:center!important;left:31px!important;top:47px!important;bottom:auto!important;width:82px!important;height:68px!important;border:2px solid #fff!important;border-radius:8px 8px 13px 13px!important;background:linear-gradient(110deg,#d77eaa,#ffd0e5 48%,#c96f9f)!important;box-shadow:inset 0 5px 9px #fff9,inset 0 -8px 12px #8d477733,0 8px 18px #9a6a9b33!important;transform:translateZ(8px);z-index:3}
+.gift-box-emblem{display:grid;place-items:center;width:38px;height:38px;border:1px solid #fff9;border-radius:50%;background:#ffffff38;color:#fff;font-size:27px;text-shadow:0 2px 9px #86517d88}
+.gift-box-lid{position:absolute!important;display:block!important;left:21px!important;top:34px!important;bottom:auto!important;width:102px!important;height:23px!important;border:2px solid #fff!important;border-radius:8px!important;background:linear-gradient(90deg,#a95f91,#f9c8e2 48%,#ad6397)!important;box-shadow:inset 0 4px 7px #fff9,0 7px 9px #79517c44!important;transform:translateZ(17px);transform-origin:50% 90%;z-index:8}
+.gift-box-ribbon{position:absolute;z-index:9;left:69px;top:35px;width:10px;height:79px;border-radius:5px;background:linear-gradient(90deg,#fff9,#fff,#fff9);box-shadow:0 0 9px #fff9;transform:translateZ(20px)}
+.gift-box-bow{position:absolute;z-index:10;left:58px;top:12px;width:40px;height:32px;display:grid;place-items:center;color:#fff;font-size:34px;line-height:1;text-shadow:0 2px 8px #80527c88;transform:translateZ(23px)}
+.gift-box-flap{position:absolute;z-index:6;display:block;opacity:0;pointer-events:none;border:2px solid #fff9;border-radius:7px;background:linear-gradient(145deg,#f4b5d3,#c979a8);box-shadow:inset 0 0 9px #fff8}
+.gift-flap-left,.gift-flap-right{top:48px;width:38px;height:66px}
+.gift-flap-left{left:2px;transform-origin:right center}
+.gift-flap-right{right:2px;transform-origin:left center}
+.gift-flap-front,.gift-flap-back{left:31px;width:82px;height:24px}
+.gift-flap-front{top:92px;transform-origin:center top}
+.gift-flap-back{top:22px;transform-origin:center bottom}
+.gift-box-glow{position:absolute;z-index:1;left:50%;top:48%;color:#fff6b7;font-size:86px;opacity:.2;transform:translate(-50%,-50%);text-shadow:0 0 20px #fff,0 0 45px #f5a9e8}
+.gift-card-two .gift-box-body{background:linear-gradient(110deg,#7564ba,#d7caff 48%,#7865bd)!important}
+.gift-card-two .gift-box-lid{background:linear-gradient(90deg,#6755a8,#e0d5ff 48%,#6b58aa)!important}
+.gift-card-two .gift-box-flap{background:linear-gradient(145deg,#d5caff,#7564ba)}
+.gift-card-three .gift-box-body{background:linear-gradient(110deg,#c47a48,#ffe0ae 48%,#c77d4e)!important}
+.gift-card-three .gift-box-lid{background:linear-gradient(90deg,#a9633f,#ffe4b9 48%,#ad6843)!important}
+.gift-card-three .gift-box-flap{background:linear-gradient(145deg,#ffe0ae,#c47a48)}
+.gift-card.opening{z-index:20;cursor:progress;pointer-events:none;animation:giftCardLift .7s ease both}
+.gift-card.opening .gift-box-scene{animation:giftBoxSpinVisible 1.15s cubic-bezier(.18,.8,.2,1) both}
+.gift-card.opening .gift-box-lid{animation:giftLidVisible .8s 1.35s cubic-bezier(.2,.85,.2,1) both}
+.gift-card.opening .gift-flap-left{animation:giftFlapLeftVisible .6s 2.1s ease-out both}
+.gift-card.opening .gift-flap-right{animation:giftFlapRightVisible .6s 2.65s ease-out both}
+.gift-card.opening .gift-flap-front{animation:giftFlapFrontVisible .6s 3.2s ease-out both}
+.gift-card.opening .gift-flap-back{animation:giftFlapBackVisible .6s 3.75s ease-out both}
+.gift-card.opening .gift-box-body{animation:giftWishGlowVisible 1s 3.55s ease-in-out both}
+.gift-card.opening .gift-box-ribbon,.gift-card.opening .gift-box-bow{animation:giftRibbonVisible .65s 1.2s ease-in both}
+.gift-card.opening .gift-box-glow{animation:giftGlowVisible 1s 3.55s ease-out both}
+@keyframes giftCardLift{50%{transform:translateY(-7px) scale(1.015)}}
+@keyframes giftBoxSpinVisible{0%{transform:rotateX(-7deg) rotateY(-12deg) scale(.9)}45%{transform:rotateX(12deg) rotateY(175deg) scale(1.13)}100%{transform:rotateX(-7deg) rotateY(348deg) scale(1.06)}}
+@keyframes giftLidVisible{0%{transform:translateZ(17px) rotateX(0)}70%{transform:translate3d(0,-48px,45px) rotateX(-125deg) rotateZ(-8deg)}100%{transform:translate3d(0,-43px,45px) rotateX(-115deg) rotateZ(-7deg)}}
+@keyframes giftFlapLeftVisible{0%{opacity:0;transform:rotateY(0)}20%{opacity:1}100%{opacity:1;transform:translateX(-28px) rotateY(-62deg)}}
+@keyframes giftFlapRightVisible{0%{opacity:0;transform:rotateY(0)}20%{opacity:1}100%{opacity:1;transform:translateX(28px) rotateY(62deg)}}
+@keyframes giftFlapFrontVisible{0%{opacity:0;transform:rotateX(0)}20%{opacity:1}100%{opacity:1;transform:translateY(28px) rotateX(72deg)}}
+@keyframes giftFlapBackVisible{0%{opacity:0;transform:rotateX(0)}20%{opacity:1}100%{opacity:1;transform:translateY(-24px) rotateX(-72deg)}}
+@keyframes giftWishGlowVisible{0%{filter:brightness(1)}55%{filter:brightness(1.9);box-shadow:0 0 35px #fff,0 0 75px #f4b8ed}100%{filter:brightness(1.35);box-shadow:0 0 25px #fff,0 0 55px #f4b8ed}}
+@keyframes giftRibbonVisible{to{transform:translate3d(0,-72px,70px) rotate(32deg);opacity:0}}
+@keyframes giftGlowVisible{0%{opacity:.15;transform:translate(-50%,-50%) scale(.4)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.3)}100%{opacity:.25;transform:translate(-50%,-50%) scale(1.8)}}
+.gift-card.opened .gift-box-scene{transform:rotateX(-7deg) rotateY(-12deg) scale(.92)}
+.gift-card.opened .gift-box-lid{transform:translate3d(0,-43px,45px) rotateX(-115deg) rotateZ(-7deg)}
+.gift-card.opened .gift-box-ribbon,.gift-card.opened .gift-box-bow{opacity:0}
+.gift-card.opened .gift-box-glow{opacity:.65}
+.gift-card.opened .gift-box-body{box-shadow:inset 0 0 15px #fff9,0 0 30px #fff,0 0 60px #eeb6ef}
+.gift-card.opened .gift-message{position:relative;z-index:15;display:block;background:#fffdfd;border:1px solid #e8d6ee;box-shadow:0 8px 24px #a77fb522}
+@media(max-width:680px){.gift-grid{grid-template-columns:1fr;max-width:360px}.gift-card{min-height:275px}.gift-box-art{height:150px!important;min-height:150px!important}}
+@media(prefers-reduced-motion:reduce){.gift-card.opening,.gift-card.opening *{animation-duration:.01ms!important;animation-iteration-count:1!important}.gift-card.opening .gift-box-lid{transform:translate3d(0,-38px,40px) rotateX(-110deg)}.gift-card.opening .gift-box-flap{opacity:1}}
