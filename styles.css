@@ -712,21 +712,47 @@ body.reduce-motion .birthday-hero .typing-letter{opacity:1;transform:none;filter
 @media(prefers-reduced-motion:reduce){.gift-card.opening .gift-box-scene,.gift-card.opening .gift-box-lid,.gift-card.opening .gift-face{animation:none!important}}
 
 
-/* Page 5: true rectangular cuboid proportions (wider than it is deep) */
-.gift-box-scene{width:170px!important;height:158px!important;perspective:1000px!important;perspective-origin:50% 45%!important;transform:rotateX(-12deg) rotateY(-24deg)!important}
-.gift-box-3d{left:42px!important;top:50px!important;width:86px!important;height:70px!important;transform-style:preserve-3d!important;transform-origin:50% 50%!important}
+
+/* PAGE 5 — clean premium cuboid gift-box rebuild */
+.gifts-page .gift-box-art{height:184px!important;min-height:184px!important;display:grid!important;place-items:center!important;overflow:visible!important;perspective:1100px!important}
+.gift-box-scene{position:relative!important;display:block!important;width:190px!important;height:170px!important;margin:0 auto!important;perspective:1100px!important;perspective-origin:50% 45%!important;transform:rotateX(-16deg) rotateY(-27deg)!important;transform-style:preserve-3d!important;filter:drop-shadow(0 18px 15px #59406a40)!important}
+.gift-box-3d{position:absolute!important;left:52px!important;top:50px!important;width:86px!important;height:70px!important;transform-style:preserve-3d!important;transform-origin:50% 50%!important}
+.gift-face{position:absolute!important;display:block!important;box-sizing:border-box!important;border:1.5px solid #ffffffb8!important;border-radius:2px!important;backface-visibility:visible!important;box-shadow:inset 0 0 18px #fff3,inset 0 -9px 15px #4d2c5522!important}
 .gift-face-front,.gift-face-back{width:86px!important;height:70px!important;left:0!important;top:0!important}
-.gift-face-front{transform:translateZ(29px)!important}
-.gift-face-back{transform:rotateY(180deg) translateZ(29px)!important}
+.gift-face-front{transform:translateZ(29px)!important;background:linear-gradient(145deg,#ffd9e9 0%,#e994bd 55%,#c96c9e 100%)!important}
+.gift-face-back{transform:rotateY(180deg) translateZ(29px)!important;background:linear-gradient(145deg,#c76e9f,#9d4d7c)!important}
 .gift-face-left,.gift-face-right{width:58px!important;height:70px!important;left:14px!important;top:0!important}
-.gift-face-left{transform:rotateY(-90deg) translateZ(43px)!important}
-.gift-face-right{transform:rotateY(90deg) translateZ(43px)!important}
-.gift-face-bottom,.gift-face-top{position:absolute!important;width:86px!important;height:58px!important;left:0!important;top:6px!important;border:2px solid #fff9!important;backface-visibility:visible!important}
-.gift-face-bottom{transform:rotateX(-90deg) translateZ(35px)!important}
-.gift-face-top{transform:rotateX(90deg) translateZ(35px)!important;background:linear-gradient(145deg,#f9d5e7,#c878a5)!important;z-index:4!important}
-.gift-box-lid{left:-4px!important;top:-27px!important;width:94px!important;height:66px!important;transform:translateZ(36px)!important;transform-origin:50% 0!important;z-index:9!important;border-radius:6px!important}
-.gift-card-two .gift-face-top{background:linear-gradient(145deg,#e2dcff,#8272c4)!important}
-.gift-card-three .gift-face-top{background:linear-gradient(145deg,#ffe5c2,#c47a48)!important}
-.gift-card.opening .gift-box-lid{animation:giftTrue3dLid .8s 1.35s cubic-bezier(.2,.85,.2,1) both!important}
-.gift-card.opened .gift-box-lid{transform:translate3d(0,-23px,58px) rotateX(-112deg) rotateZ(-5deg)!important}
-@media(max-width:680px){.gift-box-scene{margin-inline:auto!important;transform:scale(.92) rotateX(-12deg) rotateY(-24deg)!important}}
+.gift-face-left{transform:rotateY(-90deg) translateZ(43px)!important;background:linear-gradient(145deg,#bd6393,#8e426f)!important}
+.gift-face-right{transform:rotateY(90deg) translateZ(43px)!important;background:linear-gradient(145deg,#f1b6d2,#c66b9c)!important}
+.gift-face-top,.gift-face-bottom{width:86px!important;height:58px!important;left:0!important;top:6px!important}
+.gift-face-top{transform:rotateX(90deg) translateZ(35px)!important;background:linear-gradient(145deg,#ffe8f2,#e9a6c8)!important;z-index:5!important}
+.gift-face-bottom{transform:rotateX(-90deg) translateZ(35px)!important;background:linear-gradient(145deg,#a95683,#7d3d65)!important}
+.gift-box-emblem{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;display:grid!important;place-items:center!important;width:37px!important;height:37px!important;border:1px solid #fff9!important;border-radius:50%!important;background:#ffffff38!important;color:#fff!important;font-size:25px!important;text-shadow:0 2px 12px #75415e!important;box-shadow:0 0 18px #fff7!important}
+.gift-box-lid{position:absolute!important;left:-5px!important;top:-29px!important;width:96px!important;height:66px!important;box-sizing:border-box!important;border:2px solid #fffC!important;border-radius:5px!important;background:linear-gradient(145deg,#fff0f7 0%,#eaa8c9 48%,#c66c9e 100%)!important;box-shadow:inset 0 5px 12px #fff9,0 7px 13px #5e315544!important;transform-origin:50% 100%!important;transform:rotateX(90deg) translateZ(35px)!important;z-index:12!important;backface-visibility:visible!important}
+.gift-box-lid:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:7px;border:1px solid #ffffff99;background:linear-gradient(90deg,#b95f91,#f8cce0,#b95f91);transform:rotateX(-90deg);transform-origin:top}
+.gift-box-bow{position:absolute!important;z-index:15!important;left:28px!important;top:-48px!important;color:#fff!important;font-size:35px!important;line-height:1!important;text-shadow:0 3px 9px #713c6688!important;pointer-events:none!important}
+.gift-box-glow{position:absolute!important;left:50%!important;top:50%!important;z-index:-1!important;color:#fff!important;font-size:76px!important;opacity:.18!important;text-shadow:0 0 25px #fff,0 0 50px #f5a8dc!important;transform:translate(-50%,-50%)!important}
+.gift-card-one .gift-face-top,.gift-card-one .gift-box-lid{background:linear-gradient(145deg,#fff0f7,#eaa8c9 55%,#c66c9e)!important}
+.gift-card-two .gift-face-front{background:linear-gradient(145deg,#e6e0ff,#9a8cda 58%,#7160b5)!important}
+.gift-card-two .gift-face-back,.gift-card-two .gift-face-left{background:linear-gradient(145deg,#8e7bc9,#5d4b9a)!important}
+.gift-card-two .gift-face-right,.gift-card-two .gift-face-top,.gift-card-two .gift-box-lid{background:linear-gradient(145deg,#eee9ff,#bcb0ef 55%,#8170c3)!important}
+.gift-card-three .gift-face-front{background:linear-gradient(145deg,#ffe8c8,#e7a66c 58%,#bd7547)!important}
+.gift-card-three .gift-face-back,.gift-card-three .gift-face-left{background:linear-gradient(145deg,#c17b4e,#8f512f)!important}
+.gift-card-three .gift-face-right,.gift-card-three .gift-face-top,.gift-card-three .gift-box-lid{background:linear-gradient(145deg,#fff0d9,#f0c18f 55%,#c98253)!important}
+.gift-card.opening{z-index:5!important;pointer-events:none!important}
+.gift-card.opening .gift-box-scene{animation:giftVaultTurn 1.25s cubic-bezier(.2,.8,.2,1) both!important}
+.gift-card.opening .gift-box-lid{animation:giftVaultLid 1s 1.45s cubic-bezier(.18,.78,.2,1) both!important}
+.gift-card.opening .gift-box-bow{animation:giftVaultBow .65s 1.35s ease-in both!important}
+.gift-card.opening .gift-box-glow{animation:giftVaultGlow 1.2s 2.2s ease-out both!important}
+.gift-card.opened .gift-box-scene{transform:rotateX(-16deg) rotateY(18deg) scale(.96)!important}
+.gift-card.opened .gift-box-lid{transform:translate3d(0,-27px,49px) rotateX(0deg) rotateZ(-7deg)!important}
+.gift-card.opened .gift-box-bow{opacity:0!important}
+.gift-card.opened .gift-box-glow{opacity:.7!important}
+.gift-card.opened .gift-face-front{box-shadow:inset 0 0 25px #fff8,0 0 25px #fff7!important}
+.gift-card.opened .gift-message{position:relative!important;z-index:18!important;display:block!important}
+@keyframes giftVaultTurn{0%{transform:rotateX(-16deg) rotateY(-27deg) scale(.88)}45%{transform:rotateX(8deg) rotateY(150deg) scale(1.12)}100%{transform:rotateX(-16deg) rotateY(333deg) scale(1)}}
+@keyframes giftVaultLid{0%{transform:rotateX(90deg) translateZ(35px)}65%{transform:translate3d(0,-31px,53px) rotateX(-8deg) rotateZ(-8deg)}100%{transform:translate3d(0,-27px,49px) rotateX(0deg) rotateZ(-7deg)}}
+@keyframes giftVaultBow{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(-40px) rotate(35deg) scale(.6)}}
+@keyframes giftVaultGlow{0%{opacity:.18;transform:translate(-50%,-50%) scale(.5)}55%{opacity:.95;transform:translate(-50%,-50%) scale(1.5)}100%{opacity:.65;transform:translate(-50%,-50%) scale(1.15)}}
+@media(max-width:680px){.gift-box-scene{transform:scale(.9) rotateX(-16deg) rotateY(-27deg)!important}.gifts-page .gift-box-art{height:170px!important;min-height:170px!important}}
+@media(prefers-reduced-motion:reduce){.gift-card.opening .gift-box-scene,.gift-card.opening .gift-box-lid,.gift-card.opening .gift-box-bow,.gift-card.opening .gift-box-glow{animation-duration:.01ms!important;animation-iteration-count:1!important}}
