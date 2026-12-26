@@ -81,7 +81,9 @@
       </section>
       <section class="page game-page" data-page="2" aria-label="Balloon popping arcade">
         <span class="eyebrow">PAGE THREE · THE BALLOON ARCADE</span><h2>Pop the colour,<br><em>catch a little joy!</em></h2><p>Easy mode: just tap any balloon. No timer, no misses — pop all ten to trigger the grand celebration!</p>
-        <div class="balloon-hud"><span>POPPED <b id="balloonScore">0 / 10</b></span><span>STREAK <b id="balloonCombo">×0</b></span><span>✨ BONUS <b id="balloonBonus">0</b></span></div>
+        <div class="balloon-hud"><span>🎈 POPPED <b id="balloonScore">0 / 10</b></span><span>⚡ COMBO <b id="balloonCombo">×0</b></span><span>⭐ SCORE <b id="balloonPoints">0</b></span><span>✨ BONUS <b id="balloonBonus">0</b></span></div>
+        <div class="balloon-progress" aria-label="Game progress"><span id="balloonProgress"></span></div>
+        <div class="balloon-stage-note" aria-live="polite">✨ Find your rhythm — every third pop earns bonus points!</div>
         <div class="balloon-field" id="balloons" aria-label="Ten floating balloons to pop">
           <button class="balloon b1" type="button" data-compliment="Your smile can brighten an ordinary day." aria-label="Pop balloon one"><span></span></button>
           <button class="balloon b2" type="button" data-compliment="Your kindness is one of your lovely little superpowers." aria-label="Pop balloon two"><span></span></button>
