@@ -660,3 +660,53 @@ body.reduce-motion .birthday-hero .typing-letter{opacity:1;transform:none;filter
  .gift-card.opening .gift-box-scene,.gift-card.opening .gift-box-lid,.gift-card.opening .gift-box-flap,.gift-card.opening .gift-box-ribbon,.gift-card.opening .gift-box-bow,.gift-card.opening .gift-box-body,.gift-card.opening .gift-box-glow{animation:none!important}
  .gift-card.opened .gift-box-flap{opacity:1!important}
 }
+
+
+/* TRUE 3D GIFT BOXES — six faces with hinged opening panels */
+.gift-box-art{perspective:760px!important;perspective-origin:50% 48%!important;overflow:visible!important}
+.gift-box-scene{width:142px!important;height:142px!important;transform-style:preserve-3d!important;transform:rotateX(-13deg) rotateY(-28deg)!important;filter:drop-shadow(0 16px 12px #79558b45)!important}
+.gift-box-3d{position:absolute;left:28px;top:45px;width:86px;height:70px;transform-style:preserve-3d;transform-origin:50% 50%}
+.gift-face{position:absolute;display:block;box-sizing:border-box;border:2px solid #fff9;backface-visibility:visible;box-shadow:inset 0 0 12px #fff5,inset 0 -8px 14px #75445b22}
+.gift-face-front,.gift-face-back{width:86px;height:70px;left:0;top:0;border-radius:5px 5px 8px 8px}
+.gift-face-front{transform:translateZ(35px);background:linear-gradient(145deg,#f7c2dc,#d47ba8 75%)}
+.gift-face-back{transform:rotateY(180deg) translateZ(35px);background:linear-gradient(145deg,#d47ba8,#a95e8b)}
+.gift-face-left,.gift-face-right{width:70px;height:70px;top:0;left:8px;border-radius:5px}
+.gift-face-left{transform:rotateY(-90deg) translateZ(43px);background:linear-gradient(145deg,#c66d9b,#984c7b)}
+.gift-face-right{transform:rotateY(90deg) translateZ(43px);background:linear-gradient(145deg,#f0aaca,#c66d9b)}
+.gift-face-bottom{width:86px;height:70px;left:0;top:0;transform:rotateX(-90deg) translateZ(35px);background:linear-gradient(145deg,#bd6c99,#8f4e79);border-radius:5px}
+.gift-box-emblem{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:38px;height:38px;border:1px solid #fff9;border-radius:50%;background:#ffffff38;color:#fff;font-size:27px;text-shadow:0 2px 9px #86517d88}
+.gift-box-lid{position:absolute!important;left:-4px!important;top:-12px!important;width:94px!important;height:14px!important;border:2px solid #fff!important;border-radius:5px!important;background:linear-gradient(90deg,#a95f91,#f9c8e2 48%,#ad6397)!important;box-shadow:inset 0 4px 7px #fff9,0 7px 9px #79517c55!important;transform:translateZ(35px)!important;transform-origin:50% 100%!important;z-index:8}
+.gift-box-bow{position:absolute!important;left:27px!important;top:-34px!important;z-index:10!important;transform:translateZ(42px)!important}
+.gift-box-glow{z-index:-1!important;top:48%!important;opacity:.22!important}
+.gift-card-two .gift-face-front{background:linear-gradient(145deg,#d9d0ff,#8877c9 75%)}
+.gift-card-two .gift-face-back{background:linear-gradient(145deg,#8976c8,#5d4c9c)}
+.gift-card-two .gift-face-left{background:linear-gradient(145deg,#7764b8,#51428d)}
+.gift-card-two .gift-face-right{background:linear-gradient(145deg,#c2b5f3,#7764b8)}
+.gift-card-two .gift-face-bottom{background:linear-gradient(145deg,#7865b8,#51428d)}
+.gift-card-two .gift-box-lid{background:linear-gradient(90deg,#6755a8,#e0d5ff 48%,#6b58aa)!important}
+.gift-card-three .gift-face-front{background:linear-gradient(145deg,#ffe1b4,#c9854e 75%)}
+.gift-card-three .gift-face-back{background:linear-gradient(145deg,#c9854e,#9e5e39)}
+.gift-card-three .gift-face-left{background:linear-gradient(145deg,#bd794b,#8c512f)}
+.gift-card-three .gift-face-right{background:linear-gradient(145deg,#ffe0ae,#c47a48)}
+.gift-card-three .gift-face-bottom{background:linear-gradient(145deg,#c47a48,#8c512f)}
+.gift-card-three .gift-box-lid{background:linear-gradient(90deg,#a9633f,#ffe4b9 48%,#ad6843)!important}
+.gift-card.opening .gift-box-scene{animation:giftTrue3dSpin 1.15s cubic-bezier(.18,.8,.2,1) both!important}
+.gift-card.opening .gift-box-lid{animation:giftTrue3dLid .8s 1.35s cubic-bezier(.2,.85,.2,1) both!important}
+.gift-card.opening .gift-face-left{animation:giftTrue3dLeft .6s 2.1s ease-out both}
+.gift-card.opening .gift-face-right{animation:giftTrue3dRight .6s 2.65s ease-out both}
+.gift-card.opening .gift-face-front{animation:giftTrue3dFront .6s 3.2s ease-out both}
+.gift-card.opening .gift-face-back{animation:giftTrue3dBack .6s 3.75s ease-out both}
+@keyframes giftTrue3dSpin{0%{transform:rotateX(-13deg) rotateY(-28deg) scale(.9)}45%{transform:rotateX(12deg) rotateY(150deg) scale(1.13)}100%{transform:rotateX(-13deg) rotateY(332deg) scale(1.06)}}
+@keyframes giftTrue3dLid{0%{transform:translateZ(35px) rotateX(0)}70%{transform:translate3d(0,-48px,52px) rotateX(-125deg) rotateZ(-8deg)}100%{transform:translate3d(0,-43px,52px) rotateX(-115deg) rotateZ(-7deg)}}
+@keyframes giftTrue3dLeft{0%{transform:rotateY(-90deg) translateZ(43px)}20%{opacity:1}100%{transform:rotateY(-160deg) translateZ(43px) translateX(-9px);opacity:.92}}
+@keyframes giftTrue3dRight{0%{transform:rotateY(90deg) translateZ(43px)}20%{opacity:1}100%{transform:rotateY(160deg) translateZ(43px) translateX(9px);opacity:.92}}
+@keyframes giftTrue3dFront{0%{transform:translateZ(35px)}20%{opacity:1}100%{transform:translateZ(35px) rotateX(82deg) translateY(8px);opacity:.9}}
+@keyframes giftTrue3dBack{0%{transform:rotateY(180deg) translateZ(35px)}20%{opacity:1}100%{transform:rotateY(180deg) translateZ(35px) rotateX(-82deg) translateY(-8px);opacity:.9}}
+.gift-card.opened .gift-box-scene{transform:rotateX(-13deg) rotateY(-28deg) scale(.94)!important}
+.gift-card.opened .gift-box-lid{transform:translate3d(0,-43px,52px) rotateX(-115deg) rotateZ(-7deg)!important;opacity:.98}
+.gift-card.opened .gift-face-left{opacity:.92!important;transform:rotateY(-160deg) translateZ(43px) translateX(-9px)!important}
+.gift-card.opened .gift-face-right{opacity:.92!important;transform:rotateY(160deg) translateZ(43px) translateX(9px)!important}
+.gift-card.opened .gift-face-front{opacity:.9!important;transform:translateZ(35px) rotateX(82deg) translateY(8px)!important}
+.gift-card.opened .gift-face-back{opacity:.9!important;transform:rotateY(180deg) translateZ(35px) rotateX(-82deg) translateY(-8px)!important}
+.gift-card.opened .gift-box-bow{opacity:0!important}
+@media(prefers-reduced-motion:reduce){.gift-card.opening .gift-box-scene,.gift-card.opening .gift-box-lid,.gift-card.opening .gift-face{animation:none!important}}
