@@ -50,8 +50,9 @@ function typeBirthdayWelcome(){
   if(run===birthdayTypingRun)hero.classList.add('typing-ready');
 }
 function typeLetterPage(){
-  const letter=document.querySelector('.page[data-page="1"] .paper');
-  if(!letter)return;
+  const page=document.querySelector('.page[data-page="1"]');
+  const letter=page?.querySelector('.paper');
+  if(!page||!letter)return;
   const run=++letterTypingRun;
   // Animate only the actual letter text. The page title, envelope, label and buttons stay still.
   const targets=letter.querySelectorAll('h3,p,.sign');
@@ -80,9 +81,9 @@ function typeLetterPage(){
       node.replaceWith(fragment);
     });
   });
-  letter.classList.remove('typing-ready');
-  void letter.offsetWidth;
-  if(run===letterTypingRun)letter.classList.add('typing-ready');
+  page.classList.remove('typing-ready');
+  void page.offsetWidth;
+  if(run===letterTypingRun)page.classList.add('typing-ready');
 }
 function showPage(n){
   if(!unlocked)return;
