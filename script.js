@@ -487,7 +487,7 @@ giftCards.forEach(button=>button.addEventListener('click',()=>{
     if(label)label.textContent='WISH UNLOCKED ✨';
     giftSparkBurst(button);
     updateGiftProgress();
-  },4300);
+  },5000);
 }));
 updateGiftProgress();
 
