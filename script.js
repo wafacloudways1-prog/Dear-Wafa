@@ -66,7 +66,7 @@ function typeLetterPage(){
     nodes.forEach(node=>{
       const fragment=document.createDocumentFragment();
       for(const character of node.textContent){
-        if(/\\s/.test(character)){
+        if(/\s/.test(character)){
           fragment.appendChild(document.createTextNode(character));
           continue;
         }
