@@ -13,6 +13,7 @@ let current=0;
 let unlocked=false;
 /* Birthday welcome typewriter: replay whenever page one is opened. */
 let birthdayTypingRun=0;
+let letterTypingRun=0;
 function typeBirthdayWelcome(){
   const hero=document.querySelector('.birthday-hero');
   if(!hero)return;
@@ -49,10 +50,11 @@ function typeBirthdayWelcome(){
   if(run===birthdayTypingRun)hero.classList.add('typing-ready');
 }
 function typeLetterPage(){
-  const page=document.querySelector('.page[data-page="1"]');
-  if(!page)return;
-  const run=++birthdayTypingRun;
-  const targets=page.querySelectorAll('.eyebrow,.envelope,h2,.paper-top,.paper h3,.paper p,.paper .sign,.next');
+  const letter=document.querySelector('.page[data-page="1"] .paper');
+  if(!letter)return;
+  const run=++letterTypingRun;
+  // Animate only the actual letter text. The page title, envelope, label and buttons stay still.
+  const targets=letter.querySelectorAll('h3,p,.sign');
   let letterIndex=0;
   targets.forEach(target=>{
     if(!target.hasAttribute('data-typing-html'))target.setAttribute('data-typing-html',target.innerHTML);
@@ -64,7 +66,7 @@ function typeLetterPage(){
     nodes.forEach(node=>{
       const fragment=document.createDocumentFragment();
       for(const character of node.textContent){
-        if(/\s/.test(character)){
+        if(/\\s/.test(character)){
           fragment.appendChild(document.createTextNode(character));
           continue;
         }
@@ -78,9 +80,9 @@ function typeLetterPage(){
       node.replaceWith(fragment);
     });
   });
-  page.classList.remove('typing-ready');
-  void page.offsetWidth;
-  if(run===birthdayTypingRun)page.classList.add('typing-ready');
+  letter.classList.remove('typing-ready');
+  void letter.offsetWidth;
+  if(run===letterTypingRun)letter.classList.add('typing-ready');
 }
 function showPage(n){
   if(!unlocked)return;
