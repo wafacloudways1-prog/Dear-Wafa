@@ -637,3 +637,26 @@ body.reduce-motion .birthday-hero .typing-letter{opacity:1;transform:none;filter
 .gift-card.opened .gift-message{position:relative;z-index:15;display:block;background:#fffdfd;border:1px solid #e8d6ee;box-shadow:0 8px 24px #a77fb522}
 @media(max-width:680px){.gift-grid{grid-template-columns:1fr;max-width:360px}.gift-card{min-height:275px}.gift-box-art{height:150px!important;min-height:150px!important}}
 @media(prefers-reduced-motion:reduce){.gift-card.opening,.gift-card.opening *{animation-duration:.01ms!important;animation-iteration-count:1!important}.gift-card.opening .gift-box-lid{transform:translate3d(0,-38px,40px) rotateX(-110deg)}.gift-card.opening .gift-box-flap{opacity:1}}
+
+
+/* GIFT OPENING — hold the fully-open pose after the sequence completes */
+.gift-card.opening{animation:none!important}
+.gift-card.opening .gift-box-scene{transform-style:preserve-3d;will-change:transform}
+.gift-card.opening .gift-box-lid,
+.gift-card.opening .gift-box-flap,
+.gift-card.opening .gift-box-ribbon,
+.gift-card.opening .gift-box-bow,
+.gift-card.opening .gift-box-body{will-change:transform,opacity,filter}
+.gift-card.opened .gift-box-scene{transform:rotateX(-7deg) rotateY(-12deg) scale(.94)}
+.gift-card.opened .gift-box-lid{transform:translate3d(0,-43px,45px) rotateX(-115deg) rotateZ(-7deg)!important;opacity:.98}
+.gift-card.opened .gift-flap-left{opacity:1!important;transform:translateX(-28px) rotateY(-62deg)!important}
+.gift-card.opened .gift-flap-right{opacity:1!important;transform:translateX(28px) rotateY(62deg)!important}
+.gift-card.opened .gift-flap-front{opacity:1!important;transform:translateY(28px) rotateX(72deg)!important}
+.gift-card.opened .gift-flap-back{opacity:1!important;transform:translateY(-24px) rotateX(-72deg)!important}
+.gift-card.opened .gift-box-ribbon,.gift-card.opened .gift-box-bow{opacity:0!important}
+.gift-card.opened .gift-box-body{filter:brightness(1.35);box-shadow:inset 0 0 15px #fff9,0 0 30px #fff,0 0 60px #eeb6ef!important}
+.gift-card.opened .gift-box-glow{opacity:.65!important}
+@media(prefers-reduced-motion:reduce){
+ .gift-card.opening .gift-box-scene,.gift-card.opening .gift-box-lid,.gift-card.opening .gift-box-flap,.gift-card.opening .gift-box-ribbon,.gift-card.opening .gift-box-bow,.gift-card.opening .gift-box-body,.gift-card.opening .gift-box-glow{animation:none!important}
+ .gift-card.opened .gift-box-flap{opacity:1!important}
+}
