@@ -54,9 +54,10 @@ function typeLetterPage(){
   const letter=page?.querySelector('.paper');
   if(!page||!letter)return;
   const run=++letterTypingRun;
-  // Animate only the actual letter text. The page title, envelope, label and buttons stay still.
+  // Only the printed letter content is animated; all surrounding page UI stays still.
   const targets=letter.querySelectorAll('h3,p,.sign');
   let letterIndex=0;
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('reduce-motion');
   targets.forEach(target=>{
     if(!target.hasAttribute('data-typing-html'))target.setAttribute('data-typing-html',target.innerHTML);
     target.innerHTML=target.getAttribute('data-typing-html');
@@ -67,16 +68,23 @@ function typeLetterPage(){
     nodes.forEach(node=>{
       const fragment=document.createDocumentFragment();
       for(const character of node.textContent){
-        if(/\s/.test(character)){
+        if(/\\s/.test(character)){
           fragment.appendChild(document.createTextNode(character));
           continue;
         }
         const span=document.createElement('span');
-        span.className='typing-letter';
+        span.className='letter-typing-char';
         span.textContent=character;
-        span.style.setProperty('--type-delay',(letterIndex*34)+'ms');
-        letterIndex++;
         fragment.appendChild(span);
+        if(!reduceMotion&&typeof span.animate==='function'){
+          span.animate(
+            [{opacity:0,transform:'translateY(.28em)',filter:'blur(2px)'},{opacity:1,transform:'translateY(0)',filter:'blur(0)'}],
+            {duration:360,delay:letterIndex*26,easing:'cubic-bezier(.2,.75,.25,1)',fill:'both'}
+          );
+        }else{
+          span.style.opacity='1';
+        }
+        letterIndex++;
       }
       node.replaceWith(fragment);
     });
