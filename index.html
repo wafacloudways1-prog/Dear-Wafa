@@ -136,13 +136,36 @@
         <div class="game-controls"><button class="action secondary" id="resetGame" type="button">Restart game ↻</button></div><button class="next primary-button" type="button">Next page <b>→</b></button>
       </section>
       <section class="page gifts-page" data-page="4" aria-label="Three little gifts for Wafa">
-        <span class="eyebrow">PAGE FIVE · LITTLE SURPRISES</span><h2>Three little gifts,<br><em>just for Wafa</em></h2><p>Choose each gift and uncover a small reminder that you deserve lovely things.</p>
+        <div class="gift-page-sparkles" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div>
+        <span class="eyebrow">PAGE FIVE · THE LITTLE GIFT VAULT</span>
+        <h2>Three little gifts,<br><em>one lovely surprise</em></h2>
+        <p class="gift-intro">A tiny collection of surprises, wrapped up with care. Open them in any order. ✨</p>
+        <div class="gift-progress-wrap"><div class="gift-progress-label"><span>YOUR SURPRISES</span><b id="giftProgressText">0 / 3 OPENED</b></div><div class="gift-progress"><span id="giftProgressBar"></span></div></div>
         <div class="gift-grid">
-          <button class="gift-card" type="button" data-gift="0" aria-expanded="false"><span class="gift-emoji">🎁</span><b>Gift one</b><small>Tap to open</small><span class="gift-message" aria-live="polite">A new day is another chance to smile and shine.</span></button>
-          <button class="gift-card" type="button" data-gift="1" aria-expanded="false"><span class="gift-emoji">🎀</span><b>Gift two</b><small>Tap to open</small><span class="gift-message" aria-live="polite">Never forget how much your presence can brighten a moment.</span></button>
-          <button class="gift-card" type="button" data-gift="2" aria-expanded="false"><span class="gift-emoji">✨</span><b>Gift three</b><small>Tap to open</small><span class="gift-message" aria-live="polite">You deserve kindness, happiness and all the good things ahead.</span></button>
+          <button class="gift-card gift-card-one" type="button" data-gift="0" aria-expanded="false">
+            <span class="gift-card-top"><span class="gift-number">01</span><span class="gift-rarity">✦ A LITTLE JOY</span></span>
+            <span class="gift-box-art" aria-hidden="true"><span class="gift-box-lid"></span><span class="gift-box-body">🎁</span><span class="gift-box-bow">✧</span></span>
+            <b> The joy box </b><small>Tap to unwrap</small>
+            <span class="gift-message" aria-live="polite">A new day is another chance to smile, discover something wonderful and let your own light shine.</span>
+            <span class="gift-open-label">OPEN GIFT <span>↗</span></span>
+          </button>
+          <button class="gift-card gift-card-two" type="button" data-gift="1" aria-expanded="false">
+            <span class="gift-card-top"><span class="gift-number">02</span><span class="gift-rarity">✦ A KIND REMINDER</span></span>
+            <span class="gift-box-art" aria-hidden="true"><span class="gift-box-lid"></span><span class="gift-box-body">🎀</span><span class="gift-box-bow">✧</span></span>
+            <b>The sparkle box</b><small>Tap to unwrap</small>
+            <span class="gift-message" aria-live="polite">Your ideas, your laughter and the little things that make you you bring something special to the world.</span>
+            <span class="gift-open-label">OPEN GIFT <span>↗</span></span>
+          </button>
+          <button class="gift-card gift-card-three" type="button" data-gift="2" aria-expanded="false">
+            <span class="gift-card-top"><span class="gift-number">03</span><span class="gift-rarity">✦ A WISH AHEAD</span></span>
+            <span class="gift-box-art" aria-hidden="true"><span class="gift-box-lid"></span><span class="gift-box-body">✨</span><span class="gift-box-bow">✧</span></span>
+            <b>The dream box</b><small>Tap to unwrap</small>
+            <span class="gift-message" aria-live="polite">May the days ahead bring new adventures, kind people, peaceful moments and reasons to feel proud.</span>
+            <span class="gift-open-label">OPEN GIFT <span>↗</span></span>
+          </button>
         </div>
-        <p class="soft">No photographs needed — just little words made for you. ♡</p><button class="next primary-button" type="button">One more surprise <b>→</b></button>
+        <p class="gift-complete-note" id="giftCompleteNote" aria-live="polite">Three gifts are waiting. Which one will you open first? ♡</p>
+        <button class="next primary-button" type="button">One more surprise <b>→</b></button>
       </section>
       <section class="page heart-catch-page" data-page="5" aria-label="Heart catcher game">
         <span class="eyebrow">PAGE SIX · THE HEART CATCHER</span><h2>Catch the falling<br><em>little hearts</em></h2>
@@ -338,6 +361,6 @@
       </div>
     </dialog>
   </div>
-  <script src="script.js?v=balloon-arcade-3"></script>
+  <script src="script.js?v=gift-vault-1"></script>
 </body>
 </html>
