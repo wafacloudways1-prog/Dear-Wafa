@@ -466,3 +466,20 @@ body.reduce-motion .birthday-hero .typing-letter{opacity:1;transform:none;filter
 @keyframes fireworkFlash{0%{opacity:0}12%{opacity:1}100%{opacity:1}}
 @keyframes balloonCardIn{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.balloon-celebration-card,.firework-burst i{animation:none!important}}
+
+
+/* Balloon arcade power-up polish */
+.balloon-hud{align-items:center;flex-wrap:wrap;position:relative;overflow:hidden}
+.balloon-hud:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 15%,#fff8 48%,transparent 75%);transform:translateX(-110%);animation:balloonHudShine 5s ease-in-out infinite}
+@keyframes balloonHudShine{55%,100%{transform:translateX(110%)}}
+.balloon-progress{height:7px;max-width:550px;margin:9px auto 0;border-radius:20px;background:#eadff1;overflow:hidden;box-shadow:inset 0 1px 3px #735b8822}
+.balloon-progress span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#f2a7c8,#c3a5ef,#8ed6d1);box-shadow:0 0 12px #c99be8aa;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.balloon-stage-note{max-width:550px;min-height:28px;margin:7px auto 0;color:#9a78a8;font-size:10px;font-weight:700;letter-spacing:.7px}
+.balloon{will-change:transform,opacity}
+.balloon:active{scale:.92}
+.balloon.popped span{animation:balloonGlossPop .28s ease-out forwards}
+@keyframes balloonGlossPop{35%{filter:brightness(1.8)}100%{filter:brightness(2);opacity:0}}
+.balloon-confetti{font-weight:800;filter:drop-shadow(0 2px 3px #fff)}
+.balloon-final-score{display:inline-block;margin:8px auto 2px;padding:9px 15px;border-radius:30px;background:linear-gradient(100deg,#f9e0ed,#eee4ff);color:#79578f;font-size:11px;font-weight:900;letter-spacing:1.5px;box-shadow:0 5px 18px #aa82bd22}
+@media(max-width:560px){.balloon-hud{gap:8px 12px}.balloon-stage-note{font-size:9px}.balloon-progress{margin-left:4px;margin-right:4px}}
+@media(prefers-reduced-motion:reduce){.balloon-hud:before{animation:none}.balloon-progress span{transition:none}.balloon-gloss-pop{animation:none}}
