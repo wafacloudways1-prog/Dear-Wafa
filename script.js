@@ -486,7 +486,30 @@ giftCards.forEach(button=>button.addEventListener('click',()=>{
     if(small)small.textContent='A wish just for you';
     if(label)label.textContent='WISH UNLOCKED ✨';
     giftSparkBurst(button);
-    updateGiftProgress();
+    // 4D-style parallax: the gift responds to the viewer's finger or pointer.
+giftCards.forEach(card=>{
+  const art=card.querySelector('.gift-box-art');
+  if(!art)return;
+  const resetTilt=()=>{
+    card.style.setProperty('--view-tilt-x','0deg');
+    card.style.setProperty('--view-tilt-y','0deg');
+    card.style.setProperty('--view-glint-x','50%');
+    card.style.setProperty('--view-glint-y','50%');
+  };
+  card.addEventListener('pointermove',event=>{
+    if(card.classList.contains('opening')||card.classList.contains('opened'))return;
+    const rect=art.getBoundingClientRect();
+    const x=Math.max(-1,Math.min(1,(event.clientX-rect.left)/rect.width-.5)*2);
+    const y=Math.max(-1,Math.min(1,(event.clientY-rect.top)/rect.height-.5)*2);
+    card.style.setProperty('--view-tilt-x',(-y*12)+'deg');
+    card.style.setProperty('--view-tilt-y',(x*16)+'deg');
+    card.style.setProperty('--view-glint-x',(50+x*35)+'%');
+    card.style.setProperty('--view-glint-y',(50+y*35)+'%');
+  });
+  card.addEventListener('pointerleave',resetTilt);
+  card.addEventListener('pointerup',()=>{if(!card.classList.contains('opening'))resetTilt();});
+});
+updateGiftProgress();
   },5000);
 }));
 updateGiftProgress();
