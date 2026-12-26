@@ -469,15 +469,25 @@ function giftSparkBurst(card){
   }
 }
 giftCards.forEach(button=>button.addEventListener('click',()=>{
-  if(button.classList.contains('opened'))return;
-  button.classList.add('opened');
-  button.setAttribute('aria-expanded','true');
+  if(button.classList.contains('opened')||button.classList.contains('opening'))return;
+  button.classList.add('opening');
+  button.setAttribute('aria-expanded','false');
+  button.setAttribute('aria-label',(button.querySelector('b')?.textContent||'Gift')+' is being opened');
   const small=button.querySelector('small');
-  if(small)small.textContent='A little surprise for you';
+  if(small)small.textContent='Unwrapping your surprise…';
   const label=button.querySelector('.gift-open-label');
-  if(label)label.textContent='UNWRAPPED ✓';
-  giftSparkBurst(button);
-  updateGiftProgress();
+  if(label)label.textContent='A LITTLE MAGIC…';
+  // The CSS timeline spins the box, then opens the lid and unfolds all four sides.
+  window.setTimeout(()=>{
+    button.classList.remove('opening');
+    button.classList.add('opened');
+    button.setAttribute('aria-expanded','true');
+    button.setAttribute('aria-label',(button.querySelector('b')?.textContent||'Gift')+' opened');
+    if(small)small.textContent='A wish just for you';
+    if(label)label.textContent='WISH UNLOCKED ✨';
+    giftSparkBurst(button);
+    updateGiftProgress();
+  },4300);
 }));
 updateGiftProgress();
 
