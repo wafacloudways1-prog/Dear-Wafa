@@ -630,7 +630,8 @@ body.reduce-motion .birthday-hero .typing-letter{opacity:1;transform:none;filter
 .gifts-page .gift-mech-inner{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%) translateZ(0);font-size:48px;color:#ffe9a4;text-shadow:0 0 15px #fff,0 0 32px #f8c96e;opacity:0;pointer-events:none}
 .gifts-page .gift-mech-wish{position:absolute;left:50%;top:50%;z-index:30;transform:translate(-50%,-50%) translateZ(0) scale(.4);opacity:0;font-size:70px;color:#dca6e9;text-shadow:0 0 16px #fff,0 0 38px #eab9fa;pointer-events:none;transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .gifts-page .gift-mech-wish.show{opacity:1;transform:translate(-50%,-50%) translateZ(0) translateY(-65px) scale(1.15)}
-.gifts-page .gift-card.opening .gift-box-scene{animation:giftRefSpin 1.2s ease-in-out both}
+/* The cuboid itself performs the spin; keep the camera stable. */
+.gifts-page .gift-card.opening .gift-box-scene{animation:none!important}
 @keyframes giftRefSpin{0%{transform:rotateX(-20deg) rotateY(-30deg) scale(.92)}50%{transform:rotateX(-20deg) rotateY(150deg) scale(1.08)}100%{transform:rotateX(-20deg) rotateY(330deg) scale(1)}}
 .gifts-page .gift-card.opened .gift-mech-box{transform:translate(-50%,-50%)}
 .gifts-page .gift-card.opened .gift-box-scene{transform:rotateX(-20deg) rotateY(-30deg)}
