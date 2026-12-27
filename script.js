@@ -469,20 +469,17 @@ function giftSparkBurst(card){
   }
 }
 function openGiftMechanism(card){
-  const lid=card.querySelector('.gift-mech-lid');
-  const front=card.querySelector('.gift-mech-front');
-  const right=card.querySelector('.gift-mech-right');
-  const back=card.querySelector('.gift-mech-back');
-  const left=card.querySelector('.gift-mech-left');
-  const box=card.querySelector('.gift-mech-box');
-  const wish=card.querySelector('.gift-mech-wish');
+  const box=card.querySelector('.gift-ref-box'),lid=card.querySelector('.gift-ref-lid');
+  const front=card.querySelector('.gift-ref-front'),right=card.querySelector('.gift-ref-right');
+  const back=card.querySelector('.gift-ref-back'),left=card.querySelector('.gift-ref-left');
+  const beam=card.querySelector('.gift-ref-beam'),wish=card.querySelector('.gift-ref-wish');
   box?.classList.add('spin');
-  window.setTimeout(()=>lid?.classList.add('open'),1200);
-  window.setTimeout(()=>front?.classList.add('open'),2000);
-  window.setTimeout(()=>right?.classList.add('open'),2600);
-  window.setTimeout(()=>back?.classList.add('open'),3200);
-  window.setTimeout(()=>left?.classList.add('open'),3800);
-  window.setTimeout(()=>wish?.classList.add('show'),4400);
+  window.setTimeout(()=>{box?.classList.add('settle');lid?.classList.add('open');giftSparkBurst(card);},1750);
+  window.setTimeout(()=>front?.classList.add('open'),2400);
+  window.setTimeout(()=>right?.classList.add('open'),2950);
+  window.setTimeout(()=>back?.classList.add('open'),3500);
+  window.setTimeout(()=>left?.classList.add('open'),4050);
+  window.setTimeout(()=>{beam?.classList.add('on');wish?.classList.add('show');},4650);
 }
 giftCards.forEach(button=>button.addEventListener('click',()=>{
   if(button.classList.contains('opened')||button.classList.contains('opening'))return;
