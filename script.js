@@ -506,9 +506,6 @@ giftCards.forEach(button=>button.addEventListener('click',()=>{
   },5000);
 }));
 updateGiftProgress();
-  },5000);
-}));
-updateGiftProgress();
 
 // Heart Catcher: falling hearts, pointer-drag basket, combo scoring and milestone notes.
 const heartWorld=document.getElementById('heartGameWorld');
