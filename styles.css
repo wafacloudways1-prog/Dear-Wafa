@@ -645,3 +645,24 @@ body.reduce-motion .birthday-hero .typing-letter{opacity:1;transform:none;filter
 .gifts-page .gift-card-three .gift-mech-lid{background:linear-gradient(145deg,#fff0d8,#e8b47d 65%,#c17b4c)}
 @media(max-width:760px){.gifts-page .gift-box-art{height:200px;min-height:200px}.gifts-page .gift-box-scene{transform:rotateX(-20deg) rotateY(-30deg) scale(.9)}}
 @media(prefers-reduced-motion:reduce){.gifts-page .gift-mech-box,.gifts-page .gift-mech-face,.gifts-page .gift-mech-lid,.gifts-page .gift-mech-wish{transition:none!important}.gifts-page .gift-card.opening .gift-box-scene{animation:none!important}}
+
+
+/* Geometry correction: close the cuboid seams and match lid to body */
+.gifts-page .gift-mech-box{width:140px!important;height:120px!important}
+.gifts-page .gift-mech-face{margin:0!important;border:1px solid #ffffffd9!important;box-sizing:border-box!important}
+.gifts-page .gift-mech-front,.gifts-page .gift-mech-back{left:0!important;top:0!important;width:140px!important;height:120px!important;transform-origin:50% 100%!important}
+.gifts-page .gift-mech-front{transform:translateZ(50px)!important}
+.gifts-page .gift-mech-back{transform:rotateY(180deg) translateZ(50px)!important}
+.gifts-page .gift-mech-left,.gifts-page .gift-mech-right{left:20px!important;top:0!important;width:100px!important;height:120px!important;transform-origin:50% 100%!important}
+.gifts-page .gift-mech-right{transform:rotateY(90deg) translateZ(70px)!important}
+.gifts-page .gift-mech-left{transform:rotateY(-90deg) translateZ(70px)!important}
+.gifts-page .gift-mech-bottom{left:0!important;top:10px!important;width:140px!important;height:100px!important;transform:rotateX(-90deg) translateZ(60px)!important}
+.gifts-page .gift-mech-lid{left:-4px!important;top:0!important;width:148px!important;height:108px!important;transform-origin:50% 0!important;transform:rotateX(90deg) translateZ(60px)!important}
+.gifts-page .gift-mech-lid.open{transform:rotateX(90deg) translateZ(205px) rotateY(45deg)!important}
+.gifts-page .gift-mech-ribbon{width:23px!important}
+.gifts-page .gift-mech-lid:after{height:23px!important}
+.gifts-page .gift-mech-lid:before{width:23px!important}
+.gifts-page .gift-mech-front.open{transform:translateZ(50px) rotateX(-90deg)!important}
+.gifts-page .gift-mech-right.open{transform:rotateY(90deg) translateZ(70px) rotateX(-90deg)!important}
+.gifts-page .gift-mech-back.open{transform:rotateY(180deg) translateZ(50px) rotateX(-90deg)!important}
+.gifts-page .gift-mech-left.open{transform:rotateY(-90deg) translateZ(70px) rotateX(-90deg)!important}
