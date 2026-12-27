@@ -468,6 +468,22 @@ function giftSparkBurst(card){
     setTimeout(()=>spark.remove(),950);
   }
 }
+function openGiftMechanism(card){
+  const lid=card.querySelector('.gift-mech-lid');
+  const front=card.querySelector('.gift-mech-front');
+  const right=card.querySelector('.gift-mech-right');
+  const back=card.querySelector('.gift-mech-back');
+  const left=card.querySelector('.gift-mech-left');
+  const box=card.querySelector('.gift-mech-box');
+  const wish=card.querySelector('.gift-mech-wish');
+  box?.classList.add('spin');
+  window.setTimeout(()=>lid?.classList.add('open'),1200);
+  window.setTimeout(()=>front?.classList.add('open'),2000);
+  window.setTimeout(()=>right?.classList.add('open'),2600);
+  window.setTimeout(()=>back?.classList.add('open'),3200);
+  window.setTimeout(()=>left?.classList.add('open'),3800);
+  window.setTimeout(()=>wish?.classList.add('show'),4400);
+}
 giftCards.forEach(button=>button.addEventListener('click',()=>{
   if(button.classList.contains('opened')||button.classList.contains('opening'))return;
   button.classList.add('opening');
@@ -477,7 +493,7 @@ giftCards.forEach(button=>button.addEventListener('click',()=>{
   if(small)small.textContent='Unwrapping your surprise…';
   const label=button.querySelector('.gift-open-label');
   if(label)label.textContent='A LITTLE MAGIC…';
-  // The CSS timeline spins the box, then opens the lid and unfolds all four sides.
+  openGiftMechanism(button);
   window.setTimeout(()=>{
     button.classList.remove('opening');
     button.classList.add('opened');
@@ -486,29 +502,9 @@ giftCards.forEach(button=>button.addEventListener('click',()=>{
     if(small)small.textContent='A wish just for you';
     if(label)label.textContent='WISH UNLOCKED ✨';
     giftSparkBurst(button);
-    // 4D-style parallax: the gift responds to the viewer's finger or pointer.
-giftCards.forEach(card=>{
-  const art=card.querySelector('.gift-box-art');
-  if(!art)return;
-  const resetTilt=()=>{
-    card.style.setProperty('--view-tilt-x','0deg');
-    card.style.setProperty('--view-tilt-y','0deg');
-    card.style.setProperty('--view-glint-x','50%');
-    card.style.setProperty('--view-glint-y','50%');
-  };
-  card.addEventListener('pointermove',event=>{
-    if(card.classList.contains('opening')||card.classList.contains('opened'))return;
-    const rect=art.getBoundingClientRect();
-    const x=Math.max(-1,Math.min(1,(event.clientX-rect.left)/rect.width-.5)*2);
-    const y=Math.max(-1,Math.min(1,(event.clientY-rect.top)/rect.height-.5)*2);
-    card.style.setProperty('--view-tilt-x',(-y*12)+'deg');
-    card.style.setProperty('--view-tilt-y',(x*16)+'deg');
-    card.style.setProperty('--view-glint-x',(50+x*35)+'%');
-    card.style.setProperty('--view-glint-y',(50+y*35)+'%');
-  });
-  card.addEventListener('pointerleave',resetTilt);
-  card.addEventListener('pointerup',()=>{if(!card.classList.contains('opening'))resetTilt();});
-});
+    updateGiftProgress();
+  },5000);
+}));
 updateGiftProgress();
   },5000);
 }));
