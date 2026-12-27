@@ -707,6 +707,7 @@ body.reduce-motion .birthday-hero .typing-letter{opacity:1;transform:none;filter
 .gifts-page .gift-box-art{height:158px!important;min-height:158px!important;overflow:visible!important}
 .gifts-page .gift-ref-scene{width:190px;height:190px;transform:scale(.62);transform-origin:center center}
 @keyframes giftRefFloat{0%,100%{transform:scale(.62) translateY(0)}50%{transform:scale(.62) translateY(-7px)}}
+.gifts-page .gift-card.opening .gift-ref-scene,.gifts-page .gift-card.opened .gift-ref-scene{animation:none!important;transform:scale(.62)!important}
 .gifts-page .gift-ref-box{transform:rotateX(-22deg) rotateY(-35deg)}
 .gifts-page .gift-ref-box.spin{transform:rotateX(-28deg) rotateY(685deg) scale(1.02)}
 .gifts-page .gift-ref-box.settle{transform:rotateX(-26deg) rotateY(705deg) scale(1)}
@@ -715,4 +716,5 @@ body.reduce-motion .birthday-hero .typing-letter{opacity:1;transform:none;filter
   .gifts-page .gift-box-art{height:148px!important;min-height:148px!important}
   .gifts-page .gift-ref-scene{transform:scale(.56)}
   @keyframes giftRefFloat{0%,100%{transform:scale(.56) translateY(0)}50%{transform:scale(.56) translateY(-6px)}}
+  .gifts-page .gift-card.opening .gift-ref-scene,.gifts-page .gift-card.opened .gift-ref-scene{transform:scale(.56)!important}
 }
