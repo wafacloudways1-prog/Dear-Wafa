@@ -881,3 +881,52 @@ body.reduce-motion .birthday-hero .typing-letter{opacity:1;transform:none;filter
     transition:none!important;
   }
 }
+
+
+/* FINAL MOBILE FIT: keep the complete gift animation compact and titles readable */
+.gifts-page .gift-box-art{
+  height:118px!important;
+  min-height:118px!important;
+  margin:4px auto 8px!important;
+  overflow:visible!important;
+  position:relative!important;
+  z-index:1!important;
+}
+.gifts-page .gift-ref-scene{
+  width:190px!important;
+  height:190px!important;
+  transform:none!important;
+  animation:none!important;
+}
+.gifts-page .gift-ref-box{
+  transform:rotateX(-22deg) rotateY(-35deg) scale(.28)!important;
+  transform-origin:50% 50%!important;
+}
+.gifts-page .gift-ref-box.spin{
+  transform:rotateX(-28deg) rotateY(685deg) scale(.28)!important;
+}
+.gifts-page .gift-ref-box.settle{
+  transform:rotateX(-26deg) rotateY(705deg) scale(.28)!important;
+}
+.gifts-page .gift-ref-lid.open{
+  transform:translateY(-225px) translateX(48px) rotateZ(25deg) rotateX(-38deg)!important;
+  opacity:0!important;
+}
+.gifts-page .gift-ref-wish{font-size:76px!important}
+.gifts-page .gift-card>b,
+.gifts-page .gift-card>small,
+.gifts-page .gift-card>.gift-open-label{
+  position:relative!important;
+  z-index:4!important;
+  display:block!important;
+}
+.gifts-page .gift-card>b{margin-top:0!important}
+.gifts-page .gift-card>small{margin-top:5px!important}
+.gifts-page .gift-card>.gift-open-label{margin-top:14px!important}
+.gifts-page .gift-card.opened .gift-box-art{height:118px!important;min-height:118px!important}
+@media(max-width:760px){
+  .gifts-page .gift-box-art{height:112px!important;min-height:112px!important}
+  .gifts-page .gift-ref-box{transform:rotateX(-22deg) rotateY(-35deg) scale(.25)!important}
+  .gifts-page .gift-ref-box.spin{transform:rotateX(-28deg) rotateY(685deg) scale(.25)!important}
+  .gifts-page .gift-ref-box.settle{transform:rotateX(-26deg) rotateY(705deg) scale(.25)!important}
+}
